@@ -128,7 +128,7 @@ auth header; and `scripts/lib/guard/credentials.mjs` matches `sk-or-v1-` while
 `tests/fixtures/` being excluded from the formatters does not exclude it from the guard.
 When a commit is blocked, the answer is to scrub the fixture and record again — never
 `--no-verify`, which disables the secret check along with everything else. AGENTS.md's
-"Security and human approval" is the rule itself.
+"Security" is the rule itself.
 
 Procedure: [references/recording-fixtures.md](references/recording-fixtures.md).
 

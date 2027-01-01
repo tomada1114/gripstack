@@ -1,12 +1,12 @@
 # Reviewing dependency PRs
 
-Read this before approving any PR at Step 2 — this is the point of the gate, not a
+Read this before planning any PR at Step 2 — this is the point of the gate, not a
 formality. Step 4 repeats this review whenever a head changes:
 
 - Read the complete current diff, including manifests and the generated lockfile's
-  resolved versions, sources, integrity values and transitive changes. For an approved
-  plan, verify the content still fits its packages, ranges and family completion; follow
-  the [lockfile procedure](landing.md#review-the-lockfile) for unapproved movement.
+  resolved versions, sources, integrity values and transitive changes. For a planned PR,
+  verify the content still fits its packages, ranges and family completion; follow the
+  [lockfile procedure](landing.md#review-the-lockfile) for unplanned movement.
 
 - Identify lockfile-only indirect npm updates before planning. Step 2 holds them out of
   a combined batch because its `pnpm add` procedure cannot preserve their shape; they
@@ -15,7 +15,7 @@ formality. Step 4 repeats this review whenever a head changes:
 - GitHub Actions bumps must remain **SHA-pinned with a version comment**. A diff that
   replaces a SHA pin with a floating tag is a regression — hold it.
   `tests/workflows.test.ts` asserts this, so such a PR should already be red.
-- For a major bump, read the upstream release notes before approving:
+- For a major bump, read the upstream release notes before planning it:
   `gh release view <tag> --repo <owner>/<repo>` or the changelog link in the PR body.
 - Treat a **minor change of a `0.x` package as major risk**. The survey reports it as
   `major` with the `preOneMinor` flag; call it out and read the release notes. Inspect

@@ -23,10 +23,9 @@ Three CI edits therefore move `main.json` in the same pull request:
 context no longer names a job that reports on every pull request. It cannot see the live
 ruleset, and it cannot tell that a new job ought to be required.
 
-The committed file changes nothing on GitHub until the owner re-runs
-`pnpm repo:ruleset`. That is a settings write: the agent proposes it in the pull request
-body and does not run it. Timing matters. A context the pull request _adds_ is applied
-after merge. A context it _renames or drops_ blocks that same pull request, because the
-live ruleset still waits for the old name, which no longer reports — so the owner
-applies the new file from the branch just before merging, and other open pull requests
-then wait on the new name until they merge the default branch in.
+The committed file changes nothing on GitHub until `pnpm repo:ruleset` runs again, with
+an admin's token. Say in the pull request body that it is due. Timing matters. A context
+the pull request _adds_ is applied after merge. A context it _renames or drops_ blocks
+that same pull request, because the live ruleset still waits for the old name, which no
+longer reports — so apply the new file from the branch just before merging; other open
+pull requests then wait on the new name until they merge the default branch in.

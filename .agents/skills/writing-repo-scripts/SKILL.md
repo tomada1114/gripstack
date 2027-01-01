@@ -151,9 +151,8 @@ floors instead of `src/**`'s.
   from the `ERR_RULESET_FORBIDDEN` every other refusal reports.
 - Its tests never reach GitHub: the `gh` runner is a parameter, and the test hands in an
   in-memory fake, as `tests/sync-labels.test.ts` and `tests/apply-ruleset.test.ts` do.
-- Running it against the live repository is a remote write, so it needs the sign-off
-  AGENTS.md's "Security and human approval" describes, and its line in the command index
-  says "writes to GitHub".
+- Running it against the live repository is a remote write, so its line in the command
+  index says "writes to GitHub".
 
 ## Adding a script
 

@@ -39,10 +39,9 @@ reintroduce a script, a profile, or a self-deleting block.
    first app screen. **Agent:** settle the lock and tokens and run their checks.
 6. **Agent:** run `pnpm check:source` on the resulting application. Each procedure names
    the narrower checks to run during its own step.
-7. **Human:** enable the new repository's settings and apply `pnpm repo:ruleset` as soon
-   as the repository exists, before its first PR merges. **Agent:** prepare the files
-   and verification; settings writes remain the owner's step. For a private repository,
-   settle the feature and replacement-gate decision below first.
+7. Enable the new repository's settings and apply `pnpm repo:ruleset` as soon as the
+   repository exists, before its first PR merges. For a private repository, settle the
+   feature and replacement-gate decision below first.
 8. **Agent:** when the app is about to be released for the first time, restore the
    dependency cooldown ("Before the first release" below).
 
@@ -51,8 +50,7 @@ reintroduce a script, a profile, or a self-deleting block.
 "Use this template" copies the tree and none of the repository's settings, so the new
 repository starts with no branch protection, no private vulnerability reporting and no
 Dependabot alerts. As soon as it exists — before its first pull request merges — work
-through [the list](references/github-settings.md). Each item is a remote write the owner
-signs off on, and most are switches only the owner can flip.
+through [the list](references/github-settings.md). Each item needs an admin's token.
 
 For a private app, follow
 [the private-repository procedure](references/private-repository.md) to check

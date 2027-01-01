@@ -16,12 +16,6 @@ open for it — the preconditions, the gate run before it, the title, the body, 
 push. **Does not own:** landing a bot PR (`merging-dependency-prs`); making the commits
 the PR carries (`committing-changes`).
 
-**Invoking this skill is the sign-off for exactly these remote writes, for this
-invocation only:** pushing the current branch to `origin`, `gh pr create` for it, and
-`gh pr edit` on its own open pull request. Nothing else — no force-push, no merge, no
-label, no comment, no other branch. A step that would need one of those stops and asks
-(AGENTS.md's "Standing exceptions").
-
 Every step below ends in either the next step or a stop. A stop is reported with what
 was found and what would clear it; it never becomes a PR with the problem left in it.
 
@@ -38,12 +32,11 @@ git log --oneline origin/<default>..HEAD
 gh pr list --head <branch> --state open --json number,url,title
 ```
 
-- **On the default branch, or detached:** stop. A PR needs a branch of its own, and
-  creating one is the requester's call.
-- **Uncommitted or untracked changes:** stop. The PR would carry only what is committed,
-  so the gate would judge a tree the reviewer never sees. Commit first with
-  `committing-changes` — a commit needs its own sign-off, the request that invokes that
-  skill, which this skill does not grant — then start again.
+- **On the default branch, or detached:** create a branch first. A PR needs one of its
+  own.
+- **Uncommitted or untracked changes:** commit what belongs to the PR first, with
+  `committing-changes`. The PR carries only what is committed, so the gate would
+  otherwise judge a tree the reviewer never sees.
 - **No commits ahead of the default branch:** stop; there is nothing to propose.
 - **A PR already open for the branch:** update it in step 6 with `gh pr edit`. Never
   open a second PR for the same branch — the first one's review and CI history would be
@@ -58,11 +51,11 @@ the report; otherwise give the call a timeout that covers a full build. Never po
 with a hand-rolled sleep loop.
 
 - **Any failure stops the PR.** Fix it on the branch, or report it. Never weaken a gate
-  to make the run pass (AGENTS.md's "Security and human approval").
+  to make the run pass (AGENTS.md's "Security").
 - **Then `git status --short` again.** Anything the gate rewrote — a formatted file, a
   regenerated `next-env.d.ts` — means the branch differs from what was just judged.
-  Commit it (with the sign-off step 1 names) and run the gate again; a PR is opened only
-  from a tree the gate passed unchanged.
+  Commit it and run the gate again; a PR is opened only from a tree the gate passed
+  unchanged.
 
 Also run the narrowest check for what the branch touches, from AGENTS.md's "Validating a
 change" table, when the gate does not already run it. The Test Plan names both.
@@ -76,14 +69,14 @@ git diff origin/<default>...HEAD
 
 Read it for the things no gate decides. Each feeds a checklist item or the Summary:
 
-| In the diff                                                            | Then                                                                                                                                                |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A new environment variable                                             | It is in `.env.example` and validated in `src/server/env.ts`, or the checklist item does not hold.                                                  |
-| A new UI string                                                        | It is in every catalog under `messages/`, or the item does not hold. **BACKGROUND:** `localizing-ui`.                                               |
-| A new entry in `package.json`'s dependencies                           | Stop unless a human already signed off on that package in this session; then state its reason in the body. **BACKGROUND:** `managing-dependencies`. |
-| A weakened gate (AGENTS.md's list: an `eslint-disable`, …)             | Stop. The PR waits until a human decides; it is not opened with the item unticked.                                                                  |
-| A contract change (AGENTS.md's "What is contract and what is private") | Name it in the Summary, in one line a caller can act on. An `ERR_*` code: **REQUIRED:** `designing-errors` for that line.                           |
-| A change that owes a document                                          | The document is changed on this branch, or the PR stops. **REQUIRED:** `updating-docs` decides whether one is owed.                                 |
+| In the diff                                                            | Then                                                                                                                                            |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| A new environment variable                                             | It is in `.env.example` and validated in `src/server/env.ts`, or the checklist item does not hold.                                              |
+| A new UI string                                                        | It is in every catalog under `messages/`, or the item does not hold. **BACKGROUND:** `localizing-ui`.                                           |
+| A new entry in `package.json`'s dependencies                           | Stop unless the issue names that package or a human said yes to it; then state its reason in the body. **BACKGROUND:** `managing-dependencies`. |
+| A weakened gate (AGENTS.md's list: an `eslint-disable`, …)             | Stop. The PR waits until a human decides; it is not opened with the item unticked.                                                              |
+| A contract change (AGENTS.md's "What is contract and what is private") | Name it in the Summary, in one line a caller can act on. An `ERR_*` code: **REQUIRED:** `designing-errors` for that line.                       |
+| A change that owes a document                                          | The document is changed on this branch, or the PR stops. **REQUIRED:** `updating-docs` decides whether one is owed.                             |
 
 A row that does not apply to the diff holds trivially; say so in the body rather than
 leaving the reader to guess ("No new environment variable").
@@ -143,5 +136,4 @@ replaces the body whole.
   backticks and `$` in a body are expanded by the shell before `gh` sees them.
 - Run no `--web` flag or anything else that opens a browser; print the PR's URL instead.
 
-Report the URL, the title, and every checklist item as it was ticked. The PR is then the
-requester's: watching CI and merging are not this skill's.
+Report the URL, the title, and every checklist item as it was ticked.

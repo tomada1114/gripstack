@@ -143,9 +143,9 @@ call in-process.
 - **Branch coverage is the one that matters.** Cover both sides of a conditional rather
   than adding a trivial test whose only effect is moving a line/statement percentage.
 - **A floor is never lowered, and no file is added to `coverage.exclude` to move a
-  number** — AGENTS.md's "Security and human approval" holds that prohibition for every
-  agent, including one whose task is only "make CI green." What this skill owns is which
-  floor applies and why.
+  number** — AGENTS.md's "Security" holds that prohibition for every agent, including
+  one whose task is only "make CI green." What this skill owns is which floor applies
+  and why.
 
 ## Commands
 
