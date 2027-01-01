@@ -193,9 +193,10 @@ both. Those rules hold as instructions, here. `changing-gates` has the details.
 
 ## Conventions
 
-- Committed code, comments, configuration, documents and skills are in English. The one
-  exception is the string values in `messages/*.json`, and a literal whose exact bytes
-  are what a test or an example exercises; the prose around it stays English.
+- Committed code, comments, configuration, documents and skills are in English. The
+  exceptions are the string values in `messages/*.json`, the templates named in the next
+  rule, and a literal whose exact bytes are what a test or an example exercises; the
+  prose around it stays English.
 - Issues and pull requests are in Japanese, and so are their templates under `.github/`.
   A pull request title keeps its English Conventional Commit prefix, which CI checks:
   `fix: 席が2回売れる不具合を直す`.
