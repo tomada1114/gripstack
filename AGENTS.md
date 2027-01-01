@@ -194,14 +194,15 @@ for that request only:
   request asked for a push.
 - `opening-pull-requests`: pushing the current branch, `gh pr create` for it, and
   `gh pr edit` on its own open pull request.
-- `shipping-issues`: commits on the issue's own branch, pushing it, and one pull request
-  for it.
+- `shipping-issues`: commits on the issue's own branch, pushing it, one pull request for
+  it, and its squash merge when that skill's conditions hold.
+- `merging-dependency-prs`: the merges it lists as needing no approval.
 - The owner asking for an issue: `gh issue create` for each issue asked for, with the
   labels `triaging-issues` gives it. An issue you thought of yourself is drafted in the
   reply and waits for a yes.
 
-None of them covers a merge, a force-push, a push to the default branch, a bypassed
-hook, a weakened gate or a new dependency.
+None of them covers any other merge, a force-push, a push to the default branch, a
+bypassed hook, a weakened gate or a new dependency.
 
 ## Enforcement layers
 

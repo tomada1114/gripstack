@@ -19,9 +19,10 @@ or bumped, the release-age cooldown, or supply-chain settings (`managing-depende
 
 - **Input:** all open bot PRs, or an explicitly selected subset.
 - **Output:** verified merged PRs or a combined PR, plus held and superseded originals.
-- **Approval:** do the survey and review first, present the exact plan below, then wait
-  for one approval covering that plan. Carry out its approved actions without asking
-  again per merge. Green CI and a branch choice provide no write authorization.
+- **Approval:** do the survey and review first. A PR that meets "What needs no approval"
+  is merged; for the rest, present the exact plan below, then wait for one approval
+  covering that plan. Carry out its approved actions without asking again per merge.
+  Green CI alone and a branch choice provide no write authorization.
 - **Boundary:** keep each check tied to the current head; honor repository-required
   checks, review, human approval, and the approved stopping point independently.
 
@@ -74,6 +75,15 @@ are allowed; name the mode for each PR.
 The survey's passing rollup is a classifier, not the complete gate: confirm that every
 expected required check actually registered and passed for the head being landed.
 Pending, missing or unrecognized results hold the PR.
+
+### What needs no approval
+
+The owner has handed over the merge of a bot PR when all of these hold: individual mode
+applies, every update in it is a patch or a minor of a 1.x or later version, Step 2's
+review found nothing to hold, no case under "Stop and ask" applies, and every required
+check passed on the current head. Merge it with
+`gh pr merge <number> --squash --match-head-commit <sha>` and report it. Everything else
+goes through the gate below.
 
 ### The approval gate
 

@@ -1,28 +1,31 @@
 ---
 name: shipping-issues
 description: >
-  Turns one GitHub issue into one pull request that waits for the owner: picking the
-  next ready issue or a named one, a branch from the latest main, the implementation
-  test first, a check of every acceptance criterion, pnpm check:source, a review of the
-  own diff, the pull request with Closes #N, and repairing red CI. Never merges. Use
-  when asked to ship, implement, work on or pick up an issue, to do the next issue, or
-  to continue the backlog, on a developer's machine or in a cloud session.
+  Turns one GitHub issue into one merged pull request: picking the next ready issue or a
+  named one, a branch from the latest main, the implementation test first, a check of
+  every acceptance criterion, pnpm check:source, a review of the own diff, the pull
+  request with Closes #N, repairing red CI, and the squash merge once the checks are
+  green, or leaving it open when the owner has to decide. Use when asked to ship,
+  implement, work on or pick up an issue, to do the next issue, or to continue the
+  backlog, on a developer's machine or in a cloud session.
 ---
 
 # Shipping Issues
 
-**Owns:** the way from an open issue to a pull request with green checks. **Does not
-own:** the labels and what an issue must contain (`triaging-issues`); the order of work
-on a behaviour change (`developing-test-first`); the commits (`committing-changes`); the
-pull request itself (`opening-pull-requests`).
+**Owns:** the way from an open issue to a merged pull request. **Does not own:** the
+labels and what an issue must contain (`triaging-issues`); the order of work on a
+behaviour change (`developing-test-first`); the commits (`committing-changes`); the pull
+request itself (`opening-pull-requests`).
 
-**One request, one issue, one pull request. The owner reviews and merges each one.**
-Stop after opening it; do not start the next issue unless asked.
+**One request, one issue, one pull request.** The owner has handed the merge to the
+agent: it merges its own pull request when section 8 allows it. Then stop; do not start
+the next issue unless asked.
 
 **Asking for an issue to be shipped is the sign-off for exactly these writes:** commits
-on the issue's own branch, pushing that branch, one pull request for it, and edits to
-that pull request. Not a merge, not auto-merge, not a push to `main`, not closing or
-relabelling another issue, not a new dependency unless the issue names it.
+on the issue's own branch, pushing that branch, one pull request for it, edits to that
+pull request, its squash merge under section 8, and removing `blocked: dependency` from
+the issues it unblocks. Not auto-merge, not another pull request's merge, not a push to
+`main`, not closing another issue, not a new dependency unless the issue names it.
 
 ## 1. Look before starting
 
@@ -107,11 +110,33 @@ issue waits for, and stop.
 - Never weaken a gate, skip a test or bypass a hook to turn a check green.
 - A conflict with `main`: merge `main` into the branch. No force-push.
 
-## 8. Report
+## 8. Merge, or leave it to the owner
 
-The pull request's link, what changed for a reader of the site, what to look at, what is
-still open, and which issues become ready once this one is merged. Those carry
-`blocked: dependency`; the label is removed after the merge, as `triaging-issues` says.
+Merge only when all of these hold for the head commit as it is now:
+
+- every required check is green, and none is pending or missing;
+- every acceptance criterion was shown in section 5;
+- no review comment is unanswered;
+- nothing under "Stop and ask when" applies, no gate is weakened, no workflow permission
+  is widened, and the owner did not ask to see this one first.
+
+```bash
+gh pr merge <number> --squash --match-head-commit <sha>
+```
+
+- Never `--admin`, never `--auto`. Without a usable `gh pr merge`, use the session's
+  GitHub tools, or `gh api -X PUT repos/{owner}/{repo}/pulls/<number>/merge` with
+  `merge_method=squash` and `sha=<sha>`.
+- GitHub deletes the branch. Check that the pull request is merged and the issue closed.
+- Remove `blocked: dependency` from each issue whose every `Depends on: #N` is now
+  closed, as `triaging-issues` says.
+- One condition does not hold: leave the pull request open, and say which one and what
+  the owner has to decide.
+
+## 9. Report
+
+The pull request's link and whether it is merged, what changed for a reader of the site,
+how to look at it, what is still open, and which issues became ready.
 
 ## Stop and ask when
 
