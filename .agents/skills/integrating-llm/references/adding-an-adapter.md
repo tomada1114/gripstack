@@ -8,9 +8,9 @@ per-file budget `eslint.config.mjs` sets.
 ## Before you start
 
 **REQUIRED:** `managing-dependencies` if the vendor ships an SDK you mean to use — it is
-a runtime dependency, needs a human's sign-off, and the review record it owes is settled
-before the code, not after. Plain `fetch`, as the OpenRouter adapter uses, needs none.
-**REQUIRED:** `writing-tests` for the contract suite's own conventions.
+a runtime dependency, needs a review record, which is settled before the code, not
+after. Plain `fetch`, as the OpenRouter adapter uses, needs none. **REQUIRED:**
+`writing-tests` for the contract suite's own conventions.
 
 The adapter itself is the smaller half of this work. The larger half is the gate and
 boundary files that assert against the AI layer's shape, listed under "The gates that

@@ -1,34 +1,33 @@
-name: Task
-description: Repository work — tooling, automation, refactor, hardening, or docs
+name: 作業
+description: リポジトリの作業（ツール、自動化、リファクタリング、堅牢化、文書）
 labels: ["chore"]
 body:
   - type: markdown
     attributes:
       value: |
-        Triage assigns a `priority: P0`–`P3` label; leave it unset when filing.
-        A task whose approach is not settled yet gets `blocked: design` and is
-        not picked up automatically until that is cleared.
+        `priority: P0`〜`P3` のラベルは後で付けます。作成時は空のままにしてください。
+        やり方がまだ決まっていない作業には `blocked: design` を付け、外れるまで着手しません。
   - type: textarea
     id: problem
     attributes:
-      label: What is wrong today
-      description: Current behavior, with `path:line` where you can point at it.
+      label: 今の問題
+      description: 今の動作。場所を示せるなら `path:line` も書いてください。
     validations:
       required: true
   - type: textarea
     id: done
     attributes:
-      label: Done means
+      label: 完了の条件
       description: >-
-        The observable result that closes this issue, as something a reviewer
-        can check without guessing. Name the test or command that proves it.
+        この issue を閉じられる、目で確かめられる結果。推測せずに確かめられるように、
+        それを示すテストかコマンドの名前も書いてください。
     validations:
       required: true
   - type: input
     id: dependencies
     attributes:
-      label: Dependencies
-      description: Issues that must land first. Leave empty when there are none.
+      label: 依存する issue
+      description: 先に終わっている必要がある issue。無ければ空のままにしてください。
       placeholder: "Depends on: #12"
     validations:
       required: false

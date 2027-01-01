@@ -17,8 +17,7 @@ what order, from which server — and what that evidence looks like in a pull re
 **Does not own:** the rules for starting a server beside the developer's, which
 AGENTS.md's "Running a server without taking over the developer's" states and this skill
 follows; writing a page or a Route Handler (`building-app-routes`); a smoke assertion's
-body and file (`writing-tests`); the visual review of a screen (`designing-ui`); the
-pull request's mechanics (`opening-pull-requests`).
+body and file (`writing-tests`); the visual review of a screen (`designing-ui`).
 
 No browser and no E2E harness, deliberately — `tests/server-smoke.test.ts` records the
 decision. Nothing here adds one, and proposing one is a dependency and a gate change,
@@ -112,13 +111,26 @@ Ask in one message, not a conversation:
 
 ## The evidence a pull request carries
 
-Under the template's Test Plan, for each thing observed rather than asserted:
+Under the template's 動作確認, for each thing observed rather than asserted:
 
 - the exact command or request, as run (`curl -sS -i http://127.0.0.1:<port>/en`);
 - the tail of the output that shows the behavior — the status line, the header, the few
   lines of body or error that matter — not the whole log;
 - which server and build it came from (`next dev`, or `next start` after a fresh build);
 - what a human saw, item by item, and "not checked" for anything nobody looked at.
+
+A change that shows on a screen also carries screenshots of that screen from the running
+app, in both locales, with the state before the change beside it when that helps to
+judge it. Take them with the host's own browser; nothing is added to `package.json` for
+it. To show an image in the body without leaving it in `main`:
+
+1. Commit the images under `.github/screenshots/` on the pull request's branch and push.
+2. Paste each as
+   `![/ja](https://raw.githubusercontent.com/<owner>/<repo>/<full SHA>/.github/screenshots/<file>.png)`,
+   with the SHA of that commit. The URL keeps working after the branch is gone.
+3. Remove the images in the next commit. The squash merge then adds none of them.
+
+A change with nothing on a screen says so in one line there instead.
 
 Redact before pasting: a home directory path becomes `~/…`, a worktree path the
 repository-relative one, and no credential, cookie, or authorization header appears.
@@ -137,6 +149,7 @@ repository-relative one, and no credential, cookie, or authorization header appe
 - [ ] That server was on a free port, from this checkout, of the current code.
 - [ ] Any MCP call named your port.
 - [ ] A human was asked once, with a command, steps, items, and what to send back.
-- [ ] The pull request carries the commands and output tails, redacted.
+- [ ] The pull request carries the commands and output tails, redacted, and screenshots
+      when a screen changed.
 - [ ] No server of yours is listening, and `git status --porcelain` shows only the
       change.

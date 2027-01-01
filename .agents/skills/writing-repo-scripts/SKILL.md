@@ -172,5 +172,3 @@ pull request:
    step, or `tests/ci-sync.test.ts` fails.
 6. A header comment saying what it does, how it is run, and whether it refuses or skips
    outside a git work tree.
-
-**BACKGROUND:** `updating-docs` for the other changes that move two files at once.

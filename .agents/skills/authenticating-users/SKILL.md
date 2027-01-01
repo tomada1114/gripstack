@@ -29,7 +29,7 @@ service would hold user data elsewhere; writing it ourselves would make our mist
 reader's problem.
 
 Accepted: security updates are ours to follow. An update of this library is never left
-waiting in the queue. **REQUIRED:** `merging-dependency-prs`.
+waiting in the queue.
 
 ## Providers
 

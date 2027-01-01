@@ -15,10 +15,10 @@ description: >
 **Owns:** turning this repository into a new application — the rename, what the new app
 keeps, removing the AI layer whole, the locale decision, and when the design direction
 gets settled. **Does not own:** how a skill is authored or linked (`authoring-skills`);
-the README's own prose (`updating-docs`); what a gate file may contain
-(`changing-gates`); working inside the App Router tree (`building-app-routes`); the
-port, its adapters, and swapping one provider for another (`integrating-llm`); what a
-settled direction contains and how the tokens are edited (`designing-ui`).
+the README's own prose; what a gate file may contain (`changing-gates`); working inside
+the App Router tree (`building-app-routes`); the port, its adapters, and swapping one
+provider for another (`integrating-llm`); what a settled direction contains and how the
+tokens are edited (`designing-ui`).
 
 There is deliberately no bootstrap script. The one this repository used to ship was
 profile-driven machinery that rewrote the tree and then deleted itself, so the only
@@ -125,9 +125,8 @@ installed while nobody uses the app yet. Turn it on in one PR before the first r
 | `.github/dependabot.yml` | `cooldown.default-days`, in both blocks | 0   | 7          |
 
 - In the same PR, rewrite what describes the cooldown as off: the comments beside both
-  settings, SECURITY.md's "Supply-chain posture", CONTRIBUTING.md's "Dependency
-  cooldown", the cooldown section of `managing-dependencies`, and F3 in
-  `merging-dependency-prs`' failure modes.
+  settings, SECURITY.md's "Supply-chain posture", and the cooldown section of
+  `managing-dependencies`.
 - Run `pnpm install`. If it refuses a locked version younger than seven days, wait for
   it to age, or ask the owner for the exact-version exception `managing-dependencies`
   describes.

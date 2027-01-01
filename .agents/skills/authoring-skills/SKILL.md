@@ -13,7 +13,8 @@ description: >
 
 **Owns:** how a skill in this repository is written, linked, and kept from silently
 failing to load. **Does not own:** the content of any single skill; the contract for a
-script (`writing-repo-scripts`); which document a fact belongs in (`updating-docs`).
+script (`writing-repo-scripts`); which document a fact belongs in (AGENTS.md's "Where to
+write what").
 
 ## One authored tree, one symlink per skill
 

@@ -1,18 +1,18 @@
-name: Feature request
-description: Propose a consumer-visible improvement
+name: 機能の提案
+description: 使う人に見える改善を提案する
 title: "feat: "
 labels: ["enhancement"]
 body:
   - type: textarea
     id: problem
     attributes:
-      label: Problem
-      description: Describe the use case and current limitation.
+      label: 困っていること
+      description: 使う場面と、今できないことを書いてください。
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: Proposed behavior
+      label: 提案する動作
     validations:
       required: true

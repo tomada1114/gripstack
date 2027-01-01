@@ -2,40 +2,36 @@
 name: managing-dependencies
 description: >
   Covers whether a package may be added to this repository and what happens at install
-  time: the sign-off and review record a new dependency needs, verifying a change before
-  it lands, SemVer range versus exact pin, the minimumReleaseAge cooldown, the
-  supply-chain settings in pnpm-workspace.yaml, the typescript version ceiling, and the
-  manual pin for .mcp.json's MCP servers. Use when adding, bumping, or removing a
-  package by hand, editing package.json's dependencies or .mcp.json's MCP server
-  version, an install fails on a peer range or lifecycle script, or someone proposes
-  raising typescript.
+  time: the review record a new dependency needs, verifying a change before it lands,
+  SemVer range versus exact pin, the minimumReleaseAge cooldown, the supply-chain
+  settings in pnpm-workspace.yaml, the typescript version ceiling, and the manual pin
+  for .mcp.json's MCP servers. Use when adding, bumping, or removing a package by hand,
+  editing package.json's dependencies or .mcp.json's MCP server version, an install
+  fails on a peer range or lifecycle script, or someone proposes raising typescript.
 ---
 
 # Managing Dependencies
 
 **Owns:** whether a package may exist in this repository at all, and what happens at
-install time. **Does not own:** landing an existing bot PR (`merging-dependency-prs`).
+install time. **Does not own:** the workflow files that review a dependency in CI
+(`changing-gates`).
 
 This repository is a private application. Nothing here is packed, published, or consumed
 as a tarball, so a dependency is judged by what it costs to install and to run — never
 by what it would do to a published surface.
 
-## A dependency is a sign-off change
+## A new package needs a review record
 
 Any new package — runtime or dev, a direct `package.json` entry, or a new MCP server in
-`.mcp.json` — needs the review record below and the owner's sign-off **before**
-`pnpm add` runs or the `.mcp.json` entry is written. An agent writes the record,
-proposes the change, and stops: nothing is installed or committed until the owner says
-yes, and a decline ends the change. An issue that names the package has settled this.
-Removing a package or bumping one is not a new package: "Removing one" and "Range vs.
-pin" below cover those.
+`.mcp.json` — needs the review record below **before** `pnpm add` runs or the
+`.mcp.json` entry is written. Removing a package or bumping one is not a new package:
+"Removing one" and "Range vs. pin" below cover those.
 
 ## The review record a new dependency needs
 
-Adding a dependency is a permanent supply-chain commitment, so the record is what the
-proposal above carries, and then what the PR that adds the package carries. Missing one
-item is not a detail to fill in later — it means the review has not actually happened
-yet, so the proposal is not ready to send.
+Adding a dependency is a permanent supply-chain commitment, so the PR that adds the
+package carries the record. Missing one item is not a detail to fill in later — it means
+the review has not actually happened yet.
 
 - Why a small hand-written helper or a Node builtin cannot replace it. `node:util`'s
   `parseArgs` covers subcommands (`allowPositionals`) and rejects unknown flags
@@ -63,9 +59,8 @@ an advisory is handled by a bot PR instead of paging whoever reads that schedule
 
 ## Removing one
 
-Removing is routine and needs no sign-off: `pnpm remove <package>` drops the entry and
-regenerates `pnpm-lock.yaml`, and the change is verified by the steps below like any
-other.
+Removing needs no review record: `pnpm remove <package>` drops the entry and regenerates
+`pnpm-lock.yaml`, and the change is verified by the steps below like any other.
 
 ## Verifying a dependency change before it lands
 
@@ -88,7 +83,6 @@ or lockfile change is never verified by mocking the package manager.
   and nothing downstream can tell that apart from a real resolution. Regenerate instead,
   with `pnpm install --lockfile-only` when you want the lockfile without the install.
 - Dev dependencies are kept current by bot PRs plus the lockfile, not by hand.
-  **REQUIRED:** `merging-dependency-prs` to land one.
 
 ## Families move together
 
@@ -136,7 +130,7 @@ the protections rather than quieting the failure.
 
 Follow [the MCP server procedure](references/mcp-servers.md) for the server pinned by
 hand in `.mcp.json` and `.codex/config.toml`: it is outside pnpm's lockfile and bot
-updates. Adding a server still needs the dependency sign-off above.
+updates. Adding a server still needs the review record above.
 
 ## TypeScript version ceiling
 
@@ -156,8 +150,3 @@ range actually caps at. Patches inside the current minor arrive as PRs as usual.
 
 Do not "upgrade typescript to latest." Raising this ceiling is a coordinated upgrade —
 `typescript-eslint` has to raise its own peer range first — not a routine bump.
-
-## Handoff
-
-**REQUIRED:** `merging-dependency-prs` for landing an already-open bot PR against these
-rules.

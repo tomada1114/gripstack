@@ -1,25 +1,25 @@
-name: Bug report
-description: Report reproducible incorrect behavior
+name: 不具合の報告
+description: 再現できる誤った動作を報告する
 title: "bug: "
 labels: ["bug"]
 body:
   - type: textarea
     id: description
     attributes:
-      label: What happened?
-      description: Include expected and actual behavior.
+      label: 何が起きたか
+      description: 期待した動作と、実際の動作を書いてください。
     validations:
       required: true
   - type: textarea
     id: reproduction
     attributes:
-      label: Minimal reproduction
+      label: 再現する最小の手順
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: Node.js version and browser
-      description: Include the browser and OS too if the bug is UI-related.
+      label: Node.js のバージョンとブラウザ
+      description: 画面の不具合なら、ブラウザと OS も書いてください。
     validations:
       required: true
