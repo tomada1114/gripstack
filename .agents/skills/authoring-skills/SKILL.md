@@ -67,12 +67,14 @@ Enforced by: `tests/skills-frontmatter.test.ts`, which owns the numbers.
 
 ## A skill stands alone
 
-A skill is copied to other repositories as it is, so its text has to hold there.
+A skill is read alone, in a clone or a cloud environment that has nothing else.
 
-- It holds how one kind of work is done, not what this application decided. A fact about
-  this application goes in its documents; say what kind of document, and let AGENTS.md's
-  "Where to write what" table say where. A path under the documents directory in a skill
-  fails the check.
+- It holds how one kind of work is done, and the design decisions behind that work, in
+  the present tense with the reason and what would change the decision. An agent that
+  touches the code then meets the decision without looking for it.
+- What the product is, its screens, its copy and its look go in the documents; say what
+  kind of document, and let AGENTS.md's "Where to write what" table say where. A path
+  under the documents directory in a skill fails the check.
 - It names only skills that exist in this repository, and nothing in a home directory.
   Someone else's clone and a cloud environment have neither your personal skills nor
   your plugins. If a step needs one, write the step down here.
