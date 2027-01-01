@@ -8,7 +8,7 @@ import { MANAGED_LABELS } from "../scripts/label-pr.mjs";
 import { parseLabelManifest } from "../scripts/lib/labels-manifest.mjs";
 
 // `.github/labels.yml` is the single declarative source for this
-// repository's label taxonomy (the `triaging-issues` skill).
+// repository's label taxonomy.
 // This is a static, filesystem-only check: an issue form or a workflow must
 // not be able to name a label the manifest does not declare, so GitHub does
 // not silently drop it (AGENTS.md warns about exactly that).

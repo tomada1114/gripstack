@@ -69,8 +69,8 @@ import { readText, repoRoot, walk } from "./repo-tree";
  * are being built against a direction nobody chose. It is listed here rather
  * than in a suite of its own because this inventory is already the checklist
  * a new app works through, and a second list is one a new app never runs.
- * `docs/product.md` carries the product marker until the new app describes its
- * purpose, core actions and non-goals, immediately after renaming.
+ * The product marker stands in a template's product description until the new app
+ * replaces it, immediately after renaming.
  */
 const PLACEHOLDERS = [
   "my-package",
@@ -107,7 +107,7 @@ const PLACEHOLDERS = [
  * and a fork replaces them like any other row.
  *
  * The product and design-direction rows sit outside that count:
- * `docs/product.md` carries the product marker; the stylesheet and
+ * a template's product description carries the product marker; the stylesheet and
  * `docs/design.md` carry the other until a new app settles its direction,
  * which `starting-an-app` sequences after the rename.
  */
@@ -149,7 +149,7 @@ describe("the template's own identity strings", () => {
     "scripts/check-staged.mjs",
     ".github/workflows/ci.yml",
     ".agents/skills/changing-gates/SKILL.md",
-    "docs/product.md",
+    "docs/product/requirements.md",
   ])("are looked for in %s", (relative) => {
     expect(scanned).toContain(relative);
   });

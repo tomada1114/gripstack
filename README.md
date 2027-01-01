@@ -12,14 +12,14 @@ The reader causes the symptom, finds the line that allows it, picks a fix, and t
 learns its name. What the screen shows was recorded from real runs, on a real
 PostgreSQL, HTTP server or browser.
 
-The site is not public yet. What it is for is in [docs/product.md](docs/product.md),
-what it has to do in [docs/product/requirements.md](docs/product/requirements.md), and
-the look in [docs/design.md](docs/design.md), with a mock that opens in a browser:
+The site is not public yet. What it has to do is in
+[docs/product/requirements.md](docs/product/requirements.md), and the look in
+[docs/design.md](docs/design.md), with a mock that opens in a browser:
 [docs/design/mock/final.html](docs/design/mock/final.html).
 
 It is developed with coding agents and by hand under the same rules: `AGENTS.md` holds
 what every change is held to, `.agents/skills/` how each kind of change is made and the
-design decisions behind it, and [`docs/`](docs/README.md) what the product is.
+design decisions behind it, and [`docs/`](docs/README.md) what the site does.
 
 ## State of the tree
 
