@@ -82,4 +82,4 @@ than passing slowly.
 Review the diff of every fixture you touched, then commit normally. If
 `scripts/check-staged.mjs` blocks the commit, a credential is in the staged content:
 scrub the fixture and record again. Never `--no-verify` — it disables the secret check
-along with everything else, and AGENTS.md's "Security and human approval" rules it out.
+along with everything else, and AGENTS.md's "Security" rules it out.

@@ -3,7 +3,7 @@
 Gripstack is a learning site for engineering fundamentals. What it is for is in `docs/`;
 start at [docs/README.md](docs/README.md). How it is built, and why, is in the skills.
 This file is what every coding agent has to know before it knows its task: how to check
-a change, how the source is laid out, and which decisions need a human.
+a change, how the source is laid out, and which rules hold in every task.
 
 Codex reads this file and `.agents/skills/` directly. Claude Code reads the same text
 through `CLAUDE.md`, which only imports this file, and through one symlink per skill
@@ -54,7 +54,7 @@ These do not end, or write outside the checkout:
 pnpm dev           # development server on http://localhost:3000; does not end
 pnpm start         # serve the last production build; does not end
 pnpm repo:labels   # writes to GitHub: create or update labels from .github/labels.yml
-pnpm repo:ruleset  # writes to GitHub: apply .github/rulesets/; needs an admin, so a human runs it
+pnpm repo:ruleset  # writes to GitHub: apply .github/rulesets/; needs an admin's token
 ```
 
 - Hooks and CI call these scripts and define no check of their own.
@@ -164,10 +164,8 @@ shows at start-up may hold names only.
 | `committing-changes`     | making commits, and recovering when the pre-commit hook refuses one                     |
 | `opening-pull-requests`  | opening a pull request, or updating the one already open                                |
 
-## Security and human approval
+## Security
 
-- **Commit, push and pull request need a human's request**, given in the session or by a
-  [standing exception](#standing-exceptions).
 - Never read or write `.env*` (the `.example`, `.sample` and `.template` variants are
   fine) or anything under `secrets/`: no `cat`, no `grep`, no copy. `.env.example` and
   `src/server/env.ts` list every name the process reads.
@@ -184,24 +182,6 @@ shows at start-up may hold names only.
   no skipped or deleted test. If a gate is wrong, say so and let a human decide.
 - When a command is denied, by a setting, a hook or a person, do not look for another
   spelling of it. Fix what made it look necessary, or stop and ask.
-
-### Standing exceptions
-
-A request that loads one of these skills is the sign-off for exactly the writes listed,
-for that request only:
-
-- `committing-changes`: commits on the current branch, and pushing that branch when the
-  request asked for a push.
-- `opening-pull-requests`: pushing the current branch, `gh pr create` for it, and
-  `gh pr edit` on its own open pull request.
-- `shipping-issues`: commits on the issue's own branch, pushing it, and one pull request
-  for it.
-- The owner asking for an issue: `gh issue create` for each issue asked for, with the
-  labels `triaging-issues` gives it. An issue you thought of yourself is drafted in the
-  reply and waits for a yes.
-
-None of them covers a merge, a force-push, a push to the default branch, a bypassed
-hook, a weakened gate or a new dependency.
 
 ## Enforcement layers
 

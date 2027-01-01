@@ -6,7 +6,7 @@
 //
 // Requires the `gh` CLI, authenticated against the current repository.
 // Read-only: this script never mutates PR or branch state, and it is the only
-// step of the skill that runs without human approval.
+// step of the skill that only reads.
 //
 // This file is the dispatcher: it calls `gh`, shapes the rows, and prints
 // them. The classifiers it applies to each row are pure functions in

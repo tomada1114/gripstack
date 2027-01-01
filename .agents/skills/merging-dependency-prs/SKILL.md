@@ -4,26 +4,25 @@ description: >
   Use when landing open Dependabot or Renovate pull requests, clearing a backlog of
   dependency updates, or several PRs contest the same lockfile. Covers the read-only
   survey, pre-1.0 minor updates treated as major risk, review of source and lockfile
-  changes, coordinated framework families, an exact approval plan, individual merges or
-  a combined branch built with the owning package tool, and closing originals only after
+  changes, coordinated framework families, an exact plan, individual merges or a
+  combined branch built with the owning package tool, and closing originals only after
   their replacement lands.
 ---
 
 # Merging Dependency PRs
 
-**Owns:** landing already-open dependency PRs: survey, review, approval scope, landing
-mode, the combined branch, and cleanup. **Does not own:** whether a package may be added
-or bumped, the release-age cooldown, or supply-chain settings (`managing-dependencies`).
+**Owns:** landing already-open dependency PRs: survey, review, the plan, landing mode,
+the combined branch, and cleanup. **Does not own:** whether a package may be added or
+bumped, the release-age cooldown, or supply-chain settings (`managing-dependencies`).
 
 ## Operating contract
 
 - **Input:** all open bot PRs, or an explicitly selected subset.
 - **Output:** verified merged PRs or a combined PR, plus held and superseded originals.
-- **Approval:** do the survey and review first, present the exact plan below, then wait
-  for one approval covering that plan. Carry out its approved actions without asking
-  again per merge. Green CI and a branch choice provide no write authorization.
-- **Boundary:** keep each check tied to the current head; honor repository-required
-  checks, review, human approval, and the approved stopping point independently.
+- **Order:** survey and review first, then the exact plan below, then the merges. Green
+  CI alone is not a review.
+- **Boundary:** keep each check tied to the current head; honor the repository's
+  required checks.
 
 ## Step 1: Survey
 
@@ -56,15 +55,15 @@ Treat a framework family as one reviewed unit:
 If open PRs leave a family split, complete it on the combined branch and list the exact
 companion packages and target ranges in the plan. Adding a package still needs the
 separate dependency decision that `managing-dependencies` owns. A framework major needs
-the migration decision in "Stop and ask" before it becomes eligible.
+the migration decision in "Hold" before it becomes eligible.
 
 Classify npm updates as direct manifest changes or lockfile-only indirect changes.
 `pnpm add` cannot reproduce the latter without adding a direct dependency. They may use
 individual mode when its conditions hold; otherwise hold them before choosing the
-combined scope, and exclude them from its approval plan and superseded closures. A
-different reproduction procedure needs its own concrete plan before execution.
+combined scope, and exclude them from its plan and superseded closures. A different
+reproduction procedure needs its own concrete plan before execution.
 
-## Step 3: Choose a mode and get approval
+## Step 3: Choose a mode and write the plan
 
 Merge individually only when at most three eligible PRs have no contested paths and each
 is clean with passing current-head checks. Otherwise build a combined PR: more PRs,
@@ -75,9 +74,9 @@ The survey's passing rollup is a classifier, not the complete gate: confirm that
 expected required check actually registered and passed for the head being landed.
 Pending, missing or unrecognized results hold the PR.
 
-### The approval gate
+### The plan
 
-Present one concrete plan that names:
+Write one concrete plan that names:
 
 - Every selected PR, its reviewed head and diff, landing mode, exact packages and target
   ranges, every major/0.x minor, the release-note review, and any family completion.
@@ -85,51 +84,47 @@ Present one concrete plan that names:
   which originals and branches will close or be deleted after a combined merge.
 - Every planned `@dependabot rebase` comment, with its target PR, and every CI rerun,
   with its run/job ID and reason. Use a bot's supported route only for that bot.
-- The rebases that an earlier approved merge may force on the remaining approved PRs.
-  The one approval covers those necessary rebases too; Step 4 revalidates each new head.
-- Which cases are held for a separate decision, and whether the run stops at an open
-  verified combined PR or at a merge.
+- The rebases that an earlier merge may force on the remaining planned PRs; Step 4
+  revalidates each new head.
+- Which cases are held, and why.
 
-Wait for approval and record that scope. A new PR, package, major, rerun, comment or
-landing mode outside it needs fresh approval. "Stop and ask" applies outside any batch
-approval; do not stretch a green check or an approved package into another decision.
+A PR, package, major or landing mode that turns up later goes through Step 2 and into
+the plan before it lands.
 
-## Step 4: Execute the approved plan
+## Step 4: Execute the plan
 
 Follow [landing and lockfile verification](references/landing.md) for the selected mode.
-The combined branch starts from the current default branch and applies approved bumps
+The combined branch starts from the current default branch and applies the planned bumps
 with their owning tool; it never integrates a bot branch's commits.
 
 For npm packages, preserve the manifest's range style with `pnpm add` or `pnpm add -D`.
-For an Action, copy the approved full SHA and its version comment exactly. Inspect the
-regenerated lockfile against the approved PR diffs and family completion: eliminate
-unapproved package changes with the owning tool, never by hand-editing the lockfile. If
-that cannot be done inside the approved plan, stop and retain the evidence.
+For an Action, copy the reviewed full SHA and its version comment exactly. Inspect the
+regenerated lockfile against the reviewed PR diffs and family completion: eliminate
+unplanned package changes with the owning tool, never by hand-editing the lockfile. If
+that cannot be done inside the plan, stop and retain the evidence.
 
 Record the head covered by every review. Any changed head, including a bot rebase,
 invalidates the old-head evidence: repeat Step 2's complete diff, release-note,
-Action-pin and lockfile review before proceeding. Compare the new content with the
-approved plan; hold a change outside that scope for fresh approval. This applies to
-individual PRs and combined branches, even when the rebase itself was already approved.
+Action-pin and lockfile review before proceeding, and compare the new content with the
+plan. This applies to individual PRs and combined branches.
 
-Run the repository's local gate, then recheck the exact published head's CI, feedback,
-and required approvals before merging. Resolve only settled mechanical failures in
-scope; a migration or other judgment call is held for the human.
+Run the repository's local gate, then recheck the exact published head's CI and feedback
+before merging. Resolve only settled mechanical failures in scope; a migration is held.
 
 Close superseded originals with a pointer only after the combined PR is confirmed
 merged. If it is left open or abandoned, the originals stay open too.
 
-## Stop and ask
+## Hold
 
-These require a separate decision even if a batch was approved:
+These do not land as a routine bump. Keep the PR open and report it:
 
 - An Action update that widens `permissions:`, adds a secret, or changes a trigger.
 - A maintainer, owner or source change, including a new registry or repository source.
 - A new package in the lockfile or a new `allowBuilds` entry; an unrelated package
-  update not named by the approved PR diffs or family completion.
+  update not named by the reviewed PR diffs or family completion.
 - A bump that is green only after relaxing a gate, supply-chain setting or Action pin.
-- A framework major, whose migration must be explicitly approved before this workflow
-  plans its landing; a newly discovered breaking change outside the approved plan.
+- A framework major, whose migration is work of its own; a newly discovered breaking
+  change.
 - A conflict or failure whose resolution changes application behavior or needs a new
   dependency/architecture choice.
 
@@ -139,6 +134,6 @@ Action or weaken a gate to land a bump. Retain the PR and worktree when stopped.
 ## Step 5: Report
 
 Report each merged PR and what landed, each held PR and its reason, each confirmed
-superseded closure, and any real CI error with its job/head evidence. Include the
-approved plan, package/lockfile review, local checks, final heads and remaining work.
-Partial execution is reported as partial, never as a completed batch.
+superseded closure, and any real CI error with its job/head evidence. Include the plan,
+package/lockfile review, local checks, final heads and remaining work. Partial execution
+is reported as partial, never as a completed batch.

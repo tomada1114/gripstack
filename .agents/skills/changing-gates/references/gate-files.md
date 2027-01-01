@@ -100,7 +100,7 @@ The judgment half no test encodes:
 Renaming a job that is a required context, gating one with `if:` or `paths:`, or adding
 a job that should block merges also edits `.github/rulesets/main.json` in the same pull
 request (`tests/ruleset-contexts.test.ts` catches a stale context locally), and the live
-ruleset only follows once the owner re-runs `pnpm repo:ruleset`:
+ruleset only follows once `pnpm repo:ruleset` runs again:
 [required-checks.md](required-checks.md).
 
 ## `lefthook.yml`

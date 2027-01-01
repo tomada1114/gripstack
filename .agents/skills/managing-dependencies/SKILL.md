@@ -26,9 +26,9 @@ Any new package — runtime or dev, a direct `package.json` entry, or a new MCP 
 `.mcp.json` — needs the review record below and the owner's sign-off **before**
 `pnpm add` runs or the `.mcp.json` entry is written. An agent writes the record,
 proposes the change, and stops: nothing is installed or committed until the owner says
-yes, and a decline ends the change. No standing exception covers a new dependency
-(`AGENTS.md` › "Standing exceptions"). Removing a package or bumping one is not a new
-package: "Removing one" and "Range vs. pin" below cover those.
+yes, and a decline ends the change. An issue that names the package has settled this.
+Removing a package or bumping one is not a new package: "Removing one" and "Range vs.
+pin" below cover those.
 
 ## The review record a new dependency needs
 

@@ -1,12 +1,12 @@
 ---
 name: shipping-issues
 description: >
-  Turns one GitHub issue into one pull request that waits for the owner: picking the
-  next ready issue or a named one, a branch from the latest main, the implementation
-  test first, a check of every acceptance criterion, pnpm check:source, a review of the
-  own diff, the pull request with Closes #N, and repairing red CI. Never merges. Use
-  when asked to ship, implement, work on or pick up an issue, to do the next issue, or
-  to continue the backlog, on a developer's machine or in a cloud session.
+  Turns one GitHub issue into one pull request: picking the next ready issue or a named
+  one, a branch from the latest main, the implementation test first, a check of every
+  acceptance criterion, pnpm check:source, a review of the own diff, the pull request
+  with Closes #N, and repairing red CI. Use when asked to ship, implement, work on or
+  pick up an issue, to do the next issue, or to continue the backlog, on a developer's
+  machine or in a cloud session.
 ---
 
 # Shipping Issues
@@ -16,13 +16,7 @@ own:** the labels and what an issue must contain (`triaging-issues`); the order 
 on a behaviour change (`developing-test-first`); the commits (`committing-changes`); the
 pull request itself (`opening-pull-requests`).
 
-**One request, one issue, one pull request. The owner reviews and merges each one.**
-Stop after opening it; do not start the next issue unless asked.
-
-**Asking for an issue to be shipped is the sign-off for exactly these writes:** commits
-on the issue's own branch, pushing that branch, one pull request for it, and edits to
-that pull request. Not a merge, not auto-merge, not a push to `main`, not closing or
-relabelling another issue, not a new dependency unless the issue names it.
+**One issue, one pull request.**
 
 ## 1. Look before starting
 
@@ -62,7 +56,7 @@ issue waits for, and stop.
 - Compare it with the code as it is now. When the issue is wrong or out of date in a way
   that changes the result, stop and say so before writing code.
 - A choice the issue leaves open: take the option that is easy to undo, and write it in
-  the pull request. A choice that is hard to undo waits for the owner.
+  the pull request. Name a choice that is hard to undo before building on it.
 
 ## 4. Implement
 
@@ -117,6 +111,6 @@ still open, and which issues become ready once this one is merged. Those carry
 
 - the issue needs an account, a purchase, a key, a setting on GitHub or Cloudflare, or a
   dependency it does not name;
-- it would publish something, or drop or rebuild stored data;
+- it would drop or rebuild stored data;
 - two readings of the issue lead to different products;
 - the gate itself looks wrong.

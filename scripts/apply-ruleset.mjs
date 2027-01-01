@@ -7,9 +7,8 @@
 // Usage:
 //   node scripts/apply-ruleset.mjs
 //
-// A human-run, admin-only step: applying a ruleset needs repository admin
-// rights, so it never runs from CI or a hook, and running it against the live
-// repository needs sign-off like any other remote write. "Use this template"
+// An admin-only step: applying a ruleset needs repository admin rights, so it
+// never runs from CI or a hook. "Use this template"
 // copies no rulesets, so every repository made from the template runs it once.
 //
 // Idempotent and additive: each file is matched by its own `name` and `target`

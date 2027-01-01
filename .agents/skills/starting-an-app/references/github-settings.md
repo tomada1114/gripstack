@@ -1,10 +1,8 @@
 # The GitHub settings a new repository needs
 
 "Use this template" copies files, not settings, so a new repository starts with none of
-these. An admin turns each on once, before the first pull request merges. Every item is
-a remote write the owner signs off on; an agent prepares and verifies, and does not run
-it. The label set is the exception: an agent may run `pnpm repo:labels` when its task
-needs the labels.
+these. Each is turned on once, with an admin's token, before the first pull request
+merges.
 
 - **Secret scanning** and **push protection** (Settings › Advanced Security): the
   server-side net for a secret the pre-commit guard does not recognise, or that a

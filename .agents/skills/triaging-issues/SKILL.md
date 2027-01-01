@@ -101,21 +101,14 @@ prompt follow-up that closes the blocker.
 
 `AGENTS.md` › "Conventions" says an improvement spotted outside the current scope is
 noted, not made. Noting it means an issue with a type label, a `path:line`, and a close
-condition, exactly as "What an issue body must contain" asks. Filing is a remote write:
-it is yours only when the owner asked for the issue. Otherwise draft the title, labels,
-and body in the reply and wait for a yes, or — where filing is not yours to do at all —
-list the finding in the pull request description. Never widen the pull request to fix
-it. A finding that is an exploitable vulnerability takes the private route under "Type
-labels" instead, never an issue or a pull request description.
+condition, exactly as "What an issue body must contain" asks. Never widen the pull
+request to fix it. A finding that is an exploitable vulnerability takes the private
+route under "Type labels" instead, never an issue or a pull request description.
 
 ## Requests from daily use
 
 A friction or an idea that comes up while using the app is routed the moment it is
-raised, so it is neither lost in a chat log nor shipped unreviewed. The owner explicitly
-asking for an issue is the sign-off for creating each issue that request asks for
-(`AGENTS.md` › "Standing exceptions"). A friction the owner mentions without asking for
-an issue, like one you noticed yourself, is drafted in the reply — title, labels, body —
-and waits for a yes. Either way, pick one outcome:
+raised, so it is neither lost in a chat log nor shipped unreviewed. Pick one outcome:
 
 1. **File it** when it stays inside the existing design and is in scope for the product
    as its product description states it. It gets a type label, a tier (`priority: P2`
@@ -130,8 +123,7 @@ and waits for a yes. Either way, pick one outcome:
    `blocked: design` instead.
 3. **Drop it** without an issue when it contradicts the product's stated scope or
    duplicates an open issue. Say so in the reply, with the reason, so the decision is
-   visible rather than silent; a comment on the duplicate is drafted, not posted, unless
-   the request covered it.
+   visible rather than silent.
 
 A parked issue leaves the lane by a decision, never by age:
 

@@ -65,8 +65,7 @@ merge
   └─ the checks again → migrations → the new program; if it goes wrong, the previous version
 ```
 
-- **The merge is the release.** There is no further approval, so the owner reviews and
-  merges every pull request.
+- **The merge is the release.** Nothing stands between it and production but the checks.
 - The program is deployed only after the migrations succeeded. A failed migration is
   rolled back and nothing is deployed
   (<https://developers.cloudflare.com/workers/wrangler/commands/d1/>, checked

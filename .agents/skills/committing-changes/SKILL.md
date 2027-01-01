@@ -7,22 +7,18 @@ description: >-
   check-pr-title.yml accepts, the files that move together (package.json with
   pnpm-lock.yaml, a skill with its symlink, a src/ change with its test), recovering
   when lefthook's pre-commit hook refuses a commit (format, eslint, typecheck,
-  test:related, check:staged "Blocked:", agents:check), and pushing only when asked.
+  test:related, check:staged "Blocked:", agents:check), and the push.
 ---
 
 # Committing Changes
 
 **Owns:** turning a working tree into commits on the current branch — what goes in, how
-it is grouped, the message, the recovery when the pre-commit hook refuses, and the push
-when one is asked for. **Does not own:** opening or updating the pull request
-(`opening-pull-requests`); what the hook runs (`changing-gates`); the order of work that
-produces a `src/` change (`developing-test-first`).
+it is grouped, the message, the recovery when the pre-commit hook refuses, and the push.
+**Does not own:** opening or updating the pull request (`opening-pull-requests`); what
+the hook runs (`changing-gates`); the order of work that produces a `src/` change
+(`developing-test-first`).
 
-**Invoking this skill is the sign-off for exactly these writes, for this invocation
-only:** the commits it makes on the current branch, and — only when the request asked
-for a push — pushing that branch to `origin`. Nothing else: no force-push, no amend of a
-pushed commit, no other branch, no push of the default branch (AGENTS.md's "Standing
-exceptions").
+Never force-push, and never amend a pushed commit.
 
 ## 1. State first
 
@@ -34,10 +30,9 @@ git diff --stat
 git diff --cached --stat
 ```
 
-- **On the default branch:** stop and ask, unless the request plainly wants a direct
-  local commit there. `.github/rulesets/main.json` requires a pull request into `main`,
-  so such a commit reaches it only through a branch — never push the default branch.
-- **Detached HEAD:** stop and ask; a commit there belongs to no branch.
+- **On the default branch:** create a branch first. `.github/rulesets/main.json`
+  requires a pull request into `main`, so a commit reaches it only through a branch.
+- **Detached HEAD:** create a branch first; a commit there belongs to none.
 - **A merge or rebase in progress:** the hook runs only part of itself there — see
   [references/pre-commit-hook.md](references/pre-commit-hook.md). At a rebase stop,
   commit the resolution with `git commit` before `git rebase --continue`: `--continue`
@@ -57,8 +52,8 @@ restate it; what this step adds is the judgment no pattern sees:
   build artifact that `.gitignore` happens to miss, an editor's backup.
 
 Judge a secret-shaped path by its name in `git status --short`, never by opening it —
-AGENTS.md's "Security and human approval" forbids reading `.env*` or `secrets/**` at
-all. Leave such a file unstaged and name it in the report.
+AGENTS.md's "Security" forbids reading `.env*` or `secrets/**` at all. Leave such a file
+unstaged and name it in the report.
 
 ## 3. Group
 
@@ -107,20 +102,18 @@ re-staged into it. Read which job failed and follow its row in
 
 Never `--no-verify` (or `-n`), never `LEFTHOOK=0` or any other way to switch a job off,
 never an edit to `lefthook.yml` or a guard to make this commit pass. AGENTS.md's
-"Security and human approval" holds the prohibition; a refusal you cannot clear is a
-stop, reported with the job's output.
+"Security" holds the prohibition; a refusal you cannot clear is a stop, reported with
+the job's output.
 
-## 6. Push only when asked
+## 6. Push
 
 ```bash
 git push -u origin <branch>
 ```
 
-- Only when the request asked for a push, and only the current branch.
 - A rejection as non-fast-forward stops: the remote has commits this checkout lacks.
   Never force-push past it.
-- A pull request is `opening-pull-requests`' work; push here only when the request stops
-  at the push.
+- A pull request is `opening-pull-requests`' work, its push included.
 
 ## 7. Report
 
