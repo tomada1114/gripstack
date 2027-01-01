@@ -1,9 +1,9 @@
 # Project Guide
 
-What this application is, and every decision specific to it, is in `docs/`; start at
-[docs/README.md](docs/README.md). This file is what every coding agent has to know
-before it knows its task: how to check a change, how the source is laid out, and which
-decisions need a human. It is written to be copied unchanged into another application.
+Gripstack is a learning site for engineering fundamentals. What it is for is in `docs/`;
+start at [docs/README.md](docs/README.md). How it is built, and why, is in the skills.
+This file is what every coding agent has to know before it knows its task: how to check
+a change, how the source is laid out, and which decisions need a human.
 
 Codex reads this file and `.agents/skills/` directly. Claude Code reads the same text
 through `CLAUDE.md`, which only imports this file, and through one symlink per skill
@@ -12,16 +12,16 @@ the repository, so a fresh clone or a cloud environment works the same way.
 
 ## Where to write what
 
-| What it is                                                  | Where it goes                              |
-| ----------------------------------------------------------- | ------------------------------------------ |
-| A value a tool can enforce                                  | The tool's config; never repeated in prose |
-| A rule every task needs, whatever it is                     | This file                                  |
-| How to do one kind of change, true in any app on this stack | A skill under `.agents/skills/`            |
-| What this app is for, its users, its non-goals              | `docs/product.md`                          |
-| This app's modules, seams, contracts, and why they are so   | `docs/architecture.md`                     |
-| This app's visual direction and its reasons                 | `docs/design.md`                           |
-| Set-up and the pull request process, for a person           | `CONTRIBUTING.md`                          |
-| The first ten minutes with a checkout                       | `README.md`                                |
+| What it is                                               | Where it goes                              |
+| -------------------------------------------------------- | ------------------------------------------ |
+| A value a tool can enforce                               | The tool's config; never repeated in prose |
+| A rule every task needs, whatever it is                  | This file                                  |
+| How one kind of change is made, and the design behind it | A skill under `.agents/skills/`            |
+| What the site is for, its features, its screens and copy | `docs/product.md`, `docs/product/`         |
+| The template scaffold that is still to be removed        | `docs/architecture.md`                     |
+| The visual direction, and the UX rules                   | `docs/design.md`, `docs/design/`           |
+| Set-up and the pull request process, for a person        | `CONTRIBUTING.md`                          |
+| The first ten minutes with a checkout                    | `README.md`                                |
 
 - A skill never names a path under `docs/`; it says what kind of document it needs, and
   this table says where that is.
@@ -95,6 +95,9 @@ A behavior change starts from a failing test: `developing-test-first`.
 
 ## Architecture
 
+This is the template's scaffold. The structure it is being moved to, a monorepo, is in
+`structuring-packages`.
+
 ```text
 src/
 ├── core/       # framework-free vocabulary and decisions: pure functions, a Result type
@@ -132,6 +135,14 @@ shows at start-up may hold names only.
 
 | Skill                    | Load it when you are working on                                                         |
 | ------------------------ | --------------------------------------------------------------------------------------- |
+| `shipping-issues`        | turning one issue into one pull request                                                 |
+| `structuring-packages`   | a package, a layer, a use case, an import between them                                  |
+| `authoring-scenes`       | a scene or theme under `scenes/`, its code, text or figure                              |
+| `recording-runs`         | `record.json`, `apps/recorder`                                                          |
+| `storing-progress`       | a table, a migration, a write to D1, a backup                                           |
+| `designing-the-api`      | `/api/v1`, its client, the content JSON                                                 |
+| `authenticating-users`   | login, sessions, who may read what                                                      |
+| `deploying-the-site`     | Cloudflare, environments, previews, cost, monitoring                                    |
 | `starting-an-app`        | turning this template into an app: rename, AI layer, locales, design, GitHub settings   |
 | `developing-test-first`  | the order of work on a behavior change or a bug fix under `src/`                        |
 | `writing-typescript`     | a `.ts` module or a `.tsx` component under `src/`                                       |
@@ -183,6 +194,8 @@ for that request only:
   request asked for a push.
 - `opening-pull-requests`: pushing the current branch, `gh pr create` for it, and
   `gh pr edit` on its own open pull request.
+- `shipping-issues`: commits on the issue's own branch, pushing it, and one pull request
+  for it.
 - The owner asking for an issue: `gh issue create` for each issue asked for, with the
   labels `triaging-issues` gives it. An issue you thought of yourself is drafted in the
   reply and waits for a yes.

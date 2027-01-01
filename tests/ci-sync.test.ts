@@ -48,8 +48,8 @@ function script(name: string): string {
       ? manifest.scripts
       : undefined;
   const command =
-    typeof scripts === "object" && scripts !== null && name in scripts
-      ? scripts[name as keyof typeof scripts]
+    typeof scripts === "object" && scripts !== null
+      ? new Map<string, unknown>(Object.entries(scripts)).get(name)
       : undefined;
   if (typeof command !== "string") {
     throw new Error(`package.json has no "${name}" script to check.`);

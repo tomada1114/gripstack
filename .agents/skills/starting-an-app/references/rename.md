@@ -41,8 +41,6 @@ What goes into each site:
   the template's maintainer. Replace it with what the new app's owner will actually
   promise, and keep "Supply-chain posture" true as the app's gates change: it states
   only what the repository does.
-- **The copyright holder** in `LICENSE`, and the same name wherever the README repeats
-  it. Every fork inherits `LICENSE` verbatim, which is why the template ships a blank.
 - **The app's display name** — `Metadata.title` in every catalog under `messages/`, read
   by `generateMetadata` in `src/app/[locale]/layout.tsx` for the browser tab, and each
   catalog's `HomePage.title`, which is the page heading. Both are per-locale; write the

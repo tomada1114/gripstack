@@ -69,7 +69,7 @@ describe("HomePage", () => {
       screen.getByRole("heading", { name: en.HomePage.title }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("The App Router skeleton renders in English."),
+      screen.getByText("Gripstack is being built. This page is in English."),
     ).toBeInTheDocument();
   });
 

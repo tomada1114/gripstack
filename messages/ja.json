@@ -1,12 +1,12 @@
 {
   "Metadata": {
-    "title": "Next.js アプリテンプレート",
-    "description": "App Router のひな形です。"
+    "title": "Gripstack: 壊して、直して、つかむ。",
+    "description": "手を動かして身につける、エンジニアの基礎。"
   },
   "HomePage": {
-    "title": "Next.js アプリテンプレート",
-    "intro": "App Router のひな形を{language}で表示しています。",
-    "localeCount": "{count, plural, other {このテンプレートには # 言語が含まれています。}}"
+    "title": "Gripstack",
+    "intro": "Gripstack は準備中です。このページは{language}で表示しています。",
+    "localeCount": "{count, plural, other {# 言語で読めます。}}"
   },
   "NotFound": {
     "title": "ページが見つかりません",
