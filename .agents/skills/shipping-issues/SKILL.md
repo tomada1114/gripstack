@@ -28,6 +28,8 @@ relabelling another issue, not a new dependency unless the issue names it.
 
 - `git status --short` is empty, and `git fetch origin main` works. Someone else's
   changes in the tree: stop and say so.
+- `node_modules` is missing, or older than `pnpm-lock.yaml`: run `scripts/setup.sh`. A
+  cloud machine can start from a snapshot that was made without this repository.
 - Read the open issues and open pull requests. An issue that an open pull request
   already closes is taken.
 
