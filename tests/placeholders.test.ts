@@ -98,7 +98,7 @@ const PLACEHOLDERS = [
  * copyright holder — and two the copy a visitor reads: the localized metadata
  * and `HomePage.title` keys in each catalog. Everything else in
  * the tree — the rest of `src/`, `tests/`, `scripts/`, the skills, the
- * workflows, `CONTRIBUTING.md`, `AGENTS.md` — must name no identity string,
+ * workflows, `AGENTS.md` — must name no identity string,
  * so the rename is a bounded edit to seven files rather than a
  * repository-wide search that can miss one. Three of the rows are the
  * template's real repository slug rather than a blank, deliberately: the CI
@@ -142,7 +142,6 @@ describe("the template's own identity strings", () => {
   it.each([
     "README.md",
     "package.json",
-    "CONTRIBUTING.md",
     "AGENTS.md",
     "src/app/[locale]/page.tsx",
     "src/core/result.ts",

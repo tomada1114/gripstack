@@ -1,17 +1,24 @@
-## Summary
+## 概要
 
-<!-- One or two lines: what does this change do, and why? Link the issue it closes with "Closes #…". -->
+<!-- 何を、なぜ変えたかを 1〜2 行で。閉じる issue は「Closes #番号」で書く。 -->
 
-## Test Plan
+## 確認したこと
 
-<!-- Which commands did you run, and what did they print? -->
+<!-- 実行したコマンドと、その結果。 -->
 
-## Checklist
+## 動作確認
 
-- [ ] `pnpm check:source` passes
-- [ ] New environment variables are documented in `.env.example` and validated in
-      `src/server/env.ts`
-- [ ] New UI strings are added to every locale catalog under `messages/*.json`
-- [ ] No new dependency, or its reason is stated here for sign-off
-- [ ] No gate weakened (an eslint-disable, @ts-ignore, a lowered coverage threshold, a
-      coverage.exclude entry, a skipped test)
+<!--
+画面に出る変更: 動かしたアプリのスクリーンショットを貼る（日本語と英語の画面。見た目を変えたときは変更前も）。
+画面に出ない変更: 「画面の変更なし」と、その理由を 1 行で書く。
+-->
+
+## チェックリスト
+
+- [ ] `pnpm check:source` が通る
+- [ ] 画面に出る変更なら、スクリーンショットを貼った
+- [ ] 新しい環境変数を `.env.example` に書き、`src/server/env.ts` で検証している
+- [ ] 新しい UI の文言を `messages/*.json` のすべての言語に足した
+- [ ] 新しい依存が無い。あれば、理由をここに書いた
+- [ ] ゲートを緩めていない（eslint-disable、@ts-ignore、カバレッジの下限の引き下げ、
+      coverage.exclude への追加、テストのスキップ）

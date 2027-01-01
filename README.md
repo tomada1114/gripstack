@@ -52,8 +52,12 @@ pnpm check:quick
 secret. The install puts the Git hooks in place on its own, and fails if the pre-commit
 hook did not land; `pnpm hooks:install` repairs that.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, and [AGENTS.md](AGENTS.md) for
-the architecture, the command index and the rules every change is held to.
+`pnpm run` and `pnpm exec` use the Node.js version `package.json` pins, whatever the
+machine has; a script started with plain `node` does not. To move to another version,
+change `devEngines.runtime` and `.node-version` together and run `pnpm install`.
+
+See [AGENTS.md](AGENTS.md) for the architecture, the command index and the rules every
+change is held to.
 
 ## Rights
 

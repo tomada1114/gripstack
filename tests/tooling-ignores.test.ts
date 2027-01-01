@@ -1,4 +1,11 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,8 +28,8 @@ import vitestConfig from "../vitest.config.js";
 // exit code, so an exit-status assertion passes on a run where the tool never
 // started — which is what the minimum-Node CI leg does to a nested `pnpm exec`.
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
-const source = ".agents/skills/merging-dependency-prs";
-const linked = ".claude/skills/merging-dependency-prs";
+const source = ".agents/skills/changing-gates";
+const linked = ".claude/skills/changing-gates";
 const fixtures = "tests/fixtures/";
 
 type RuleSetting = number | readonly [number, ...unknown[]];
@@ -105,14 +112,14 @@ describe("the .claude/skills ignore entry in eslint.config.mjs", () => {
   // in this block, which pins that behavior so the trap stays visible.
   it.each([
     ["a file directly under the source directory", ".agents/skills/loose-file.mjs"],
-    ["a file in a source skill directory", `${source}/scripts/survey-prs.mjs`],
+    ["a file in a source skill directory", `${source}/scripts/example.mjs`],
     ["a nested file in a source skill", `${source}/lib/nested/helper.mjs`],
   ])("lints %s", async (_label, relative) => {
     expect(await ignoredByEslint(relative)).toBe(false);
   });
 
   it.each([
-    ["a file reached through a link", `${linked}/scripts/survey-prs.mjs`],
+    ["a file reached through a link", `${linked}/scripts/example.mjs`],
     ["a nested file reached through a link", `${linked}/lib/nested/helper.mjs`],
   ])("ignores %s", async (_label, relative) => {
     expect(await ignoredByEslint(relative)).toBe(true);
@@ -133,7 +140,7 @@ describe("the .claude/skills ignore entry in eslint.config.mjs", () => {
 describe("the automation-only no-console boundary in eslint.config.mjs", () => {
   it.each([
     ["a repository automation script", "scripts/clean.mjs", 0],
-    ["an automation script inside a skill", `${source}/scripts/survey-prs.mjs`, 0],
+    ["an automation script inside a skill", `${source}/scripts/example.mjs`, 0],
     ["an App Router page", "src/app/[locale]/page.tsx", 2],
     ["an App Router layout", "src/app/[locale]/layout.tsx", 2],
   ])("sets no-console to %s for %s", async (_label, relative, expected) => {
@@ -151,7 +158,7 @@ describe("the .claude/skills entry in .prettierignore", () => {
   it.each([
     ["a file directly under the source directory", ".agents/skills/loose-file.mjs"],
     ["a Markdown file in a source skill", `${source}/SKILL.md`],
-    ["a nested reference in a source skill", `${source}/references/failure-modes.md`],
+    ["a nested reference in a source skill", `${source}/references/gate-files.md`],
   ])("formats %s", async (_label, relative) => {
     expect(await ignoredByPrettier(relative)).toBe(false);
   });
@@ -287,13 +294,31 @@ function excludeSpec(): readonly string[] {
 }
 
 describe("the skill scripts in tsconfig.json", () => {
-  const parsed = ts.parseJsonConfigFileContent(configFile.config, ts.sys, repoRoot);
-  const resolved = new Set(
-    parsed.fileNames.map((file) => path.relative(repoRoot, file).replace(/\\/g, "/")),
-  );
-
+  // No skill ships a script today, so the globs are resolved against a tree
+  // that has one, reached both ways.
   it("type-checks a skill's script once, at its authored path", () => {
-    expect(resolved.has(`${source}/scripts/survey-prs.mjs`)).toBe(true);
-    expect(resolved.has(`${linked}/scripts/survey-prs.mjs`)).toBe(false);
+    const workspace = mkdtempSync(path.join(tmpdir(), "tsconfig-skills-glob-"));
+    try {
+      mkdirSync(path.join(workspace, source, "scripts"), { recursive: true });
+      mkdirSync(path.join(workspace, ".claude/skills"), { recursive: true });
+      writeFileSync(
+        path.join(workspace, source, "scripts/example.mjs"),
+        "export {};\n",
+      );
+      symlinkSync(path.join("../..", source), path.join(workspace, linked));
+
+      const parsed = ts.parseJsonConfigFileContent(
+        configFile.config,
+        ts.sys,
+        workspace,
+      );
+      const found = parsed.fileNames.map((file) =>
+        path.relative(workspace, file).replace(/\\/g, "/"),
+      );
+
+      expect(found).toStrictEqual([`${source}/scripts/example.mjs`]);
+    } finally {
+      rmSync(workspace, { recursive: true, force: true });
+    }
   });
 });

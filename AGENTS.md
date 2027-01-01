@@ -20,8 +20,7 @@ the repository, so a fresh clone or a cloud environment works the same way.
 | What the site does: its features, its screens and copy   | `docs/product/`                            |
 | The template scaffold that is still to be removed        | `docs/architecture.md`                     |
 | The visual direction, and the UX rules                   | `docs/design.md`, `docs/design/`           |
-| Set-up and the pull request process, for a person        | `CONTRIBUTING.md`                          |
-| The first ten minutes with a checkout                    | `README.md`                                |
+| Set-up, and the first ten minutes with a checkout        | `README.md`                                |
 
 - A skill never names a path under `docs/`; it says what kind of document it needs, and
   this table says where that is.
@@ -133,34 +132,30 @@ caller can act on.
 Before starting work of a kind below, read that skill's `SKILL.md`; the list an agent
 shows at start-up may hold names only.
 
-| Skill                    | Load it when you are working on                                                         |
-| ------------------------ | --------------------------------------------------------------------------------------- |
-| `structuring-packages`   | a package, a layer, a use case, an import between them                                  |
-| `authoring-scenes`       | a scene or theme under `scenes/`, its code, text or figure                              |
-| `recording-runs`         | `record.json`, `apps/recorder`                                                          |
-| `storing-progress`       | a table, a migration, a write to D1, a backup                                           |
-| `designing-the-api`      | `/api/v1`, its client, the content JSON                                                 |
-| `authenticating-users`   | login, sessions, who may read what                                                      |
-| `deploying-the-site`     | Cloudflare, environments, previews, cost, monitoring                                    |
-| `starting-an-app`        | turning this template into an app: rename, AI layer, locales, design, GitHub settings   |
-| `developing-test-first`  | the order of work on a behavior change or a bug fix under `src/`                        |
-| `writing-typescript`     | a `.ts` module or a `.tsx` component under `src/`                                       |
-| `writing-tests`          | a test: its body, its file and project, a coverage floor, an `expectTypeOf`             |
-| `building-app-routes`    | a page, layout or Route Handler, `src/proxy.ts`, `src/server/`, an environment variable |
-| `building-screens`       | the states a screen renders and its accessibility                                       |
-| `designing-ui`           | styling, theme tokens, a shadcn/ui component, the design direction                      |
-| `localizing-ui`          | a UI string, a catalog under `messages/`, a module under `src/i18n/`                    |
-| `integrating-llm`        | the port, an adapter or a recorded fixture of the AI layer under `src/ai/`              |
-| `designing-errors`       | an error type or an `ERR_*` code                                                        |
-| `running-the-app`        | evidence from a running server that no test asserts                                     |
-| `writing-repo-scripts`   | a `.mjs` under `scripts/`                                                               |
-| `changing-gates`         | a CI workflow, `lefthook.yml`, a ruleset, or a tool config                              |
-| `managing-dependencies`  | adding, bumping or removing a package, or an MCP server's pin                           |
-| `merging-dependency-prs` | landing open Dependabot pull requests                                                   |
-| `authoring-skills`       | a skill under `.agents/skills/`                                                         |
-| `updating-docs`          | whether a change owes a document, and which one                                         |
-| `committing-changes`     | making commits, and recovering when the pre-commit hook refuses one                     |
-| `opening-pull-requests`  | opening a pull request, or updating the one already open                                |
+| Skill                   | Load it when you are working on                                                         |
+| ----------------------- | --------------------------------------------------------------------------------------- |
+| `structuring-packages`  | a package, a layer, a use case, an import between them                                  |
+| `authoring-scenes`      | a scene or theme under `scenes/`, its code, text or figure                              |
+| `recording-runs`        | `record.json`, `apps/recorder`                                                          |
+| `storing-progress`      | a table, a migration, a write to D1, a backup                                           |
+| `designing-the-api`     | `/api/v1`, its client, the content JSON                                                 |
+| `authenticating-users`  | login, sessions, who may read what                                                      |
+| `deploying-the-site`    | Cloudflare, environments, previews, secrets, releases                                   |
+| `starting-an-app`       | turning this template into an app: rename, AI layer, locales, design, GitHub settings   |
+| `developing-test-first` | the order of work on a behavior change or a bug fix under `src/`                        |
+| `writing-typescript`    | a `.ts` module or a `.tsx` component under `src/`                                       |
+| `writing-tests`         | a test: its body, its file and project, a coverage floor, an `expectTypeOf`             |
+| `building-app-routes`   | a page, layout or Route Handler, `src/proxy.ts`, `src/server/`, an environment variable |
+| `building-screens`      | the states a screen renders and its accessibility                                       |
+| `designing-ui`          | styling, theme tokens, a shadcn/ui component, the design direction                      |
+| `localizing-ui`         | a UI string, a catalog under `messages/`, a module under `src/i18n/`                    |
+| `integrating-llm`       | the port, an adapter or a recorded fixture of the AI layer under `src/ai/`              |
+| `designing-errors`      | an error type or an `ERR_*` code                                                        |
+| `running-the-app`       | evidence from a running server that no test asserts                                     |
+| `writing-repo-scripts`  | a `.mjs` under `scripts/`                                                               |
+| `changing-gates`        | a CI workflow, `lefthook.yml`, a ruleset, or a tool config                              |
+| `managing-dependencies` | adding, bumping or removing a package, or an MCP server's pin                           |
+| `authoring-skills`      | a skill under `.agents/skills/`                                                         |
 
 ## Security
 
@@ -171,7 +166,6 @@ shows at start-up may hold names only.
 - Never pass `--no-verify`, never switch the hook off through the environment, never
   force-push.
 - `pnpm-lock.yaml` is generated by `pnpm install`, never edited by hand.
-- A new dependency or MCP server is proposed with its reasons and waits for a yes.
 - Read or change an agent's permission settings (`.claude/settings*.json`,
   `.codex/rules/`) only when the owner asks for it in that session.
 - **Never weaken a gate to make a run pass**: no lowered coverage floor, no new
@@ -202,6 +196,9 @@ both. Those rules hold as instructions, here. `changing-gates` has the details.
 - Committed code, comments, configuration, documents and skills are in English. The one
   exception is the string values in `messages/*.json`, and a literal whose exact bytes
   are what a test or an example exercises; the prose around it stays English.
+- Issues and pull requests are in Japanese, and so are their templates under `.github/`.
+  A pull request title keeps its English Conventional Commit prefix, which CI checks:
+  `fix: 席が2回売れる不具合を直す`.
 - A comment carries only what the code cannot: a non-obvious reason, a trap for the next
   edit, an outside constraint. Default to none. TSDoc on a published symbol is a
   contract and stays.

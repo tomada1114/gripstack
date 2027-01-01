@@ -3,18 +3,17 @@ name: deploying-the-site
 description: >
   Covers running the site on Cloudflare: one Worker that serves the exported Next.js
   files and the API, wrangler configuration, D1 bindings per environment, a preview per
-  pull request, merging as the release, applying migrations before the program, secrets
-  in a public repository, the free plan's limits and when to pay, logs, alerts and
-  health checks. Use when touching a wrangler config, a deployment or preview workflow,
-  an environment, a binding or a secret, when a limit or an outage is in question, or
-  when preparing the first public release.
+  pull request, merging as the release, applying migrations before the program, and
+  secrets in a public repository. Use when touching a wrangler config, a deployment or
+  preview workflow, an environment, a binding or a secret, or when preparing the first
+  public release.
 ---
 
 # Deploying the Site
 
-**Owns:** where the site runs, how a change gets there, what it costs, and how trouble
-is noticed. **Does not own:** what a migration may do and how data is restored
-(`storing-progress`); the workflow files' own rules (`changing-gates`); login
+**Owns:** where the site runs and how a change gets there. **Does not own:** what a
+migration may do and how data is restored (`storing-progress`); what the API logs
+(`designing-the-api`); the workflow files' own rules (`changing-gates`); login
 (`authenticating-users`).
 
 ## One Worker
@@ -32,6 +31,11 @@ browser ── one domain ── Worker
 - Requests for static files are free and unlimited; a page rendered per request would
   share the API's bill and its outages.
 - Accepted: personal bits such as `3/6` arrive after the page, from the API.
+- One version may hold 20,000 files of at most 25 MiB, and a request to the API may use
+  10 ms of CPU time, both on the free plan
+  (<https://developers.cloudflare.com/workers/platform/limits/>, checked 2026-12-31).
+  Recordings, pages and JSON in two languages count towards the files; the build reports
+  how many it made.
 - **Not proven yet:** an exported Next.js site and the API in one Worker, with the
   language prefixes, trailing slashes and the 404 page behaving. Try it before building
   on it, and record the result here.
@@ -87,34 +91,9 @@ merge
   code with access to one.
 - Secrets live in Cloudflare and in GitHub's encrypted secrets, entered by the owner.
 
-## Cost and limits
-
-Start on the free plan. Move to the paid plan ($5 a month) when a day passes half of the
-free limit for API requests or database writes, or when a login measured before the
-release needs more than the 10 ms of CPU time per request
-(<https://developers.cloudflare.com/workers/platform/limits/>, checked 2026-12-31).
-
-- At a free limit, login and saving stop until 00:00 UTC. The lessons keep working.
-- With 100,000 people, assuming one in ten comes daily, API requests (100,000 a day)
-  reach the free limit first and database writes at about the same time. The paid plan
-  covers both with no change to the code. After that, the first thing to do is to call
-  `GET /api/v1/progress` less often.
-- One version may hold 20,000 files of at most 25 MiB on the free plan (same page).
-  Recordings, pages and JSON in two languages count towards it; the build reports how
-  many files it made.
-
-## Noticing trouble
-
-- Workers Logs hold the operation, the result, the duration and a request ID. Never a
-  user's ID, a cookie, or anything a provider sent.
-- Cloudflare notifies about a new kind of error. From outside, one lesson page and
-  `/api/v1/health` are checked regularly.
-- Nobody is on call: when the API stops, the lessons remain. Add an error-tracking
-  service only when faults in the browser can no longer be followed without one.
-
 ## Before the first public release
 
 - All themes are ready, and the restore was rehearsed (`storing-progress`).
-- A real login was measured for CPU time on a preview.
+- A real login was measured on a preview against the CPU time limit.
 - The privacy page states what is stored and how long copies remain.
 - The dependency cooldown is back on. **REQUIRED:** `starting-an-app`.
