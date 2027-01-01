@@ -85,7 +85,7 @@ rename unchanged and is most of what starting from this template buys:
   `pnpm repo:labels`, and `.github/workflows/pr-label.yml`. Run `pnpm repo:labels`
   against the new repository early: the workflow only ever _applies_ a label, and when
   one does not exist yet it emits a notice instead of failing, so a missing taxonomy is
-  silent. **BACKGROUND:** `triaging-issues` for what the labels mean.
+  silent.
 - **`.env.example`**, even when the app reads nothing yet. `src/server/env.ts` is the
   only module that touches `process.env`, and `tests/server-env.test.ts` asserts the two
   stay in step; the example file is half of that check.

@@ -19,7 +19,7 @@ given change at all. **Does not own:** adding a dependency the config then confi
 (`managing-dependencies`); a coverage floor's value or which vitest project a test joins
 (`writing-tests`); a `.mjs` under `scripts/` that a gate invokes
 (`writing-repo-scripts`); what `src/proxy.ts` does and where it belongs
-(`building-app-routes`); `.github/labels.yml` (`triaging-issues`).
+(`building-app-routes`).
 
 ## The one rule every gate change shares
 

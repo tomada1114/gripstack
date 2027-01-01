@@ -1,25 +1,31 @@
 # Requirements
 
-What Gripstack has to do. The purpose and the non-goals are in
-[../product.md](../product.md), the screens in [ux-flows.md](ux-flows.md), the rules
-every screen follows in [../design/ux-guidelines.md](../design/ux-guidelines.md), and
-how each part is built in the skill that owns the subject.
+What Gripstack has to do. The screens are in [ux-flows.md](ux-flows.md), the rules every
+screen follows in [../design/ux-guidelines.md](../design/ux-guidelines.md), and how each
+part is built in the skill that owns the subject.
+
+A lesson is a **scene**: a small system with one symptom. The reader causes the symptom
+by hand, finds the line that allows it, picks a fix, and then learns its name. What the
+screen shows after a fix is a recording of a real run, not an animation of what ought to
+happen.
 
 ## 1. Scope
 
-| Stage          | What is in it                                                                       |
-| -------------- | ----------------------------------------------------------------------------------- |
-| First build    | 5 themes, one per field, 6 scenes each (30 scenes), in TypeScript, Japanese/English |
-| Second check   | One of those themes also in Python, to prove that a language can be added           |
-| Public release | All 26 themes, 159 scenes                                                           |
-| Later          | A mobile app, more programming languages, more display languages                    |
+- Five fields, 26 themes, 159 scenes, in Japanese and English. An unfinished theme
+  appears only as one plain line of text (`準備中: …`).
+- **Programming languages and display languages can be added** without rewriting a
+  scene. TypeScript comes first; one theme is also written in Python to prove it.
+- **A mobile app must stay possible.** Teaching material is also published as JSON, the
+  server is a plain REST API, and the rules of a scene and of learning progress know no
+  screen.
 
-The five first themes are locking, authorization, CORS, queues and duplicated rules.
-They are first because each needs a different kind of recording and a different figure,
-so the shape of a scene is proven on all five before 21 more themes copy it.
+Left out, so no screen, table or endpoint is built for it:
 
-Until all 26 themes are ready the site is not announced, and an unfinished theme appears
-only as one plain line of text (`準備中: …`).
+- AI grading and free-text answers.
+- Points, streaks, rankings, lives, time limits and sound.
+- Advertising and third-party tracking.
+- Running a reader's own code or SQL, and a database inside the browser.
+- Offline use through a Service Worker.
 
 ## 2. Features
 
@@ -78,7 +84,8 @@ only as one plain line of text (`準備中: …`).
 ### 3.2 The 26 themes
 
 Each theme has its own small system, partly built already, that contains only what the
-theme needs. XSS has nine scenes; every other theme has six.
+theme needs. XSS has nine scenes; every other theme has six. Section 3.3 lists the
+scenes of the themes in bold.
 
 | Field (slug)                  | Theme                      | System                       | First symptom                                               | Evidence                           |
 | ----------------------------- | -------------------------- | ---------------------------- | ----------------------------------------------------------- | ---------------------------------- |
@@ -123,14 +130,6 @@ Drafts. The symptom in the `Locking` column's first row is written in full in
 | 5     | Sold twice, and the cause is a resend (idempotency)        | Someone else's data is visible, and the cause is a cache                   | It looks like a network error, and the cause is a 500 on the server | The mail never comes, and the cause is a timeout | The amounts differ, and the cause is a stale cache              |
 | 6     | Overselling in a live sale                                 | Grades at a tutoring school                                                | An embedded booking page                                            | The welcome mail after signing up                | Calculating shipping                                            |
 
-### 3.4 Order of the work
-
-1. The five first themes, end to end, in TypeScript and both display languages.
-2. One theme in Python as well, to check that scene, recording, code and text really
-   separate.
-3. The other 21 themes, moving round the fields so that none falls behind.
-4. Public release.
-
 ## 4. Evidence behind the recordings
 
 Measured on PostgreSQL 14.24, 2026-12-30. Two runs of the same script gave identical
@@ -174,7 +173,6 @@ How sure each kind of evidence is:
 - Designed for 10,000 registered users. For 100,000 only the first bottleneck is written
   down; nothing is built for it in advance.
 - Losing up to one day of learning progress in a disaster is acceptable.
-- Hosting starts on the free plan.
 - Text, code and touch-target limits are in
   [../design/ux-guidelines.md](../design/ux-guidelines.md).
 
@@ -192,5 +190,3 @@ How sure each kind of evidence is:
 - Better Auth with a placeholder email for every user and with the IP, user-agent and
   token columns empty.
 - An exported Next.js site and the API served by one Worker.
-- Whether the target reader recognises the symptoms as their own. Every scene text is a
-  draft until someone has tried it.

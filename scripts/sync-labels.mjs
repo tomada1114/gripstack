@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // Create or update this repository's GitHub labels from `.github/labels.yml`,
-// the single declarative source for the label taxonomy documented in
-// the `triaging-issues` skill.
+// the single declarative source for the label taxonomy.
 //
 // Usage:
 //   node scripts/sync-labels.mjs

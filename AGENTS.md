@@ -1,6 +1,6 @@
 # Project Guide
 
-Gripstack is a learning site for engineering fundamentals. What it is for is in `docs/`;
+Gripstack is a learning site for engineering fundamentals. What it does is in `docs/`;
 start at [docs/README.md](docs/README.md). How it is built, and why, is in the skills.
 This file is what every coding agent has to know before it knows its task: how to check
 a change, how the source is laid out, and which rules hold in every task.
@@ -17,7 +17,7 @@ the repository, so a fresh clone or a cloud environment works the same way.
 | A value a tool can enforce                               | The tool's config; never repeated in prose |
 | A rule every task needs, whatever it is                  | This file                                  |
 | How one kind of change is made, and the design behind it | A skill under `.agents/skills/`            |
-| What the site is for, its features, its screens and copy | `docs/product.md`, `docs/product/`         |
+| What the site does: its features, its screens and copy   | `docs/product/`                            |
 | The template scaffold that is still to be removed        | `docs/architecture.md`                     |
 | The visual direction, and the UX rules                   | `docs/design.md`, `docs/design/`           |
 | Set-up and the pull request process, for a person        | `CONTRIBUTING.md`                          |
@@ -135,7 +135,6 @@ shows at start-up may hold names only.
 
 | Skill                    | Load it when you are working on                                                         |
 | ------------------------ | --------------------------------------------------------------------------------------- |
-| `shipping-issues`        | turning one issue into one pull request                                                 |
 | `structuring-packages`   | a package, a layer, a use case, an import between them                                  |
 | `authoring-scenes`       | a scene or theme under `scenes/`, its code, text or figure                              |
 | `recording-runs`         | `record.json`, `apps/recorder`                                                          |
@@ -160,7 +159,6 @@ shows at start-up may hold names only.
 | `merging-dependency-prs` | landing open Dependabot pull requests                                                   |
 | `authoring-skills`       | a skill under `.agents/skills/`                                                         |
 | `updating-docs`          | whether a change owes a document, and which one                                         |
-| `triaging-issues`        | filing, labelling or ranking an issue                                                   |
 | `committing-changes`     | making commits, and recovering when the pre-commit hook refuses one                     |
 | `opening-pull-requests`  | opening a pull request, or updating the one already open                                |
 
