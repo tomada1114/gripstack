@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gripstack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=LINE+Seed+JP:wght@400;700;800&family=Lexend:wght@400;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="final.css" />
+  </head>
+  <body data-mood="calm">
+    <div class="sky" aria-hidden="true">
+      <div class="glow g1 calm"><i></i></div>
+      <div class="glow g2 calm"><i></i></div>
+      <div class="glow g1 mood bad"><i></i></div>
+      <div class="glow g2 mood bad"><i></i></div>
+      <div class="glow g1 mood good"><i></i></div>
+      <div class="glow g2 mood good"><i></i></div>
+      <svg class="strands"></svg>
+    </div>
+    <header><div class="wrap bar" id="bar"></div></header>
+    <main class="wrap" id="app"></main>
+    <div class="sr" aria-live="polite" id="live"></div>
+    <!-- prettier-ignore -->
+    <script type="application/json" id="record">{"runtime":"14.24 (Homebrew)","recordedAt":"2026-12-30","fixes":{"before":{"steps":["SELECT owner FROM seats WHERE id = 12","INSERT INTO bookings VALUES (12, '$1')","UPDATE seats SET owner = '$1' WHERE id = 12"],"orders":20,"soldTwice":18,"runs":[{"order":"AAABBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"null"},{"who":"A","step":1,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"A"},{"who":"B","step":1,"r":"skip"},{"who":"B","step":2,"r":"skip"}]},{"order":"AABABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"null"},{"who":"A","step":1,"r":"ok"},{"who":"B","step":0,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"ok"},{"who":"B","step":2,"r":"ok"}]},{"order":"AABBAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"null"},{"who":"A","step":1,"r":"ok"},{"who":"B","step":0,"r":"null"},{"who":"B","step":1,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"}]},{"order":"AABBBA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"null"},{"who":"A","step":1,"r":"ok"},{"who":"B","step":0,"r":"null"},{"who":"B","step":1,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"}]},{"order":"ABAABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"null"},{"who":"B","step":0,"r":"null"},{"who":"A","step":1,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"ok"},{"who":"B","step":2,"r":"ok"}]},{"order":"ABABAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"null"},{"who":"B","step":0,"r":"null"},{"who":"A","step":1,"r":"ok"},{"who":"B","step":1,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"}]},{"order":"ABABBA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"null"},{"who":"B","step":0,"r":"null"},{"who":"A","step":1,"r":"ok"},{"who":"B","step":1,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"}]},{"order":"ABBAAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"null"},{"who":"B","step":0,"r":"null"},{"who":"B","step":1,"r":"ok"},{"who":"A","step":1,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"}]},{"order":"ABBABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"null"},{"who":"B","step":0,"r":"null"},{"who":"B","step":1,"r":"ok"},{"who":"A","step":1,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"}]},{"order":"ABBBAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"null"},{"who":"B","step":0,"r":"null"},{"who":"B","step":1,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"ok"},{"who":"A","step":2,"r":"ok"}]},{"order":"BAAABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"null"},{"who":"A","step":0,"r":"null"},{"who":"A","step":1,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"ok"},{"who":"B","step":2,"r":"ok"}]},{"order":"BAABAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"null"},{"who":"A","step":0,"r":"null"},{"who":"A","step":1,"r":"ok"},{"who":"B","step":1,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"}]},{"order":"BAABBA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"null"},{"who":"A","step":0,"r":"null"},{"who":"A","step":1,"r":"ok"},{"who":"B","step":1,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"}]},{"order":"BABAAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"null"},{"who":"A","step":0,"r":"null"},{"who":"B","step":1,"r":"ok"},{"who":"A","step":1,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"}]},{"order":"BABABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"null"},{"who":"A","step":0,"r":"null"},{"who":"B","step":1,"r":"ok"},{"who":"A","step":1,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"}]},{"order":"BABBAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"null"},{"who":"A","step":0,"r":"null"},{"who":"B","step":1,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"ok"},{"who":"A","step":2,"r":"ok"}]},{"order":"BBAAAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"null"},{"who":"B","step":1,"r":"ok"},{"who":"A","step":0,"r":"null"},{"who":"A","step":1,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"}]},{"order":"BBAABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"null"},{"who":"B","step":1,"r":"ok"},{"who":"A","step":0,"r":"null"},{"who":"A","step":1,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"}]},{"order":"BBABAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"null"},{"who":"B","step":1,"r":"ok"},{"who":"A","step":0,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"ok"},{"who":"A","step":2,"r":"ok"}]},{"order":"BBBAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"null"},{"who":"B","step":1,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"B"},{"who":"A","step":1,"r":"skip"},{"who":"A","step":2,"r":"skip"}]}]},"transaction":{"steps":["BEGIN","SELECT owner FROM seats WHERE id = 12","INSERT INTO bookings VALUES (12, '$1')","UPDATE seats SET owner = '$1' WHERE id = 12","COMMIT"],"orders":182,"soldTwice":170,"runs":[{"order":"AAAAABBBBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"A"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"AAAABABBBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"AAAABBABBB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AAAABBBABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AAAABBBBAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"AAABAABBBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"AAABABABBB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AAABABBABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AAABABBBAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"AAABBAABBB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AAABBABABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AAABBABBAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"AAABBBAABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AAABBBABAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"AAABBBBABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"AAABBBBBAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"AABAAABBBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"AABAABABBB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AABAABBABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AABAABBBAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"AABABAABBB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AABABABABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AABABABBAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"AABABBAABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AABABBABAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"AABABBBABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"AABABBBBAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"AABBAAABBB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AABBAABABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AABBAABBAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"AABBABAABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AABBABABAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"AABBABBABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"AABBABBBAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"AABBBAAABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"AABBBAABAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"AABBBABABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"AABBBABBAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"AABBBBAABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"AABBBBABAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"AABBBBBAAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABAAAABBBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABAAABABBB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABAAABBABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABAAABBBAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"ABAABAABBB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABAABABABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABAABABBAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"ABAABBAABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABAABBABAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"ABAABBBABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"ABAABBBBAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABABAAABBB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABABAABABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABABAABBAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"ABABABAABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABABABABAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"ABABABBABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"ABABABBBAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABABBAAABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABABBAABAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"ABABBABABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"ABABBABBAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABABBBAABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"ABABBBABAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABABBBBAAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBAAAABBB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABBAAABABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABBAAABBAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"ABBAABAABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABBAABABAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"ABBAABBABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBAABBBAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBABAAABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABBABAABAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"ABBABABABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBABABBAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBABBAABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBABBABAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBABBBAAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBBAAAABB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABBBAAABAB","sold":2,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"ABBBAABABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBBAABBAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBBABAABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBBABABAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBBABBAAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBBBAAABA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBBBAABAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBBBABAAA","sold":2,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBBBBAAAA","sold":1,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BAAAAABBBB","sold":1,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"BAAAABABBB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BAAAABBABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BAAAABBBAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"BAAABAABBB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BAAABABABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BAAABABBAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"BAAABBAABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BAAABBABAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"BAAABBBABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BAAABBBBAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BAABAAABBB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BAABAABABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BAABAABBAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"BAABABAABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BAABABABAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"BAABABBABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BAABABBBAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BAABBAAABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BAABBAABAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"BAABBABABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BAABBABBAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BAABBBAABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BAABBBABAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BAABBBBAAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BABAAAABBB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BABAAABABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BABAAABBAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"BABAABAABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BABAABABAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"BABAABBABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BABAABBBAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BABABAAABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BABABAABAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"BABABABABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BABABABBAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BABABBAABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BABABBABAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BABABBBAAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BABBAAAABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BABBAAABAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"BABBAABABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BABBAABBAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BABBABAABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BABBABABAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BABBABBAAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BABBBAAABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BABBBAABAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BABBBABAAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BABBBBAAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBAAAAABBB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BBAAAABABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BBAAAABBAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"BBAAABAABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BBAAABABAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"BBAAABBABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BBAAABBBAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBAABAAABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BBAABAABAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"BBAABABABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BBAABABBAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBAABBAABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BBAABBABAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBAABBBAAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBABAAAABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BBABAAABAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"BBABAABABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BBABAABBAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBABABAABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BBABABABAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBABABBAAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBABBAAABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BBABBAABAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBABBABAAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBABBBAAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBAAAAABB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"}]},{"order":"BBBAAAABAB","sold":2,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":3,"waited":true,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":3,"r":"ok","resumed":true},{"who":"B","step":4,"r":"ok"}]},{"order":"BBBAAABABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBAAABBAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBAABAABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBAABABAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBAABBAAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBABAAABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBABAABAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBABABAAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBABBAAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBBAAAABA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"waited":true,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok","resumed":true},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBBAAABAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBBAABAAA","sold":2,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBBABAAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBBBAAAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"B"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]}]},"for_update":{"steps":["BEGIN","SELECT owner FROM seats WHERE id = 12 FOR UPDATE","INSERT INTO bookings VALUES (12, '$1')","UPDATE seats SET owner = '$1' WHERE id = 12","COMMIT"],"orders":36,"soldTwice":0,"runs":[{"order":"AAAAABBBBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"A"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"AAAABABBBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"AAAABBABBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"waited":true,"r":"A"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"AAABAABBBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"AAABABABBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"waited":true,"r":"A"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"AAABBAABBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"waited":true,"r":"A"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"AABAAABBBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"AABAABABBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"waited":true,"r":"A"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"AABABAABBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"waited":true,"r":"A"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"AABBAAABBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"waited":true,"r":"A"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABAAAABBBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABAAABABBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"waited":true,"r":"A"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABAABAABBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"waited":true,"r":"A"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABABAAABBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"waited":true,"r":"A"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"ABBABBBAAA","sold":1,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"waited":true,"r":"B"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBBABBAAA","sold":1,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"waited":true,"r":"B"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBBBABAAA","sold":1,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"waited":true,"r":"B"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"ABBBBBAAAA","sold":1,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BAAAAABBBB","sold":1,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"BAAAABABBB","sold":1,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"waited":true,"r":"A"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"BAAABAABBB","sold":1,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"waited":true,"r":"A"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"BAABAAABBB","sold":1,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"null"},{"who":"B","step":1,"waited":true,"r":"A"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"A","step":4,"r":"ok"},{"who":"B","step":1,"r":"A","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"skip"},{"who":"B","step":4,"r":"ok"}]},{"order":"BABABBBAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":1,"waited":true,"r":"B"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BABBABBAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"waited":true,"r":"B"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BABBBABAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"waited":true,"r":"B"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BABBBBAAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBAABBBAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"waited":true,"r":"B"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBABABBAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"waited":true,"r":"B"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBABBABAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"waited":true,"r":"B"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBABBBAAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBAABBAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"waited":true,"r":"B"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBABABAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"waited":true,"r":"B"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBABBAAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBBAABAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"waited":true,"r":"B"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBBABAAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":1,"r":"B"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]},{"order":"BBBBBAAAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"null"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"B","step":4,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"B"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"skip"},{"who":"A","step":4,"r":"ok"}]}]},"conditional_update":{"steps":["BEGIN","UPDATE seats SET owner = '$1' WHERE id = 12 AND owner IS NULL","INSERT INTO bookings VALUES (12, '$1')","COMMIT"],"orders":24,"soldTwice":0,"runs":[{"order":"AAAABBBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"1"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"0"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"ok"}]},{"order":"AAABABBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"1"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"0"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"ok"}]},{"order":"AAABBABB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"1"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"waited":true,"r":"0"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"0","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"ok"}]},{"order":"AABAABBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"1"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"0"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"ok"}]},{"order":"AABABABB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"1"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"waited":true,"r":"0"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"0","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"ok"}]},{"order":"AABBAABB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"1"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"waited":true,"r":"0"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"0","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"ok"}]},{"order":"ABAAABBB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"1"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"0"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"ok"}]},{"order":"ABAABABB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"1"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"waited":true,"r":"0"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"0","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"ok"}]},{"order":"ABABAABB","sold":1,"owner":"A","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"A","step":1,"r":"1"},{"who":"B","step":1,"waited":true,"r":"0"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"0","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"ok"}]},{"order":"ABBABBAA","sold":1,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"1"},{"who":"A","step":1,"waited":true,"r":"0"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"0","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"ok"}]},{"order":"ABBBABAA","sold":1,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"1"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"waited":true,"r":"0"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"0","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"ok"}]},{"order":"ABBBBAAA","sold":1,"owner":"B","log":[{"who":"A","step":0,"r":"ok"},{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"1"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"0"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"ok"}]},{"order":"BAAAABBB","sold":1,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"1"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"0"},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"ok"}]},{"order":"BAAABABB","sold":1,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"1"},{"who":"A","step":2,"r":"ok"},{"who":"B","step":1,"waited":true,"r":"0"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"0","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"ok"}]},{"order":"BAABAABB","sold":1,"owner":"A","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"1"},{"who":"B","step":1,"waited":true,"r":"0"},{"who":"A","step":2,"r":"ok"},{"who":"A","step":3,"r":"ok"},{"who":"B","step":1,"r":"0","resumed":true},{"who":"B","step":2,"r":"skip"},{"who":"B","step":3,"r":"ok"}]},{"order":"BABABBAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"1"},{"who":"A","step":1,"waited":true,"r":"0"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"0","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"ok"}]},{"order":"BABBABAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"1"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"waited":true,"r":"0"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"0","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"ok"}]},{"order":"BABBBAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":1,"r":"1"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"0"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"ok"}]},{"order":"BBAABBAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"1"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"waited":true,"r":"0"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"0","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"ok"}]},{"order":"BBABABAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"1"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":1,"waited":true,"r":"0"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"0","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"ok"}]},{"order":"BBABBAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"1"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"0"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"ok"}]},{"order":"BBBAABAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"1"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"waited":true,"r":"0"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"0","resumed":true},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"ok"}]},{"order":"BBBABAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"1"},{"who":"B","step":2,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":1,"r":"0"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"ok"}]},{"order":"BBBBAAAA","sold":1,"owner":"B","log":[{"who":"B","step":0,"r":"ok"},{"who":"B","step":1,"r":"1"},{"who":"B","step":2,"r":"ok"},{"who":"B","step":3,"r":"ok"},{"who":"A","step":0,"r":"ok"},{"who":"A","step":1,"r":"0"},{"who":"A","step":2,"r":"skip"},{"who":"A","step":3,"r":"ok"}]}]}}}</script>
+    <script>
+      // Gripstack mock, version 2. Every outcome comes from the recorded runs above, executed on a real PostgreSQL.
+      const Q = new URLSearchParams(location.search);
+      const $ = (s, r = document) => r.querySelector(s);
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const R = JSON.parse(document.getElementById("record").textContent),
+        root = document.documentElement;
+      let lang = Q.get("lang") === "en" ? "en" : "ja";
+      let theme =
+        Q.get("theme") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      let view = location.hash === "#scene" ? "scene" : "top",
+        step = Math.min(4, Math.max(1, +Q.get("step") || 1)),
+        field = 0;
+
+      const T = {
+        ja: {
+          names: { A: "佐藤", B: "鈴木" },
+          init: { A: "佐", B: "鈴" },
+          h1: [
+            '<span class="nb">壊して、</span><span class="nb">直して、</span>',
+            "つかむ。",
+          ],
+          sub: "手を動かして身につける、エンジニアの基礎。",
+          start: "やってみる",
+          login: "ログイン",
+          other: "EN",
+          otherLabel: "English",
+          themeLabel: "明るさを切り替える",
+          close: "トップに戻る",
+          goal: '同じ席を、<span class="nb">2人に売ってみて。</span>',
+          goalShort: "同じ席を、2人に売ってみて。",
+          acts: ["空いてる？", "チケットを出す", "席を埋める"],
+          free: "空席",
+          taken: "売切",
+          dup: "2人に売れた！",
+          single: "1人だけ。交互に押すと…？",
+          again: "もう一回",
+          why: "なぜ？",
+          q2: '割り込まれたのは、<span class="nb">どの行のせい？</span>',
+          no3: "ここは、空席だと信じて出しただけ。",
+          no4: "もう遅い。空席だと決めたのは、もっと前。",
+          found: '見てから埋めるまでに、<span class="nb">すき間がある。</span>',
+          sneak: "お、まだ空席だ！",
+          fixIt: "直す",
+          q3: "どう直す？",
+          bad3: "まだ、割り込める。",
+          ok3: "直った。",
+          of: (n) => `${n}通り中、2人に売れた数`,
+          src: (v) => `PostgreSQL ${v} で全部の順番を実行`,
+          fixes: [
+            ["transaction", "まとめて実行する", "BEGIN … COMMIT"],
+            ["for_update", "先に席を押さえる", "FOR UPDATE"],
+            ["conditional_update", "確認と更新を1文で", "WHERE owner IS NULL"],
+          ],
+          prev: "前の順番",
+          nextOne: "次の順番",
+          touch: "点にさわると、その順番が見える",
+          two: "2人に売れた",
+          oneWait: (w) => `${w}は待った`,
+          one: "1人だけ",
+          dotsLabel: "実行した順番の一覧。左右の矢印キーで選ぶ",
+          name: "名前を知る",
+          term: "排他制御",
+          meaning: '1人が終わるまで、<span class="nb">次の人を入れない。</span>',
+          ask: 'あなたのコードに、<span class="nb"><code>SELECT</code> してから <code>UPDATE</code> する所、</span><span class="nb">ない？</span>',
+          nextScene: "次の問題",
+          more: "くわしく",
+          shut: "閉じる",
+          deepH: "なぜ直った？",
+          deep: "見てから埋めるまでの間に、もう1人が割り込めるのが原因でした。こういう不具合を<b>競合状態</b>（race condition）と呼びます。",
+          deepFix: {
+            for_update:
+              "<code>FOR UPDATE</code> を付けて読むと、その席の行に鍵がかかります。鈴木は佐藤が終わるまで待ち、待ったあとに「売切」を読みます。",
+            conditional_update:
+              "確認と更新を1つの <code>UPDATE</code> にすると、間がなくなります。あとから来た人は更新が0件になり、売切だとわかります。",
+          },
+          deepBad:
+            "<code>BEGIN</code> と <code>COMMIT</code> で囲むだけでは、ふつうの <code>SELECT</code> は待ちません（PostgreSQL の初期設定 READ COMMITTED）。だから182通りのうち170通りで、まだ2人に売れました。",
+          recorded: (v, d) => `PostgreSQL ${v} で ${d} に実行`,
+          q: 'こんなこと、<span class="nb">なかった？</span>',
+          soon: "見本で動くのは「同じ席が 2 人に売れた」だけです",
+          lastH: 'まずは、<span class="nb">同じ席を2回売ろう。</span>',
+          about: "このサイトについて",
+          privacy: "プライバシー",
+        },
+        en: {
+          names: { A: "Ann", B: "Ben" },
+          init: { A: "A", B: "B" },
+          h1: [
+            '<span class="nb">Break it.</span> <span class="nb">Fix it.</span>',
+            "Get a grip.",
+          ],
+          sub: "Engineering fundamentals you learn by doing.",
+          start: "Try one",
+          login: "Log in",
+          other: "日本語",
+          otherLabel: "日本語",
+          themeLabel: "Switch light and dark",
+          close: "Back to top",
+          goal: 'Sell the same seat <span class="nb">to both of them.</span>',
+          goalShort: "Sell the same seat to both.",
+          acts: ["Is it free?", "Print ticket", "Take the seat"],
+          free: "Free",
+          taken: "Sold",
+          dup: "Sold twice!",
+          single: "Only once. Try taking turns…",
+          again: "Again",
+          why: "Why?",
+          q2: 'Which line <span class="nb">let Ben slip in?</span>',
+          no3: "This one just trusted that the seat was free.",
+          no4: "Too late. That was decided earlier.",
+          found: 'There’s a gap between <span class="nb">looking and taking.</span>',
+          sneak: "Oh, still free!",
+          fixIt: "Fix it",
+          q3: "How would you fix it?",
+          bad3: "Ben still slips in.",
+          ok3: "Fixed.",
+          of: (n) => `of ${n} orders sold it twice`,
+          src: (v) => `Every order, run on PostgreSQL ${v}`,
+          fixes: [
+            ["transaction", "Wrap it in a transaction", "BEGIN … COMMIT"],
+            ["for_update", "Hold the seat first", "FOR UPDATE"],
+            ["conditional_update", "Check and take at once", "WHERE owner IS NULL"],
+          ],
+          prev: "Previous order",
+          nextOne: "Next order",
+          touch: "Touch a dot to see its order",
+          two: "Sold twice",
+          oneWait: (w) => `${w} waited`,
+          one: "Sold once",
+          dotsLabel: "Every order that was run. Use the arrow keys to pick one",
+          name: "What’s it called?",
+          term: "Locking",
+          meaning: 'Nobody else gets in <span class="nb">until you’re done.</span>',
+          ask: 'Does your code <code>SELECT</code> first <span class="nb">and <code>UPDATE</code> later?</span>',
+          nextScene: "Next one",
+          more: "Tell me more",
+          shut: "Close",
+          deepH: "Why did that work?",
+          deep: "Someone else could slip in between looking and taking. That kind of bug is called a <b>race condition</b>.",
+          deepFix: {
+            for_update:
+              "Reading with <code>FOR UPDATE</code> locks that seat’s row. Ben waits until Ann is done, and then reads that the seat is sold.",
+            conditional_update:
+              "With the check and the update in one <code>UPDATE</code>, there is no gap. Whoever comes second updates 0 rows and knows the seat is sold.",
+          },
+          deepBad:
+            "Wrapping the code in <code>BEGIN</code> and <code>COMMIT</code> does not make a plain <code>SELECT</code> wait (READ COMMITTED, the PostgreSQL default). So 170 of 182 orders still sold it twice.",
+          recorded: (v, d) => `Run on PostgreSQL ${v}, ${d}`,
+          q: 'Ever seen <span class="nb">one of these?</span>',
+          soon: "Only the seat scene works in this mock",
+          lastH: 'Start by selling <span class="nb">one seat twice.</span>',
+          about: "About",
+          privacy: "Privacy",
+        },
+      };
+      const FIELDS = [
+        {
+          ja: "データベース",
+          en: "Databases",
+          icon: '<ellipse cx="18" cy="10" rx="10" ry="4" fill="#22a7e0"/><path d="M8 10v8c0 5.300 20 5.300 20 0v-8c0 5.300-20 5.300-20 0z" fill="#22a7e0" opacity=".75"/><path d="M8 18v8c0 5.300 20 5.300 20 0v-8c0 5.300-20 5.300-20 0z" fill="#8b5cf6"/>',
+          themes: [
+            [
+              "トランザクション",
+              "送った側だけ減って、相手に届かない",
+              "Transactions",
+              "Points left one account and never arrived",
+            ],
+            [
+              "排他制御",
+              "同じ席が 2 人に売れた",
+              "Locking",
+              "The same seat was sold to two people",
+              1,
+            ],
+            [
+              "N+1",
+              "投稿が増えたら一覧だけ重い",
+              "N+1 queries",
+              "The feed slows down as posts grow",
+            ],
+            [
+              "索引と実行計画",
+              "本番のデータ量で検索が遅い",
+              "Indexes",
+              "Search is slow, but only in production",
+            ],
+            [
+              "テーブル設計",
+              "住所を直したのに古い住所が残る",
+              "Schema design",
+              "I fixed the address. The old one is still there",
+            ],
+          ],
+        },
+        {
+          ja: "セキュリティ",
+          en: "Security",
+          icon: '<path d="M18 5l11 4v9c0 7-5 11-11 13V5z" fill="#8b5cf6"/><path d="M18 5L7 9v9c0 7 5 11 11 13V5z" fill="#22a7e0"/>',
+          themes: [
+            [
+              "ログインとセッション",
+              "ログアウトしたのに入れる",
+              "Sessions",
+              "Logged out, but still in",
+            ],
+            [
+              "認可",
+              "URL の番号を変えたら他人の請求書が見えた",
+              "Authorization",
+              "I changed the URL and saw someone else’s invoice",
+            ],
+            [
+              "SQL インジェクション",
+              "検索欄の入力で全件が出た",
+              "SQL injection",
+              "One search input returned every row",
+            ],
+            [
+              "XSS",
+              "口コミを開いた人の画面が書き換わる",
+              "XSS",
+              "Opening a review rewrites the page",
+            ],
+            [
+              "CSRF と Cookie",
+              "別のサイトを開いただけで設定が変わった",
+              "CSRF",
+              "Visiting another site changed my settings",
+            ],
+            [
+              "秘密情報と公開設定",
+              "画面のコードから鍵が見えた",
+              "Secrets",
+              "The key was in the page source",
+            ],
+          ],
+        },
+        {
+          ja: "通信",
+          en: "APIs",
+          icon: '<path d="M6 13h17V7l8 9H6z" fill="#22a7e0"/><path d="M30 23H13v6l-8-9h25z" fill="#8b5cf6"/>',
+          themes: [
+            [
+              "メソッドとステータス",
+              "失敗したのに画面は「成功」",
+              "HTTP status",
+              "It failed. The screen says “Saved”",
+            ],
+            [
+              "CORS",
+              "手元では動くのに公開したら通信できない",
+              "CORS",
+              "Works on my machine, blocked once live",
+            ],
+            [
+              "ページ分け",
+              "次のページに同じ求人が出る",
+              "Pagination",
+              "The same job shows up on page two",
+            ],
+            [
+              "互換性",
+              "API を直したら古いアプリが落ちた",
+              "Compatibility",
+              "I changed the API and old apps crashed",
+            ],
+            [
+              "Webhook",
+              "偽の通知でも注文が確定した",
+              "Webhooks",
+              "A fake notice confirmed the order",
+            ],
+          ],
+        },
+        {
+          ja: "システム",
+          en: "Systems",
+          icon: '<rect x="6" y="6" width="11" height="11" rx="3" fill="#22a7e0"/><rect x="19" y="6" width="11" height="11" rx="3" fill="#8b5cf6"/><rect x="6" y="19" width="11" height="11" rx="3" fill="#8b5cf6"/><rect x="19" y="19" width="11" height="11" rx="3" fill="#22a7e0"/>',
+          themes: [
+            [
+              "キャッシュ",
+              "値段を変えたのに古い値段が出る",
+              "Caching",
+              "New price, but shoppers see the old one",
+            ],
+            [
+              "冪等性",
+              "2 回押したら 2 回引き落とされた",
+              "Idempotency",
+              "Two taps, two charges",
+            ],
+            [
+              "タイムアウトとリトライ",
+              "外部の API が遅いだけで全体が止まる",
+              "Timeouts",
+              "One slow API stops the whole site",
+            ],
+            [
+              "非同期処理とキュー",
+              "注文はあるのにメールが届かない",
+              "Queues",
+              "The order is there. The email isn’t",
+            ],
+            [
+              "サーバーを増やす",
+              "2 台にしたらログインが時々切れる",
+              "Scaling out",
+              "Added a server, now logins drop",
+            ],
+          ],
+        },
+        {
+          ja: "コードの組み立て",
+          en: "Architecture",
+          icon: '<path d="M18 5l13 7-13 7-13-7z" fill="#22a7e0"/><path d="M5 18l13 7 13-7v5l-13 7-13-7z" fill="#8b5cf6"/>',
+          themes: [
+            [
+              "決まりの重複",
+              "画面と請求書で 1 円違う",
+              "Duplicated rules",
+              "Screen and invoice differ by a cent",
+            ],
+            [
+              "責務の分け方",
+              "画面を直したら集計が壊れた",
+              "Separation",
+              "I fixed the form and broke the totals",
+            ],
+            [
+              "依存の向き",
+              "送信サービスを替えるのに全体を直す",
+              "Dependencies",
+              "Switching mail service touches everything",
+            ],
+            [
+              "モジュールの境界",
+              "在庫を直すたびに注文が壊れる",
+              "Boundaries",
+              "Every stock change breaks orders",
+            ],
+            [
+              "状態の表し方",
+              "「キャンセル済み」なのに「配達中」",
+              "Modeling state",
+              "Canceled, and out for delivery",
+            ],
+          ],
+        },
+      ];
+      const t = (k) => T[lang][k];
+      const face = (w, cls = "") =>
+        `<span class="face p${w} ${cls}" aria-hidden="true">${t("init")[w]}</span>`;
+      const arrow =
+        '<svg class="arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>';
+      const down =
+        '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v11M3.500 8.500L8 13l4.500-4.500"/></svg>';
+      const logo =
+        '<svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M8 3v7c0 6 14 4 14 11v6" stroke="var(--a)" stroke-width="4.500" stroke-linecap="round"/><path d="M22 3v7c0 6-14 4-14 11v6" stroke="var(--b)" stroke-width="4.500" stroke-linecap="round"/></svg>';
+      const mood = (m) => {
+        document.body.dataset.mood = m;
+      };
+      const live = (s) => {
+        $("#live").textContent = s.replace(/<[^>]+>/g, "");
+      };
+
+      /* ---------- background ---------- */
+      function strands() {
+        const svg = $(".strands"),
+          W = innerWidth,
+          H = innerHeight + 80,
+          gap = W < 700 ? 74 : 112;
+        let seed = 7;
+        const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        let lines = "",
+          knots = "",
+          pulses = "";
+        const n = Math.ceil(W / gap) + 1;
+        for (let c = 0; c < n; c++) {
+          let x = c * gap + 20,
+            y = -40,
+            d = `M${x} ${y}`;
+          while (y < H) {
+            const run = 90 + rnd() * 190;
+            y += run;
+            d += `V${y | 0}`;
+            const dir = rnd() < 0.3 ? -1 : rnd() < 0.45 ? 1 : 0;
+            if (dir) {
+              const nx = x + dir * gap;
+              d += `C${x} ${(y + 62) | 0} ${nx} ${(y + 40) | 0} ${nx} ${(y + 104) | 0}`;
+              x = nx;
+              y += 104;
+            }
+            if (rnd() < 0.5) knots += `<circle cx="${x}" cy="${y | 0}" r="4.5"/>`;
+          }
+          lines += `<path d="${d}"/>`;
+          if (c % 2 === 1)
+            pulses += `<path class="pulse ${c % 4 === 1 ? "pa" : "pb"}" d="${d}" style="animation-duration:${(13 + rnd() * 9).toFixed(1)}s;animation-delay:-${(rnd() * 14).toFixed(1)}s"/>`;
+        }
+        svg.innerHTML = lines + pulses + knots;
+      }
+      if (!still)
+        addEventListener(
+          "pointermove",
+          (e) => {
+            root.style.setProperty("--px", `${(e.clientX / innerWidth - 0.5) * 46}px`);
+            root.style.setProperty("--py", `${(e.clientY / innerHeight - 0.5) * 46}px`);
+          },
+          { passive: true },
+        );
+      addEventListener(
+        "scroll",
+        () => $("header").classList.toggle("over", scrollY > 8),
+        {
+          passive: true,
+        },
+      );
+      let rz;
+      addEventListener("resize", () => {
+        clearTimeout(rz);
+        rz = setTimeout(strands, 150);
+      });
+
+      /* ---------- the toy: push two people toward one seat ---------- */
+      const SMALL = innerWidth < 621,
+        ROW = SMALL ? [26, 78, 128, 178] : [30, 98, 164, 230],
+        SEAT = SMALL ? 252 : 318,
+        TALL = SMALL ? 302 : 372;
+      function toy(box, onWhy, title) {
+        let order = "",
+          shown = "";
+        const runs = R.fixes.before.runs;
+        box.className = "toy idle";
+        const reset = () => {
+          order = "";
+          mood("calm");
+          box.classList.remove("is-dup");
+          box.classList.add("idle");
+          draw();
+        };
+        function push(w) {
+          if ([...order].filter((c) => c === w).length > 2 || order.length > 5) return;
+          order += w;
+          box.classList.remove("idle");
+          const seen = runs.find((r) => r.order.startsWith(order)).log[
+            order.length - 1
+          ];
+          if (seen.step === 0 && seen.r !== "null") order += w + w; // sold out: this person leaves
+          draw();
+        }
+        function draw() {
+          const run = runs.find((r) => r.order.startsWith(order)),
+            log = run.log.slice(0, order.length),
+            done = order.length === 6;
+          const p = { A: { at: 0 }, B: { at: 0 } };
+          let owner = "";
+          for (const l of log) {
+            if (l.r === "skip") continue;
+            p[l.who].at = l.step + 1;
+            if (l.step === 0) p[l.who].sees = l.r === "null" ? "free" : "taken";
+            if (l.step === 1) p[l.who].ticket = true;
+            if (l.step === 2) owner = l.who;
+          }
+          const dup = done && run.sold === 2;
+          const x = { A: 18, B: 82 },
+            both = ["A", "B"];
+          if (!$(".stage", box))
+            box.innerHTML = `${title ? "" : '<p class="say"></p>'}<div class="stage" style="--h:${TALL}px;--seat:${SEAT}px">
+      <svg class="rail" viewBox="0 0 100 ${TALL}" preserveAspectRatio="none" aria-hidden="true"><path d="M18 ${ROW[0]}V${ROW[3]}"/><path d="M82 ${ROW[0]}V${ROW[3]}"/><path class="A" d="M18 ${ROW[3]}C18 ${ROW[3] + 44} 38 ${SEAT - 56} 42 ${SEAT - 28}"/><path class="B" d="M82 ${ROW[3]}C82 ${ROW[3] + 44} 62 ${SEAT - 56} 58 ${SEAT - 28}"/></svg>
+      ${both
+        .map(
+          (w) =>
+            `<div class="trail p${w}" style="left:${x[w]}%;top:${ROW[0]}px"></div>${ROW.slice(
+              1,
+            )
+              .map((y) => `<div class="stop" style="left:${x[w]}%;top:${y}px"></div>`)
+              .join(
+                "",
+              )}<div class="face who p${w}" data-w="${w}" style="left:${x[w]}%;top:${ROW[0]}px">${t("init")[w]}</div>`,
+        )
+        .join("")}
+      ${t("acts")
+        .map((a, i) => `<div class="what" style="top:${ROW[i + 1]}px">${a}</div>`)
+        .join("")}
+      <div class="extra"></div>
+      <div class="seat"><svg viewBox="0 0 84 84" aria-hidden="true"><defs><g id="chair"><rect x="24" y="68" width="7" height="12" rx="2.500"/><rect x="53" y="68" width="7" height="12" rx="2.500"/><rect x="22" y="5" width="40" height="44" rx="11"/><rect x="17" y="46" width="50" height="22" rx="8"/><rect x="8" y="32" width="12" height="36" rx="6"/><rect x="64" y="32" width="12" height="36" rx="6"/></g><clipPath id="halfB"><path d="M84 0V84H8z"/></clipPath></defs><use href="#chair" fill="var(--soft)" stroke="var(--edge)" stroke-width="2.500"/><use class="fillA" href="#chair" fill="var(--a)"/><use class="fillB" href="#chair" fill="var(--b)"/></svg></div></div><div class="push"></div>`;
+          if (title)
+            title.innerHTML = done ? t(dup ? "dup" : "single") : t("goal"); // in a scene the page heading speaks, not the box
+          else
+            $(".say", box).textContent = !order
+              ? t("goalShort")
+              : done
+                ? t(dup ? "dup" : "single")
+                : "";
+          for (const w of both) {
+            $(`.who[data-w=${w}]`, box).style.top = ROW[p[w].at] + "px";
+            $(`.who[data-w=${w}]`, box).classList.toggle("out", p[w].sees === "taken");
+            $(`.trail.p${w}`, box).style.height = ROW[p[w].at] - ROW[0] + "px";
+            $(`.rail .${w}`, box).classList.toggle("lit", p[w].at === 3);
+          }
+          let html = "";
+          for (const w of both) {
+            if (p[w].sees && p[w].at === 1)
+              html += `<div class="puff ${w}" style="top:${ROW[1]}px">${t(p[w].sees)}</div>`;
+            if (p[w].ticket) html += `<div class="ticket p${w}">A-12</div>`;
+          }
+          if (html !== shown) {
+            const box2 = $(".extra", box),
+              old = [...box2.children].map((e) => e.outerHTML),
+              tmp = document.createElement("div");
+            tmp.innerHTML = html;
+            [...box2.children].forEach((e) => {
+              if (!html.includes(e.outerHTML)) e.remove();
+            });
+            [...tmp.children].forEach((e) => {
+              if (!old.includes(e.outerHTML)) box2.append(e);
+            });
+            shown = html;
+          }
+          const seat = $(".seat", box);
+          seat.className = `seat ${dup ? "A B dup" : owner}`;
+          $(".fillB", seat).setAttribute("clip-path", dup ? "url(#halfB)" : "none");
+          $("em", seat)?.remove();
+          if (dup) seat.insertAdjacentHTML("beforeend", "<em>×2</em>");
+          box.classList.toggle("is-dup", dup);
+          const push$ = $(".push", box);
+          if (done) {
+            push$.className = "push one";
+            push$.innerHTML = dup
+              ? `<button class="btn main why">${t("why")}${arrow}</button>`
+              : `<button class="btn main again">${t("again")}</button>`;
+            if (dup) {
+              mood("bad");
+              $(".why", box).onclick = onWhy;
+            } else $(".again", box).onclick = reset;
+            live(t(dup ? "dup" : "single"));
+            if (document.activeElement === document.body)
+              $("button", push$).focus({ preventScroll: true });
+          } else {
+            if (!$(".p", push$)) {
+              push$.className = "push";
+              push$.innerHTML = both
+                .map((w) => `<button class="p p${w}">${t("names")[w]}${down}</button>`)
+                .join("");
+              both.forEach((w) => {
+                $(`.p${w}`, push$).onclick = () => push(w);
+              });
+            }
+            both.forEach((w) => {
+              $(`.p${w}`, push$).disabled = p[w].at === 3 || p[w].sees === "taken";
+            });
+          }
+        }
+        // Arrow keys work only while the focus is inside this box, and the focus moves on when a button runs out.
+        box.onkeydown = (e) => {
+          const w = { ArrowLeft: "A", ArrowRight: "B" }[e.key];
+          if (!w) return;
+          e.preventDefault();
+          push(w);
+          if (!box.contains(document.activeElement) || document.activeElement.disabled)
+            $(".push button:not(:disabled)", box)?.focus({ preventScroll: true });
+        };
+        draw();
+      }
+
+      /* ---------- pages ---------- */
+      function bar() {
+        $("#bar").innerHTML =
+          view === "top"
+            ? `<a class="logo" href="#top">${logo}Gripstack</a><button class="tool lang" lang="${lang === "ja" ? "en" : "ja"}">${t("other")}</button><button class="tool mode" aria-label="${t("themeLabel")}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.500a7.500 7.500 0 010 15z" fill="currentColor"/></svg></button><button class="tool">${t("login")}</button>`
+            : `<button class="tool shut" aria-label="${t("close")}"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><div class="steps" role="img" aria-label="${step} / 4">${[1, 2, 3, 4].map((i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div><span class="tool" aria-hidden="true"></span>`;
+        const on = (s, f) => {
+          const e = $(s);
+          if (e) e.onclick = f;
+        };
+        on(".lang", () => {
+          lang = lang === "ja" ? "en" : "ja";
+          draw();
+        });
+        on(".mode", () => {
+          theme = theme === "dark" ? "light" : "dark";
+          root.dataset.theme = theme;
+        });
+        on(".shut", () => go("top"));
+      }
+      function go(v, s = 1) {
+        view = v;
+        step = s;
+        history.replaceState(null, "", location.pathname + location.search + "#" + v);
+        draw();
+        scrollTo(0, 0);
+        $("h1")?.focus({ preventScroll: true });
+      }
+
+      function top_() {
+        $("#app").innerHTML = `
+  <section class="hero"><div><h1 tabindex="-1">${t("h1")[0]}<b>${t("h1")[1]}</b></h1><p class="lead">${t("sub")}</p><button class="btn main start">${t("start")}${arrow}</button></div><div class="toy"></div></section>
+  <section class="map" id="map"><h2>${t("q")}</h2><div class="fields"></div><div class="cards"></div></section>
+  <section class="last"><h2>${t("lastH")}</h2><button class="btn white start">${t("start")}${arrow}</button></section>
+  <footer><span>Gripstack</span><a href="#top">${t("about")}</a><a href="#top">${t("privacy")}</a></footer>`;
+        toy($(".toy"), () => go("scene", 2));
+        document.querySelectorAll(".start").forEach((b) => {
+          b.onclick = () => go("scene", 1);
+        });
+        cards();
+      }
+      function cards() {
+        $(".fields").innerHTML = FIELDS.map(
+          (f, i) =>
+            `<button class="field" aria-pressed="${i === field}"><svg viewBox="0 0 36 36" aria-hidden="true">${f.icon}</svg>${f[lang]}</button>`,
+        ).join("");
+        document.querySelectorAll(".field").forEach((b, i) => {
+          b.onclick = () => {
+            field = i;
+            const x = $(".fields").scrollLeft;
+            cards();
+            $(".fields").scrollLeft = x;
+            document.querySelectorAll(".field")[i].focus({ preventScroll: true });
+          };
+        });
+        $(".cards").innerHTML = FIELDS[field].themes
+          .map(
+            (h, i) =>
+              `<button class="card ${h[4] ? "live" : ""}" style="--i:${i}"><strong>${h[lang === "ja" ? 1 : 3]}</strong><span>${h[lang === "ja" ? 0 : 2]}${h[4] ? `<i class="go">${arrow}</i>` : ""}</span></button>`,
+          )
+          .join("");
+        document.querySelectorAll(".card").forEach((c) => {
+          c.onclick = () =>
+            c.classList.contains("live") ? go("scene", 1) : toast(t("soon"));
+        });
+      }
+      let tt;
+      function toast(s) {
+        $(".toast")?.remove();
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          `<div class="toast" role="status">${s}</div>`,
+        );
+        clearTimeout(tt);
+        tt = setTimeout(() => $(".toast")?.remove(), 2600);
+      }
+
+      let solved = "for_update"; // the working fix picked last; its code is shown in the sheet
+      const FIXED = {
+        for_update:
+          "<s>await</s> sql.begin(<s>async</s> tx => {\n  <s>const</s> [s] = <s>await</s> tx`\n    <u>SELECT</u> owner <u>FROM</u> seats\n    <u>WHERE</u> id = ${id} <mark>FOR UPDATE</mark>`\n  <s>if</s> (s.owner !== null) <s>return</s> false\n  <s>await</s> tx`<u>INSERT INTO</u> bookings …`\n  <s>await</s> tx`<u>UPDATE</u> seats …`\n})",
+        conditional_update:
+          "<s>await</s> sql.begin(<s>async</s> tx => {\n  <s>const</s> r = <s>await</s> tx`\n    <u>UPDATE</u> seats <u>SET</u> owner = ${user}\n    <u>WHERE</u> id = ${id} <mark>AND owner IS NULL</mark>`\n  <s>if</s> (r.count === 0) <s>return</s> false\n  <s>await</s> tx`<u>INSERT INTO</u> bookings …`\n})",
+      };
+      const scenes = {
+        1(el) {
+          mood("calm");
+          el.innerHTML = `<h1 tabindex="-1">${t("goal")}</h1><div class="toy"></div>`;
+          toy($(".toy", el), () => go("scene", 2), $("h1", el));
+        },
+        2(el) {
+          mood("bad");
+          const code = [
+            "<s>const</s> [s] = <s>await</s> sql`<u>SELECT</u> owner <u>FROM</u> seats <u>WHERE</u> id = ${id}`",
+            "<s>if</s> (s.owner !== null) <s>return</s> false",
+            "<s>await</s> sql`<u>INSERT INTO</u> bookings <u>VALUES</u> (${id}, ${user})`",
+            "<s>await</s> sql`<u>UPDATE</u> seats <u>SET</u> owner = ${user} <u>WHERE</u> id = ${id}`",
+          ];
+          el.innerHTML = `<h1 tabindex="-1">${t("q2")}</h1><div class="code">${code.map((c, i) => `<button class="row" data-i="${i}">${c}</button>${i === 1 ? `<div class="gap"><div><div class="sneak">${face("B")}<p>${t("sneak")}</p></div></div></div>` : ""}`).join("")}</div><p class="hint"></p><div class="next" hidden><button class="btn main">${t("fixIt")}${arrow}</button></div>`;
+          $(".next button", el).onclick = () => go("scene", 3);
+          el.querySelectorAll(".row").forEach((b) => {
+            b.onclick = () => {
+              const i = +b.dataset.i;
+              if (i > 1) {
+                b.classList.remove("no");
+                void b.offsetWidth;
+                b.classList.add("no");
+                $(".hint", el).textContent = t(i === 2 ? "no3" : "no4");
+                live(t(i === 2 ? "no3" : "no4"));
+                return;
+              }
+              el.querySelectorAll(".row").forEach((r, j) => {
+                r.disabled = true;
+                r.classList.remove("no");
+                r.classList.toggle("yes", j < 2);
+              });
+              $(".gap", el).classList.add("open");
+              $("h1", el).innerHTML = t("found");
+              $(".hint", el).hidden = true;
+              $(".next", el).hidden = false;
+              live(t("found"));
+              $(".next button", el).focus({ preventScroll: true });
+            };
+          });
+        },
+        3(el) {
+          mood("bad");
+          el.innerHTML = `<h1 tabindex="-1">${t("q3")}</h1><div class="score"><b></b><span></span></div><div class="dots" tabindex="0" role="slider" aria-valuemin="1" aria-label="${t("dotsLabel")}"></div><div class="peek"></div><div class="fixes">${t(
+            "fixes",
+          )
+            .map(
+              (f) =>
+                `<button class="fix" data-k="${f[0]}">${f[1]}<code>${f[2]}</code></button>`,
+            )
+            .join(
+              "",
+            )}</div><div class="next keep" hidden><button class="btn main">${t("name")}${arrow}</button></div><p class="src">${t("src")(R.runtime.split(" ")[0])}</p>`;
+          let runs,
+            at = -1,
+            raf;
+          const dots = $(".dots", el),
+            peek = $(".peek", el);
+          const pick = (i) => {
+            if (i < 0 || i >= runs.length || i === at) return;
+            dots.children[at]?.classList.remove("at");
+            at = i;
+            dots.children[i].classList.add("at");
+            const r = runs[i],
+              log = r.log.filter((l) => l.r !== "skip" && !l.resumed),
+              w = log.find((l) => l.waited);
+            const say =
+              r.sold === 2 ? t("two") : w ? t("oneWait")(t("names")[w.who]) : t("one");
+            const nav = (d, name) =>
+              `<button class="nav" data-d="${d}" aria-label="${name}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d < 0 ? "M10 3L5 8l5 5" : "M6 3l5 5-5 5"}"/></svg></button>`;
+            const back = document.activeElement?.dataset?.d;
+            peek.innerHTML =
+              nav(-1, t("prev")) +
+              `<div>${log.map((l) => face(l.who, l.waited ? "wait" : "")).join("")}<span>${say}</span></div>` +
+              nav(1, t("nextOne"));
+            peek.querySelectorAll(".nav").forEach((b) => {
+              b.onclick = () => pick((at + +b.dataset.d + runs.length) % runs.length);
+              if (b.dataset.d === back) b.focus({ preventScroll: true });
+            });
+            dots.setAttribute("aria-valuenow", i + 1);
+            dots.setAttribute(
+              "aria-valuetext",
+              log.map((l) => t("names")[l.who]).join(" ") + ". " + say,
+            );
+          };
+          const show = (key) => {
+            const f = R.fixes[key],
+              n = f.orders,
+              bad = f.soldTwice,
+              small = innerWidth < 621;
+            runs = f.runs;
+            at = -1;
+            const cols = n > 100 ? (small ? 23 : 26) : n === 20 ? 10 : 12,
+              room = Math.min(720, el.clientWidth),
+              few = n <= 36,
+              g = few ? (small ? 6 : 9) : small ? 3 : 5;
+            const d = Math.min(
+              small ? 22 : 28,
+              Math.floor((room - g * (cols - 1)) / cols),
+            );
+            dots.style.setProperty("--cols", cols);
+            dots.style.setProperty("--d", d + "px");
+            dots.style.setProperty("--g", g + "px");
+            dots.innerHTML = runs
+              .map(
+                (r, i) =>
+                  `<i class="${r.sold === 2 ? "" : "ok"}" style="--n:${Math.round((i / n) * 560)}"></i>`,
+              )
+              .join("");
+            peek.innerHTML = `<div>${t("touch")}</div>`;
+            dots.setAttribute("aria-valuemax", n);
+            dots.setAttribute("aria-valuenow", 1);
+            dots.setAttribute("aria-valuetext", `${bad} ${t("of")(n)}`);
+            const s = $(".score", el),
+              b = $("b", s);
+            s.classList.toggle("good", !bad);
+            $("span", s).textContent = t("of")(n);
+            cancelAnimationFrame(raf);
+            const t0 = performance.now(),
+              from = +b.textContent || 0;
+            const count = (now) => {
+              const k = still ? 1 : Math.min(1, (now - t0) / 620);
+              b.textContent = Math.round(from + (bad - from) * k);
+              if (k < 1) raf = requestAnimationFrame(count);
+            };
+            count(still ? t0 : t0 + (from ? 0 : 1));
+            mood(bad ? "bad" : "good");
+          };
+          dots.onpointerdown = dots.onpointermove = (e) => {
+            const c = document.elementFromPoint(e.clientX, e.clientY);
+            if (c?.parentNode === dots) pick([...dots.children].indexOf(c));
+          };
+          dots.onkeydown = (e) => {
+            const m = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+            if (m) {
+              e.preventDefault();
+              pick(at < 0 ? 0 : at + m);
+            }
+          };
+          el.querySelectorAll(".fix").forEach((b) => {
+            b.onclick = () => {
+              const k = b.dataset.k,
+                ok = R.fixes[k].soldTwice === 0;
+              if (ok) solved = k;
+              show(k);
+              el.querySelectorAll(".fix").forEach((x) => {
+                x.classList.remove("good", "bad");
+                x.setAttribute("aria-pressed", x === b);
+              });
+              b.classList.add(ok ? "good" : "bad");
+              $("h1", el).innerHTML = t(ok ? "ok3" : "bad3");
+              $(".next", el).hidden = !ok;
+              live(
+                `${$("h1", el).textContent} ${R.fixes[k].soldTwice} ${t("of")(R.fixes[k].orders)}`,
+              );
+              if (innerWidth < 621)
+                $("h1", el).scrollIntoView({
+                  block: "center",
+                  behavior: still ? "auto" : "smooth",
+                });
+            };
+          });
+          $(".next button", el).onclick = () => go("scene", 4);
+          show("before");
+          if (Q.get("fix")) $(`.fix[data-k=${Q.get("fix")}]`, el)?.click();
+        },
+        4(el) {
+          mood("good");
+          el.classList.add("win");
+          el.innerHTML = `<div class="door" aria-hidden="true"><i class="room"></i>${face("B")}${face("A")}</div><h1 tabindex="-1">${t("term")}</h1><p class="one">${t("meaning")}</p><p class="ask">${t("ask")}</p><div class="row-btn"><button class="btn main nx">${t("nextScene")}${arrow}</button><button class="btn plain mo">${t("more")}</button></div>
+      <dialog class="sheet" aria-labelledby="deep"><button class="tool shut2" aria-label="${t("shut")}"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><h2 id="deep">${t("deepH")}</h2><p>${t("deep")}</p><pre class="code"><code>${FIXED[solved]}</code></pre><p>${t("deepFix")[solved]}</p><p>${t("deepBad")}</p><p class="src">${t("recorded")(R.runtime.split(" ")[0], R.recordedAt)}</p></dialog>`;
+          $(".nx", el).onclick = () => toast(t("soon"));
+          const sheet = $(".sheet", el);
+          $(".mo", el).onclick = () => sheet.showModal();
+          $(".shut2", el).onclick = () => sheet.close();
+          sheet.onclick = (e) => {
+            if (e.target === sheet) sheet.close();
+          };
+          burst($("h1", el));
+        },
+      };
+      function burst(from) {
+        if (still) return;
+        const r = from.getBoundingClientRect(),
+          cx = r.left + r.width / 2,
+          cy = r.top + r.height / 2;
+        for (let i = 0; i < 34; i++) {
+          const e = document.createElement("i"),
+            a = (i / 34) * 6.283,
+            far = 150 + Math.random() * Math.min(340, innerWidth * 0.4);
+          e.className = "bit";
+          e.style.cssText =
+            `left:${cx}px;top:${cy}px;` +
+            (i % 3
+              ? `background:var(--${i % 2 ? "a" : "b"});border-radius:28%`
+              : "border:3px solid var(--good);border-radius:50%");
+          document.body.append(e);
+          e.animate(
+            [
+              { transform: "translate(-50%,-50%) scale(.2)", opacity: 1 },
+              {
+                transform: `translate(${Math.cos(a) * far}px,${Math.sin(a) * far * 0.7}px) rotate(${Math.random() * 300}deg)`,
+                opacity: 1,
+                offset: 0.6,
+              },
+              {
+                transform: `translate(${Math.cos(a) * far * 1.1}px,${Math.sin(a) * far * 0.7 + 70}px) scale(.4)`,
+                opacity: 0,
+              },
+            ],
+            {
+              duration: 850 + Math.random() * 350,
+              easing: "cubic-bezier(.15,.8,.4,1)",
+            },
+          ).onfinish = () => e.remove();
+        }
+      }
+      function draw() {
+        root.lang = lang;
+        root.dataset.theme = theme;
+        document.body.dataset.view = view;
+        bar();
+        if (view === "top") {
+          mood("calm");
+          top_();
+        } else {
+          $("#app").innerHTML = '<section class="scene"></section>';
+          scenes[step]($(".scene"));
+        }
+      }
+      strands();
+      draw();
+    </script>
+  </body>
+</html>

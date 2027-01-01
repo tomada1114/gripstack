@@ -1,9 +1,9 @@
 {
-  "name": "my-package",
+  "name": "gripstack",
   "version": "0.1.1",
-  "description": "A short description.",
+  "description": "A learning site for engineering fundamentals: break it, fix it, get a grip.",
   "private": true,
-  "license": "MIT",
+  "license": "UNLICENSED",
   "type": "module",
   "packageManager": "pnpm@12.30.1",
   "devEngines": {

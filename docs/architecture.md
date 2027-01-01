@@ -1,7 +1,9 @@
-# Architecture
+# The scaffold still in the tree
 
-`AGENTS.md` has the zones and the direction imports run in. This document has what this
-application puts in them.
+This describes the template scaffold that Gripstack was cut from and has not removed
+yet. None of it is a design decision of Gripstack: those are in the skills under
+`.agents/skills/`. The change that removes the language-model layer deletes this
+document with it. `AGENTS.md` has the zones and the direction imports run in.
 
 ## What it ships
 

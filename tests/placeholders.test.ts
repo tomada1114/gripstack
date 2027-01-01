@@ -111,24 +111,7 @@ const PLACEHOLDERS = [
  * `docs/design.md` carry the other until a new app settles its direction,
  * which `starting-an-app` sequences after the rename.
  */
-const EXPECTED_INVENTORY = [
-  ".github/ISSUE_TEMPLATE/config.yml: tomada1114/nextjs-app-template",
-  "LICENSE: Your Name",
-  "README.md: A short description.",
-  "README.md: Your Name",
-  "README.md: my-package",
-  "README.md: tomada1114/nextjs-app-template",
-  "SECURITY.md: tomada1114/nextjs-app-template",
-  "docs/design.md: DESIGN DIRECTION: UNSETTLED",
-  "docs/product.md: PRODUCT: UNDESCRIBED",
-  "messages/en.json: An App Router skeleton.",
-  "messages/en.json: Next.js App Template",
-  "messages/ja.json: App Router のひな形です。",
-  "messages/ja.json: Next.js アプリテンプレート",
-  "package.json: A short description.",
-  "package.json: my-package",
-  "src/app/globals.css: DESIGN DIRECTION: UNSETTLED",
-];
+const EXPECTED_INVENTORY = ["src/app/globals.css: DESIGN DIRECTION: UNSETTLED"];
 
 /**
  * This file, which necessarily spells out every placeholder it looks for.

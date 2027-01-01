@@ -1,12 +1,12 @@
 {
   "Metadata": {
-    "title": "Next.js App Template",
-    "description": "An App Router skeleton."
+    "title": "Gripstack",
+    "description": "Break it. Fix it. Get a grip. Engineering fundamentals you learn by doing."
   },
   "HomePage": {
-    "title": "Next.js App Template",
-    "intro": "The App Router skeleton renders in {language}.",
-    "localeCount": "{count, plural, one {# language ships with this template.} other {# languages ship with this template.}}"
+    "title": "Gripstack",
+    "intro": "Gripstack is being built. This page is in {language}.",
+    "localeCount": "{count, plural, one {# language is available.} other {# languages are available.}}"
   },
   "NotFound": {
     "title": "Page not found",

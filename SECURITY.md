@@ -5,7 +5,7 @@
 Never report a vulnerability in a public issue, a pull request, or a discussion. Open a
 private advisory instead:
 
-https://github.com/tomada1114/nextjs-app-template/security/advisories/new
+https://github.com/tomada1114/gripstack/security/advisories/new
 
 That form is GitHub's private vulnerability reporting: only you and the repository's
 maintainers can read the report. GitHub documents the flow in
@@ -31,16 +31,15 @@ guaranteed time to acknowledge, assess, or fix a report. A confirmed vulnerabili
 fixed on `main` and disclosed through a GitHub security advisory, crediting the reporter
 unless they ask not to be named.
 
-This policy covers this template only. An application cut from it inherits this file
-verbatim and replaces this section with its own commitments, and the reporting link
-above with its own repository's.
+This policy covers Gripstack: this repository, and the site and API built from it once
+they are published. The scenes under `scenes/` contain vulnerable code on purpose,
+because that is what they teach. A scene's own flaw is not a vulnerability; a way for it
+to reach the real site, the API or another reader is.
 
 ## Supported versions
 
 Only `main` is supported. Nothing here is packed, published, or released as a package,
-so there is no older version to patch: a fix lands on `main` and nowhere else. An
-application already cut from the template does not receive that fix automatically; it
-has to port the change itself.
+so there is no older version to patch: a fix lands on `main` and nowhere else.
 
 ## Supply-chain posture
 
