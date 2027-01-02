@@ -102,12 +102,12 @@ The cost of a design belongs here.
 would believe, and each reason says what would happen instead.
 
 **No example gives the finish away.** A slide, a figure and a quiz question teach the
-idea on another subject than the finish's, so that the reader has to apply it there. A
-composite index is drawn on room bookings, by room and date; drawn as
+idea on a different subject from the finish's, so that the reader has to apply it there.
+A composite index is drawn on room bookings, by room and date; drawn as
 `(user_id, created_at)`, it is the answer to the challenge. Naming a technique such as
 GIN is fine, because the lecture teaches it; showing it on the finish's own column is
-not. Check by searching the lecture, the quiz and the figure labels for the columns and
-the subject of each answer.
+not. Check by searching the lecture, the quiz and the figure labels for the subject of
+each decision and the names in its answer: a column, a table, a file, a setting.
 
 **Challenge.** Start from the change, then write the tests, then the options.
 
