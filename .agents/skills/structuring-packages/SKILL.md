@@ -81,6 +81,15 @@ the extension, and only the command fails, with `ERR_MODULE_NOT_FOUND`.
 | Learning `learning` | Supporting                    | Light DDD. "A question whose first pick missed enters review", "getting there without help takes it out". It knows the content only by item ID              |
 | Account `identity`  | The same in every service     | Not modelled: a proven library does it, wrapped so that nothing else imports the library. Writing one's own authentication puts readers at risk for no gain |
 
+**How a rule is modelled in `content`.** What a file says is a draft, a plain type such
+as `LessonDraft`. One function per concept (`createLesson`, `createId`,
+`createRecording`) checks a draft and returns the value or every rule it broke, as
+`Checked<T>`. The value's type is branded, so a draft is not assignable to it: code that
+receives a `Lesson` never checks it again. The parts of a lesson are reached through the
+lesson, and a rule that needs several lessons stands beside the curriculum. A broken
+rule is a returned value and not an exception, because a writer wants all of them in one
+run.
+
 Use the same words everywhere: change, theme, lesson, slide, question, challenge, item,
 decision, option, test, reason, recording, run, review item.
 

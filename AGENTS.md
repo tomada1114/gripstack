@@ -110,6 +110,7 @@ apps/web/         # the site: Next.js, exported as static files
 └── tests/          # the site's tests; none sits beside the source
 apps/recorder/    # runs a challenge on the real product; never deployed
 packages/         # what programs share; each publishes src/index.ts and has its tests/
+├── content/        # the rules of a lesson: what a valid one is
 └── contract/       # the shapes of the published JSON, and the parser of each
 scripts/          # repository automation in .mjs; runs on plain Node
 tests/            # the tests of the repository itself: its scripts, gates and boundaries
