@@ -59,8 +59,9 @@ an advisory is handled by a bot PR instead of paging whoever reads that schedule
 
 ## Removing one
 
-Removing needs no review record: `pnpm remove <package>` drops the entry and regenerates
-`pnpm-lock.yaml`, and the change is verified by the steps below like any other.
+Removing needs no review record: `pnpm --filter <project> remove <package>` (`-w` for
+the root) drops the entry and regenerates `pnpm-lock.yaml`, and the change is verified
+by the steps below like any other.
 
 ## Verifying a dependency change before it lands
 
@@ -73,7 +74,10 @@ or lockfile change is never verified by mocking the package manager.
 - A runtime dependency declares a SemVer **range**, never an exact pin — a range plus
   `pnpm-lock.yaml` reproduces the install, and a pin only removes the fallback that
   makes the cooldown below survivable.
-- Add or bump through `pnpm add`, never by hand-writing a version into `package.json`. A
+- Add or bump through `pnpm add`, never by hand-writing a version into `package.json`:
+  `pnpm --filter <project> add <package>` for what one application or package uses, and
+  `pnpm add -w -D <package>` for a tool that checks the whole repository. Every project
+  finds the root's tools from where it is, so it does not declare them again. A
   hand-typed recent version can be younger than the cooldown below, and a pin has no
   older version to fall back to, so the install fails outright rather than resolving to
   something older.
@@ -143,11 +147,12 @@ just below the next major, so read the real range instead of assuming:
 node -p "require('typescript-eslint/package.json').peerDependencies.typescript"
 ```
 
-Compare it to `package.json`'s `devDependencies` range. With `strictPeerDependencies`
-on, a bump past the ceiling fails the install rather than merely warning, so
-`.github/dependabot.yml` ignores `typescript` minors as well as majors — an ignore
-scoped to majors alone would still let the next minor through, and that is the one the
-range actually caps at. Patches inside the current minor arrive as PRs as usual.
+Compare it to the root `package.json`'s `devDependencies` range. With
+`strictPeerDependencies` on, a bump past the ceiling fails the install rather than
+merely warning, so `.github/dependabot.yml` ignores `typescript` minors as well as
+majors — an ignore scoped to majors alone would still let the next minor through, and
+that is the one the range actually caps at. Patches inside the current minor arrive as
+PRs as usual.
 
 Do not "upgrade typescript to latest." Raising this ceiling is a coordinated upgrade —
 `typescript-eslint` has to raise its own peer range first — not a routine bump.

@@ -1,6 +1,10 @@
-# Single-package repository: no `packages:` globs on purpose.
-#
-# This file exists so the pnpm supply-chain policy below is declared in one
+# The programs are under apps/, and what they share is under packages/. The root
+# project holds the tools that check all of them, so each tool is declared once.
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# The pnpm supply-chain policy below is declared here so that it is one
 # machine-readable place, reviewable in a diff, and applied to every install
 # (local, CI, and release) without relying on per-developer configuration.
 

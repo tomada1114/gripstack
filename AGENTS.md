@@ -37,10 +37,10 @@ to run again.
 pnpm check:quick   # format check, lint, typecheck, tests: the everyday gate
 pnpm check:source  # everything CI runs on the source: the above, the build, the smoke test, coverage
 pnpm fix           # ESLint autofix, then Prettier
-pnpm test          # tests only; one file: pnpm exec vitest run tests/<name>.test.ts
+pnpm test          # tests only; one file: pnpm exec vitest run apps/web/tests/<name>.test.ts
 pnpm test:coverage # tests with the coverage floors enforced
-pnpm build         # exports the site to out/; also type-checks the App Router entry points
-pnpm test:smoke    # serves out/ from the last `pnpm build` and asserts over HTTP
+pnpm build         # exports the site to apps/web/out/; also type-checks the App Router entry points
+pnpm test:smoke    # serves apps/web/out/ from the last `pnpm build` and asserts over HTTP
 pnpm agents:check  # skill links, skill contents, AGENTS.md size, document links, MCP pins
 pnpm hooks:verify  # is the pre-commit hook really installed; `pnpm hooks:install` repairs it
 pnpm clean         # remove build and tool caches; `pnpm clean:deep` also removes node_modules
@@ -50,7 +50,7 @@ These do not end, or write outside the checkout:
 
 ```sh
 pnpm dev           # development server on http://localhost:3000; does not end
-pnpm start         # serve out/ from the last `pnpm build`; does not end
+pnpm start         # serve apps/web/out/ from the last `pnpm build`; does not end
 pnpm repo:labels   # writes to GitHub: create or update labels from .github/labels.yml
 pnpm repo:ruleset  # writes to GitHub: apply .github/rulesets/; needs an admin's token
 ```
@@ -58,9 +58,11 @@ pnpm repo:ruleset  # writes to GitHub: apply .github/rulesets/; needs an admin's
 - Hooks and CI call these scripts and define no check of their own.
 - Remove files with `pnpm clean`, not `rm -rf`: the script refuses a path that leaves
   the repository.
-- `package.json` pins Node and pnpm, and `pnpm install` fetches both. Do not relax
-  `devEngines`, and start a script through `pnpm run` or `pnpm exec`: plain `node` may
-  be another version.
+- Run every command from the root, whatever it checks. A tool all projects share is a
+  dependency of the root; what one application needs is in its own `package.json`.
+- The root `package.json` pins Node and pnpm, and `pnpm install` fetches both. Do not
+  relax `devEngines`, and start a script through `pnpm run` or `pnpm exec`: plain `node`
+  may be another version.
 
 ### Running a server without taking over the developer's
 
@@ -76,38 +78,40 @@ pnpm repo:ruleset  # writes to GitHub: apply .github/rulesets/; needs an admin's
 Run the narrowest check that can fail while you work, then `pnpm check:quick`, and
 `pnpm check:source` before a pull request.
 
-| What you changed                                           | The narrowest check that can fail                    |
-| ---------------------------------------------------------- | ---------------------------------------------------- |
-| A module under `src/`, or a component with a rendered test | `pnpm exec vitest run tests/<name>.test.ts` (`.tsx`) |
-| A catalog under `messages/`                                | `pnpm exec vitest run tests/messages.test.ts`        |
-| An import that crosses a zone                              | `pnpm exec vitest run tests/boundaries.test.ts`      |
-| A page, layout or route under `src/app/`, or any style     | `pnpm build && pnpm test:smoke`                      |
-| A script under `scripts/`                                  | `pnpm exec vitest run tests/<script>.test.ts`        |
-| A workflow under `.github/workflows/`                      | `pnpm exec vitest run tests/workflows.test.ts`       |
-| A skill, this file, `docs/`, or an MCP server entry        | `pnpm agents:check && pnpm test`                     |
-| `package.json` or `pnpm-workspace.yaml`                    | `pnpm install && pnpm check:source`                  |
+| What you changed                                                    | The narrowest check that can fail                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------- |
+| A module under `apps/web/src/`, or a component with a rendered test | `pnpm exec vitest run apps/web/tests/<name>.test.ts` (`.tsx`) |
+| A catalog under `apps/web/messages/`                                | `pnpm exec vitest run apps/web/tests/messages.test.ts`        |
+| An import that crosses a zone                                       | `pnpm exec vitest run tests/boundaries.test.ts`               |
+| A page, layout or route under `apps/web/src/app/`, or any style     | `pnpm build && pnpm test:smoke`                               |
+| A script under `scripts/`                                           | `pnpm exec vitest run tests/<script>.test.ts`                 |
+| A workflow under `.github/workflows/`                               | `pnpm exec vitest run tests/workflows.test.ts`                |
+| A skill, this file, `docs/`, or an MCP server entry                 | `pnpm agents:check && pnpm test`                              |
+| A `package.json` or `pnpm-workspace.yaml`                           | `pnpm install && pnpm check:source`                           |
 
 A behavior change starts from a failing test: `developing-test-first`.
 
 ## Architecture
 
-This is the template's scaffold. The structure it is being moved to, a monorepo, is in
-`structuring-packages`.
+A pnpm workspace. The site is the only program so far; the others, the packages they
+share and the layers inside them are in `structuring-packages`.
 
 ```text
-src/
-├── core/       # framework-free vocabulary and decisions: pure functions, a Result type
-├── i18n/       # the locale list, its routing, the typed message catalogs
-├── components/ # UI: shadcn/ui copies under ui/, this app's own beside them
-└── app/        # the Next.js App Router tree
-messages/       # one JSON catalog per locale, shaped by en.json
-scripts/        # repository automation in .mjs; runs on plain Node
-tests/          # every test; none sits beside the source
+apps/web/         # the site: Next.js, exported as static files
+├── src/
+│   ├── core/       # framework-free vocabulary and decisions: pure functions, a Result type
+│   ├── i18n/       # the locale list, its routing, the typed message catalogs
+│   ├── components/ # UI: shadcn/ui copies under ui/, this app's own beside them
+│   └── app/        # the Next.js App Router tree
+├── messages/       # one JSON catalog per locale, shaped by en.json
+└── tests/          # the site's tests; none sits beside the source
+scripts/          # repository automation in .mjs; runs on plain Node
+tests/            # the tests of the repository itself: its scripts, gates and boundaries
 ```
 
 The site is exported as static files: no proxy, no route handler, and nothing under
-`src/` reads `process.env`. `/` asks for the language, and every other page is under
-`/ja/` or `/en/`.
+`apps/web/src/` reads `process.env`. `/` asks for the language, and every other page is
+under `/ja/` or `/en/`.
 
 Imports run one way: `app` → `components` → `core`. `i18n` is a leaf that `app` and
 `components` read. `core` names no framework and no vendor. A zone is reached through
@@ -128,28 +132,28 @@ request that changes a contract says so in one line a caller can act on.
 Before starting work of a kind below, read that skill's `SKILL.md`; the list an agent
 shows at start-up may hold names only.
 
-| Skill                   | Load it when you are working on                                             |
-| ----------------------- | --------------------------------------------------------------------------- |
-| `structuring-packages`  | a package, a layer, a use case, an import between them                      |
-| `authoring-lessons`     | a lesson under `lessons/`: its slides, questions, challenge, text or figure |
-| `recording-runs`        | `record.json`, `apps/recorder`                                              |
-| `storing-progress`      | a table, a migration, a write to D1, a backup                               |
-| `designing-the-api`     | `/api/v1`, its client, the content JSON                                     |
-| `authenticating-users`  | login, sessions, who may read what                                          |
-| `deploying-the-site`    | Cloudflare, environments, previews, secrets, releases                       |
-| `developing-test-first` | the order of work on a behavior change or a bug fix under `src/`            |
-| `writing-typescript`    | a `.ts` module or a `.tsx` component under `src/`                           |
-| `writing-tests`         | a test: its body, its file and project, a coverage floor, an `expectTypeOf` |
-| `building-app-routes`   | a page or a layout under `src/app/`, the static export, `next.config.ts`    |
-| `building-screens`      | the states a screen renders and its accessibility                           |
-| `designing-ui`          | the design system: a token, a component, a lecture figure, any styling      |
-| `localizing-ui`         | a UI string, a catalog under `messages/`, a module under `src/i18n/`        |
-| `designing-errors`      | an error type or an `ERR_*` code                                            |
-| `running-the-app`       | evidence from a running server that no test asserts                         |
-| `writing-repo-scripts`  | a `.mjs` under `scripts/`                                                   |
-| `changing-gates`        | a CI workflow, `lefthook.yml`, a ruleset, or a tool config                  |
-| `managing-dependencies` | adding, bumping or removing a package, or an MCP server's pin               |
-| `authoring-skills`      | a skill under `.agents/skills/`                                             |
+| Skill                   | Load it when you are working on                                                        |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| `structuring-packages`  | a package, a layer, a use case, an import between them                                 |
+| `authoring-lessons`     | a lesson under `lessons/`: its slides, questions, challenge, text or figure            |
+| `recording-runs`        | `record.json`, `apps/recorder`                                                         |
+| `storing-progress`      | a table, a migration, a write to D1, a backup                                          |
+| `designing-the-api`     | `/api/v1`, its client, the content JSON                                                |
+| `authenticating-users`  | login, sessions, who may read what                                                     |
+| `deploying-the-site`    | Cloudflare, environments, previews, secrets, releases                                  |
+| `developing-test-first` | the order of work on a behavior change or a bug fix under `apps/web/src/`              |
+| `writing-typescript`    | a `.ts` module or a `.tsx` component under `apps/web/src/`                             |
+| `writing-tests`         | a test: its body, its file and project, a coverage floor, an `expectTypeOf`            |
+| `building-app-routes`   | a page or a layout under `apps/web/src/app/`, the static export, `next.config.ts`      |
+| `building-screens`      | the states a screen renders and its accessibility                                      |
+| `designing-ui`          | the design system: a token, a component, a lecture figure, any styling                 |
+| `localizing-ui`         | a UI string, a catalog under `apps/web/messages/`, a module under `apps/web/src/i18n/` |
+| `designing-errors`      | an error type or an `ERR_*` code                                                       |
+| `running-the-app`       | evidence from a running server that no test asserts                                    |
+| `writing-repo-scripts`  | a `.mjs` under `scripts/`                                                              |
+| `changing-gates`        | a CI workflow, `lefthook.yml`, a ruleset, or a tool config                             |
+| `managing-dependencies` | adding, bumping or removing a package, or an MCP server's pin                          |
+| `authoring-skills`      | a skill under `.agents/skills/`                                                        |
 
 ## Security
 
@@ -187,9 +191,9 @@ both. Those rules hold as instructions, here. `changing-gates` has the details.
 ## Conventions
 
 - Committed code, comments, configuration, documents and skills are in English. The
-  exceptions are the string values in `messages/*.json`, the templates named in the next
-  rule, and a literal whose exact bytes are what a test or an example exercises; the
-  prose around it stays English.
+  exceptions are the string values in `apps/web/messages/*.json`, the templates named in
+  the next rule, and a literal whose exact bytes are what a test or an example
+  exercises; the prose around it stays English.
 - Issues and pull requests are in Japanese, and so are their templates under `.github/`.
   A pull request title keeps its English Conventional Commit prefix, which CI checks:
   `fix: 席が2回売れる不具合を直す`.

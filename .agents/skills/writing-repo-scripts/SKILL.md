@@ -16,7 +16,7 @@ description: >
 **Owns:** the authoring contract for `scripts/**/*.mjs` — imports, typing, git safety,
 the stderr contract, and every place a new script must reach. **Does not own:**
 authoring a skill (`authoring-skills`); where a script's tests live and its coverage
-floor (`writing-tests`); the `ERR_<STAGE>_*` code vocabulary shared with `src/`
+floor (`writing-tests`); the `ERR_<STAGE>_*` code vocabulary shared with `apps/web/src/`
 (`designing-errors`); wiring a script into a gate (`changing-gates`).
 
 ## Why `.mjs`, not `.ts`
@@ -40,7 +40,7 @@ automation/node-scripts block in `eslint.config.mjs`.
 
 - These files are type-checked exactly like a `.ts` module. Declare boundary types in
   JSDoc (`@param`, `@returns`, `@typedef`) with the same rigor as a TypeScript signature
-  — an untyped parameter here is as much a gap as one in `src/`.
+  — an untyped parameter here is as much a gap as one in `apps/web/src/`.
 - Receive `JSON.parse` output as `unknown` and narrow it through `readKey`/`readString`
   in `scripts/lib/json.mjs`, never a direct cast. `noPropertyAccessFromIndexSignature`
   and the typed-lint `dot-notation` rule disagree about literal-key access on a
@@ -138,7 +138,7 @@ Next: name a skill that exists, or write the needed step down here.
 A new script is covered by the `scripts/**` coverage floor from the moment it exists —
 an untested file counts as 0%, not as absent from the measurement. **BACKGROUND:**
 `writing-tests` explains why `scripts/**` and `scripts/lib/guard/**` carry their own
-floors instead of `src/**`'s.
+floors instead of `apps/web/src/**`'s.
 
 ## A script that writes to GitHub
 

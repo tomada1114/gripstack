@@ -1,28 +1,30 @@
 ---
 name: writing-typescript
 description: >
-  Use when writing or reviewing TypeScript under src/** (.ts or .tsx): narrowing unknown
-  instead of any, `satisfies` vs `as`, a type guard, interface vs type, an exhaustive
-  switch over a union, inline `import type` under verbatimModuleSyntax, why `enum` is
-  rejected (no-restricted-syntax), what a zone surface may export, annotating a return
-  type or a generic boundary, hitting noUncheckedIndexedAccess,
-  exactOptionalPropertyTypes or noPropertyAccessFromIndexSignature, placing a new
-  constant, keeping src/core pure, or fixing a logic bug in an existing src/ function.
+  Use when writing or reviewing TypeScript under apps/web/src/** (.ts or .tsx):
+  narrowing unknown instead of any, `satisfies` vs `as`, a type guard, interface vs
+  type, an exhaustive switch over a union, inline `import type` under
+  verbatimModuleSyntax, why `enum` is rejected (no-restricted-syntax), what a zone
+  surface may export, annotating a return type or a generic boundary, hitting
+  noUncheckedIndexedAccess, exactOptionalPropertyTypes or
+  noPropertyAccessFromIndexSignature, placing a new constant, keeping apps/web/src/core
+  pure, or fixing a logic bug in an existing apps/web/src/ function.
 ---
 
 # Writing TypeScript
 
-**Owns:** type-system judgment, naming, constant placement, and what keeps `src/core/**`
-pure, inside a module under `src/**`. **Does not own:** the shape of an error class and
-the `ERR_*` code vocabulary (`designing-errors`); which file a page, a handler or a
-client component belongs in (`building-app-routes`); compile-time assertions with
-`expectTypeOf` (`writing-tests`); the `.mjs` files under `scripts/`
-(`writing-repo-scripts`).
+**Owns:** type-system judgment, naming, constant placement, and what keeps
+`apps/web/src/core/**` pure, inside a module under `apps/web/src/**`. **Does not own:**
+the shape of an error class and the `ERR_*` code vocabulary (`designing-errors`); which
+file a page, a handler or a client component belongs in (`building-app-routes`);
+compile-time assertions with `expectTypeOf` (`writing-tests`); the `.mjs` files under
+`scripts/` (`writing-repo-scripts`).
 
 ## Naming and constants
 
 - An error `code` string is not a naming decision made here — **REQUIRED:**
-  `designing-errors` owns the `ERR_*` vocabulary for both `src/` and `scripts/`.
+  `designing-errors` owns the `ERR_*` vocabulary for both `apps/web/src/` and
+  `scripts/`.
 - Keep a constant next to the code that reads it. Do not create a shared `constants.ts`
   grab-bag that forces unrelated modules to import each other.
 
@@ -95,9 +97,9 @@ client component belongs in (`building-app-routes`); compile-time assertions wit
   accidentally widen a generic that should stay preserved. **BACKGROUND:**
   `writing-tests`.
 - Keep exported generics narrow: accept the widest reasonable input, return the
-  narrowest true output. `ok<T>(value: T): Result<T, never>` in `src/core/result.ts` is
-  the worked example: `never` keeps the value assignable to a `Result<T, E>` for any `E`
-  without the caller restating it.
+  narrowest true output. `ok<T>(value: T): Result<T, never>` in
+  `apps/web/src/core/result.ts` is the worked example: `never` keeps the value
+  assignable to a `Result<T, E>` for any `E` without the caller restating it.
 - Let inference do the work inside a function body; reserve explicit annotations for
   boundaries (parameters, exported return types), not every local binding.
 
@@ -116,46 +118,46 @@ client component belongs in (`building-app-routes`); compile-time assertions wit
 
 ## What a module may import
 
-- `node:*` is not restricted anywhere under `src/`. `@types/node` is a devDependency and
-  `tsconfig.json` declares no `types` array, so the Node types are in scope, and
-  `eslint.config.mjs` names the protocol nowhere. No module under `src/` imports one
-  today, but that is a description of this tree, not a rule to defend — the restriction
-  older prose here claimed never existed in this repository.
-- What is real is the zone boundary. `src/core/**` may not import the framework or a
-  vendor SDK, and no zone imports one above it. AGENTS.md's Architecture section states
-  the direction and `eslint.config.mjs`'s `boundaries/*` blocks carry the patterns, with
-  `tests/boundaries.test.ts` asserting the same shape from the module graph. Read those
-  rather than a summary here.
+- `node:*` is not restricted anywhere under `apps/web/src/`. `@types/node` is a
+  devDependency and `tsconfig.json` declares no `types` array, so the Node types are in
+  scope, and `eslint.config.mjs` names the protocol nowhere. No module under
+  `apps/web/src/` imports one today, but that is a description of this tree, not a rule
+  to defend — the restriction older prose here claimed never existed in this repository.
+- What is real is the zone boundary. `apps/web/src/core/**` may not import the framework
+  or a vendor SDK, and no zone imports one above it. AGENTS.md's Architecture section
+  states the direction and `eslint.config.mjs`'s `boundaries/*` blocks carry the
+  patterns, with `tests/boundaries.test.ts` asserting the same shape from the module
+  graph. Read those rather than a summary here.
 - A zone that hides modules publishes through one file, and that file names every symbol
-  it re-exports. `export *` is banned under `src/` (`no-restricted-syntax`), so what a
-  zone above may reach is exactly what a reviewer can read in that file's diff. Adding a
-  symbol there is a decision about the zone's surface, not a re-export detail — and
-  reaching past it into a private tree is what the boundary rules exist to stop.
+  it re-exports. `export *` is banned under `apps/web/src/` (`no-restricted-syntax`), so
+  what a zone above may reach is exactly what a reviewer can read in that file's diff.
+  Adding a symbol there is a decision about the zone's surface, not a re-export detail —
+  and reaching past it into a private tree is what the boundary rules exist to stop.
 - A module that outgrows the per-file size budget in `eslint.config.mjs`'s
-  `src/size-budget` block is a module doing more than one thing. Split it; the number is
-  a ceiling, not a target, and raising it is what AGENTS.md rules out.
+  `source/size-budget` block is a module doing more than one thing. Split it; the number
+  is a ceiling, not a target, and raising it is what AGENTS.md rules out.
 
 ## Core logic
 
-The import boundary keeps the framework out of `src/core/**`; these rules keep what is
-left testable without one. No gate enforces them — a `Date.now()` in core passes lint,
-typecheck and every test.
+The import boundary keeps the framework out of `apps/web/src/core/**`; these rules keep
+what is left testable without one. No gate enforces them — a `Date.now()` in core passes
+lint, typecheck and every test.
 
 - Core is handed what the outside world supplies; it never reads it. The current time
   (`now: Date`, or `clock: () => Date` when one call needs several readings),
   randomness, configuration, and the result of any I/O arrive as arguments. So no
   `Date.now()`, argument-less `new Date()`, `Math.random()`, `crypto.randomUUID()`,
-  `process.env`, `fetch` or file read under `src/core/`.
+  `process.env`, `fetch` or file read under `apps/web/src/core/`.
 - The caller supplies them: the component or page that calls core is where the clock is
-  read. Nothing under `src/` reads `process.env`.
+  read. Nothing under `apps/web/src/` reads `process.env`.
 - A tuning value — a threshold, a limit, a weight — lives in one exported value per
   concern, beside the module that consumes it, and is passed in rather than scattered as
   literals through a body, so a test hands in another value instead of patching the
   module. For example,
   `export const SCORING_TUNING = { … } as const satisfies ScoringTuning`.
 - A state transition takes the current value and returns the next one, or an `err()`
-  from `src/core/result.ts` when the move is not allowed. It never mutates its input;
-  declare state `readonly` so a mutation fails to compile.
+  from `apps/web/src/core/result.ts` when the move is not allowed. It never mutates its
+  input; declare state `readonly` so a mutation fails to compile.
 
 Before reaching for an architectural pattern out of habit, read
 [references/patterns-not-adopted.md](references/patterns-not-adopted.md).

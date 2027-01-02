@@ -5,27 +5,29 @@ file lives, which vitest project it joins, and which floor governs what it cover
 
 ## Location: `tests/`, never beside the source
 
-Every test file lives at `tests/<subject>.test.ts` or `tests/<subject>.test.tsx`, named
-after the seam it covers rather than after a file path — `tests/home-page.test.tsx` for
-the page component, `tests/app-routes.test.ts` for the page tree, `tests/result.test.ts`
+A test of the site lives at `apps/web/tests/<subject>.test.ts` or `.test.tsx`, and a
+test of the repository itself (a script, a gate, a boundary) at
+`tests/<subject>.test.ts`. Each is named after the seam it covers rather than after a
+file path — `apps/web/tests/home-page.test.tsx` for the page component,
+`apps/web/tests/app-routes.test.ts` for the page tree, `apps/web/tests/result.test.ts`
 for the `Result` vocabulary. Never co-locate a test next to the module it covers.
 
 This is settled, and it is deliberately against the App Router convention of keeping a
 test beside its component. Four mechanical reasons, each of which would have to be
-undone to move a test into `src/`:
+undone to move a test into `apps/web/src/`:
 
-- `coverage.include` in `vitest.config.ts` is `src/**/*.ts`, `src/**/*.tsx` and
-  `scripts/**/*.mjs`. A test file under `src/` would count itself as covered source and
-  quietly lift every floor it sits under — the one direction a coverage number must
-  never move by accident.
-- The three vitest projects select on `tests/**` globs plus the file extension, and the
-  automation project is an explicit list of `tests/…` paths. A co-located test joins no
-  project until every one of those globs is widened.
+- `coverage.include` in `vitest.config.ts` is `apps/*/src/**/*.ts`,
+  `apps/*/src/**/*.tsx` and `scripts/**/*.mjs`. A test file under `apps/web/src/` would
+  count itself as covered source and quietly lift every floor it sits under — the one
+  direction a coverage number must never move by accident.
+- The `unit` and `component` projects select on `tests/**` and `apps/*/tests/**` globs
+  plus the file extension, and the automation project is an explicit list of paths. A
+  co-located test joins no project until every one of those globs is widened.
 - `eslint.config.mjs` scopes rules by tree: the `tests/vitest-rules` and
-  `tests/relaxations` blocks match `tests/**`, while `src/size-budget`'s 200-line cap
-  and the Next.js rule set match `src/**`. A test under `src/` would get the source
-  rules and none of the test ones.
-- `next build` compiles the `src/` tree. A test file there is build input.
+  `tests/relaxations` blocks match the same two trees, while `source/size-budget`'s
+  200-line cap and the Next.js rule set match `apps/web/src/**`. A test under
+  `apps/web/src/` would get the source rules and none of the test ones.
+- `next build` compiles the `apps/web/src/` tree. A test file there is build input.
 
 `tests/fixtures/` is reserved for data under test, not test modules. Nothing under it is
 linted, formatted, type-checked, spell-checked, or collected as a test —
@@ -41,36 +43,37 @@ an `automation` test as a child process.
 file actually touches and which environment it needs — never from its name or its
 subject:
 
-- **`unit`** — `tests/**/*.test.ts`, the default. The test imports only `src/**` (plus,
-  as a deliberate exception, the pure-function modules under `scripts/lib/`) and touches
-  no filesystem, subprocess, or git. Node environment, 5-second budget.
-- **`component`** — `tests/**/*.test.tsx`, selected by the extension alone. This is the
-  only project running under jsdom, and the only one loading `tests/dom-setup.ts`, which
-  registers the DOM matchers and Testing Library's `cleanup`. A test that renders a
-  component under jsdom goes here by being written as `.tsx`; there is no list to join.
-  `tests/home-page.test.tsx` renders a synchronous Server Component and
-  `tests/locale-error.test.tsx` the Client Component `src/app/[locale]/error.tsx`; under
-  jsdom both render the same way. Neither has I/O, so the project keeps the same short
-  budget as `unit`.
+- **`unit`** — a `.test.ts` file under `tests/` or `apps/*/tests/`, the default. The
+  test imports only `apps/web/src/**` (plus, as a deliberate exception, the
+  pure-function modules under `scripts/lib/`) and touches no filesystem, subprocess, or
+  git. Node environment, 5-second budget.
+- **`component`** — a `.test.tsx` file under the same trees, selected by the extension
+  alone. This is the only project running under jsdom, and the only one loading
+  `apps/web/tests/dom-setup.ts`, which registers the DOM matchers and Testing Library's
+  `cleanup`. A test that renders a component under jsdom goes here by being written as
+  `.tsx`; there is no list to join. `apps/web/tests/home-page.test.tsx` renders a
+  synchronous Server Component and `apps/web/tests/locale-error.test.tsx` the Client
+  Component `apps/web/src/app/[locale]/error.tsx`; under jsdom both render the same way.
+  Neither has I/O, so the project keeps the same short budget as `unit`.
 - **`automation`** — the explicit `automationTests` list at the top of
   `vitest.config.ts`, with a 120-second budget. Everything that shells out, reads or
   writes a temp directory, spawns `git`/`node`, or walks whole trees on disk asserting
   against files rather than against imported code.
 - **`smoke`** — the `smokeTests` list beside it, one file today. A test joins it only
   when it cannot run without `pnpm build`'s output on disk: it serves the exported site
-  in `out/` and asserts over `fetch`. That is what makes it a project of its own rather
-  than another automation entry — the default run (`pnpm test`, `pnpm test:coverage`,
-  and ci.yml's `test` job) names only `unit`, `component` and `automation`, because
-  there is no build there to serve and a suite that built one for itself would pay for a
-  second build in every workflow. `pnpm run test:smoke` is what runs it, from
-  `check:source` and from ci.yml's `static` job, both times straight after `Build`. A
-  test here checks the build it was handed rather than making one:
-  `tests/server-smoke.test.ts` fails with an instruction when `out/index.html` is
-  missing, and again when it is older than `src/`, `messages/`, `next.config.ts` or
-  `postcss.config.mjs`, because a run against last commit's build passes every assertion
-  while proving nothing about the change. Adding a file here is a claim that no
-  in-process test could have asserted the same thing; prefer `automation` whenever one
-  could.
+  in `apps/web/out/` and asserts over `fetch`. That is what makes it a project of its
+  own rather than another automation entry — the default run (`pnpm test`,
+  `pnpm test:coverage`, and ci.yml's `test` job) names only `unit`, `component` and
+  `automation`, because there is no build there to serve and a suite that built one for
+  itself would pay for a second build in every workflow. `pnpm run test:smoke` is what
+  runs it, from `check:source` and from ci.yml's `static` job, both times straight after
+  `Build`. A test here checks the build it was handed rather than making one:
+  `apps/web/tests/server-smoke.test.ts` fails with an instruction when
+  `apps/web/out/index.html` is missing, and again when it is older than `apps/web/src/`,
+  `apps/web/messages/`, `next.config.ts` or `postcss.config.mjs`, because a run against
+  last commit's build passes every assertion while proving nothing about the change.
+  Adding a file here is a claim that no in-process test could have asserted the same
+  thing; prefer `automation` whenever one could.
 
 The two directions fail differently, which is why `automation` is a list rather than a
 glob. Forgetting to register a test that does I/O leaves it in `unit`, where the short
@@ -96,27 +99,28 @@ covered from the moment it exists — write its test in the same PR, not as foll
 
 **There is no top-level floor, and that is a decision rather than an omission.** The v8
 provider checks a top-level threshold against the coverage of _all_ included files
-combined, so one number over `src/` and `scripts/` together would let a well-tested zone
-subsidize an untested file in the other. Independent per-glob threshold sets are what
-stop that: each is judged only against its own coverage, and each answers a different
-question.
+combined, so one number over `apps/web/src/` and `scripts/` together would let a
+well-tested zone subsidize an untested file in the other. Independent per-glob threshold
+sets are what stop that: each is judged only against its own coverage, and each answers
+a different question.
 
-- **The `src/` zones** named in `coverage.thresholds` carry the baseline floor for this
-  repository's own logic. That glob is deliberately narrower than `coverage.include`:
-  `src/app/**` and the `.tsx` files under `src/components/**` carry **no floor at all**.
-  They are framework entry points and rendered markup, exercised by a component render
-  or a build rather than by a unit test, and a floor they cannot meet would only teach
-  the next author to move the number. They stay inside `coverage.include`, so an
-  untested file there still reports as a percentage — it simply has no floor to trip.
-  That distinction is the whole point: a narrower _threshold_ glob keeps the number
-  visible, while a `coverage.exclude` entry would hide it, which is what AGENTS.md's
-  "never weaken a gate" forbids by name. Widening or narrowing the threshold glob is a
-  decision to argue for in a PR.
-- **`src/components/**/*.ts`** splits the zone by extension. Its `.ts` files are plain
-  logic — a hook, a formatter, a client for a JSON endpoint, `cn` — with no rendering
-  step to hide behind, so they carry the same baseline floor as the `src/` zones above.
-  A module earns the markup exemption only by being a `.tsx` component; moving logic out
-  of `src/core/` into a component module is not a way out of a floor.
+- **The `apps/web/src/` zones** named in `coverage.thresholds` carry the baseline floor
+  for this repository's own logic. That glob is deliberately narrower than
+  `coverage.include`: `apps/web/src/app/**` and the `.tsx` files under
+  `apps/web/src/components/**` carry **no floor at all**. They are framework entry
+  points and rendered markup, exercised by a component render or a build rather than by
+  a unit test, and a floor they cannot meet would only teach the next author to move the
+  number. They stay inside `coverage.include`, so an untested file there still reports
+  as a percentage — it simply has no floor to trip. That distinction is the whole point:
+  a narrower _threshold_ glob keeps the number visible, while a `coverage.exclude` entry
+  would hide it, which is what AGENTS.md's "never weaken a gate" forbids by name.
+  Widening or narrowing the threshold glob is a decision to argue for in a PR.
+- **`apps/web/src/components/**/*.ts`** splits the zone by extension. Its `.ts` files
+  are plain logic — a hook, a formatter, a client for a JSON endpoint, `cn` — with no
+  rendering step to hide behind, so they carry the same baseline floor as the
+  `apps/web/src/` zones above. A module earns the markup exemption only by being a
+  `.tsx` component; moving logic out of `apps/web/src/core/` into a component module is
+  not a way out of a floor.
 - **`scripts/**`** was never measured before it was added to `coverage.include`, so its
   floor is the last measured coverage rounded down to a clean value, not a guessed
   target — it has been raised as coverage grew (see the dated comments in
@@ -134,11 +138,11 @@ deliberately does not repeat them, since a copied number goes stale the moment t
 config changes.
 
 **Coverage stops at the process boundary.** The v8 provider instruments the Vitest
-workers and nothing else, so a `src/` module that only ever executes inside a process
-the test spawns reports 0% however thoroughly the integration test exercises it — and 0%
-against a floor fails the run. Design for it rather than discovering it: keep the part
-that runs in the child thin and put the logic behind it in a module the test can also
-call in-process.
+workers and nothing else, so an `apps/web/src/` module that only ever executes inside a
+process the test spawns reports 0% however thoroughly the integration test exercises it
+— and 0% against a floor fails the run. Design for it rather than discovering it: keep
+the part that runs in the child thin and put the logic behind it in a module the test
+can also call in-process.
 
 - **Branch coverage is the one that matters.** Cover both sides of a conditional rather
   than adding a trivial test whose only effect is moving a line/statement percentage.
@@ -150,9 +154,9 @@ call in-process.
 ## Commands
 
 ```bash
-pnpm exec vitest run tests/<name>.test.ts   # one file, fast iteration
-pnpm test:coverage                          # full suite with floors enforced
-pnpm build && pnpm run test:smoke           # the smoke project, which needs the build
+pnpm exec vitest run apps/web/tests/<name>.test.ts   # one file, fast iteration
+pnpm test:coverage                                   # full suite with floors enforced
+pnpm build && pnpm run test:smoke                    # the smoke project, which needs the build
 ```
 
 If `pnpm test:coverage` fails on a floor, add real coverage for the uncovered branch —

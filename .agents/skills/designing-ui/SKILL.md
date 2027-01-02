@@ -3,23 +3,24 @@ name: designing-ui
 description: >
   Covers this site's design system and how a screen is built from it: which colour,
   shape, size and motion stands for which role, picking a component recipe, adding one,
-  drawing a lecture figure, the tokens in src/app/globals.css, shadcn/ui components
-  under src/components/ui/, cn and tailwind-merge, dark mode, measuring contrast, and
-  reviewing a screen against the design. Use when building or restyling a screen, a
-  component or a figure, choosing a color, type size, radius, spacing or motion, adding
-  or renaming a theme token, or running the shadcn CLI.
+  drawing a lecture figure, the tokens in apps/web/src/app/globals.css, shadcn/ui
+  components under apps/web/src/components/ui/, cn and tailwind-merge, dark mode,
+  measuring contrast, and reviewing a screen against the design. Use when building or
+  restyling a screen, a component or a figure, choosing a color, type size, radius,
+  spacing or motion, adding or renaming a theme token, or running the shadcn CLI.
 ---
 
 # Designing UI
 
 **Owns:** how a screen is built from the design system, how the system grows, the theme
-tokens in `src/app/globals.css`, how a shadcn/ui component enters `src/components/`, and
-the craft rules every screen follows. **Does not own:** the values and the recipes
-themselves, which are in the design document, and the numbered UX rules (AGENTS.md's
-"Where to write what" says where both are); which zone a component may import from
-(`building-app-routes` and AGENTS.md's Architecture); the TypeScript inside a component
-(`writing-typescript`); the words on a screen (`localizing-ui`); the states a screen
-renders and its accessible names (`building-screens`).
+tokens in `apps/web/src/app/globals.css`, how a shadcn/ui component enters
+`apps/web/src/components/`, and the craft rules every screen follows. **Does not own:**
+the values and the recipes themselves, which are in the design document, and the
+numbered UX rules (AGENTS.md's "Where to write what" says where both are); which zone a
+component may import from (`building-app-routes` and AGENTS.md's Architecture); the
+TypeScript inside a component (`writing-typescript`); the words on a screen
+(`localizing-ui`); the states a screen renders and its accessible names
+(`building-screens`).
 
 No gate sees what a screen looks like, and a drifted screen passes all of them. Read the
 design document before styling, and compare the rendered screen with it afterwards.
@@ -33,7 +34,7 @@ the one memorable move.
 | You are deciding                           | Look it up in                                           |
 | ------------------------------------------ | ------------------------------------------------------- |
 | A colour                                   | The colour table, by the **Meaning** column, not by hue |
-| What a button, test, option or card is     | The component recipes, then `src/components/`           |
+| What a button, test, option or card is     | The component recipes, then `apps/web/src/components/`  |
 | A radius, a shadow, a type size            | Shapes and Type, by the role of the element             |
 | How strongly something reacts to the input | The size of a response, by the event                    |
 | Width, margins, what fits without a scroll | Layout                                                  |
@@ -48,8 +49,8 @@ gives way to the document's value before a screen uses it.
 1. **Name the one thing the screen asks** (NAV-5, NAV-6). A second main button or a
    second question means that it is two screens.
 2. **List its parts as recipes.** Every part is a recipe of the document or an ordinary
-   control. Use the component when it exists; build it once, in `src/components/`, when
-   it does not.
+   control. Use the component when it exists; build it once, in
+   `apps/web/src/components/`, when it does not.
 3. **Style with tokens by role.** A value that is missing is a missing role: see the
    next section, and never write the raw value in the component.
 4. **List what appears later**, such as a button or a result, and reserve its space in
@@ -102,19 +103,19 @@ arbitrary-value color.
 
 - `components.json` points every shadcn alias inside one zone — `@/components`,
   `@/components/ui`, `@/components/lib`, `@/components/lib/utils`, `@/components/hooks`
-  — so the CLI writes into `src/components/` and nowhere else.
+  — so the CLI writes into `apps/web/src/components/` and nowhere else.
 - `pnpm dlx shadcn@latest …` cannot run from the repository root: the CLI's own
   dependency graph reaches a package that `pnpm-workspace.yaml`'s `trustPolicy` refuses.
   Run it from a scratch directory outside the checkout and point it back with
-  `-c <path to this checkout>`, so the component lands in `src/components/` while
-  nothing installed into the repository bypasses the policy. Any package the component
-  needs is then added with `pnpm add` here, under the review `managing-dependencies`
-  owns.
+  `-c <path to this checkout>/apps/web`, so the component lands in
+  `apps/web/src/components/` while nothing installed into the repository bypasses the
+  policy. Any package the component needs is then added with
+  `pnpm --filter @gripstack/web add`, under the review `managing-dependencies` owns.
 - Rewrite the copy's imports on the way in: `cn` from `@/components/lib/utils`, and
   `Slot` from `@radix-ui/react-slot` rather than the `radix-ui` umbrella, which pulls
   every Radix primitive in for one. Give the props an `interface` and the function an
-  explicit return type. `src/components/ui/button.tsx` is the worked example, and its
-  header lists exactly that diff.
+  explicit return type. `apps/web/src/components/ui/button.tsx` is the worked example,
+  and its header lists exactly that diff.
 - A copied component is ordinary source to edit, not a dependency to configure around.
   Restyle each copy to the design document on the way in: an untouched default carries
   the stock palette and radius.
@@ -138,9 +139,9 @@ arbitrary-value color.
   size is reachable only through `text-[length:var(--text-body)]`.
 - `twMerge` knows only Tailwind's default theme. A custom `--text-*` size is filed with
   the colors, so `cn("text-figure", "text-muted-foreground")` silently drops the size.
-  Adding one means switching `src/components/lib/utils.ts` to `extendTailwindMerge` with
-  `extend.theme.text` naming it, plus a `cn` case in `tests/ui-primitives.test.tsx` that
-  keeps the size beside a color.
+  Adding one means switching `apps/web/src/components/lib/utils.ts` to
+  `extendTailwindMerge` with `extend.theme.text` naming it, plus a `cn` case in
+  `apps/web/tests/ui-primitives.test.tsx` that keeps the size beside a color.
 
 ## Measuring contrast
 

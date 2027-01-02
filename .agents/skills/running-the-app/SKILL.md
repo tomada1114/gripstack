@@ -19,18 +19,18 @@ AGENTS.md's "Running a server without taking over the developer's" states and th
 follows; writing a page (`building-app-routes`); a smoke assertion's body and file
 (`writing-tests`); the visual review of a screen (`designing-ui`).
 
-No browser and no E2E harness, deliberately — `tests/server-smoke.test.ts` records the
-decision. Nothing here adds one, and proposing one is a dependency and a gate change,
-not a step of a check.
+No browser and no E2E harness, deliberately — `apps/web/tests/server-smoke.test.ts`
+records the decision. Nothing here adds one, and proposing one is a dependency and a
+gate change, not a step of a check.
 
 ## Evidence, cheapest first
 
 Stop at the first tier that shows what the change does.
 
-1. **`pnpm build && pnpm test:smoke`.** It serves the exported site in `out/` on a port
-   the OS picks, refuses a stale export, and stops the server itself. When it covers the
-   behavior, it is the whole answer; when a lasting assertion would, add one there
-   instead of observing by hand.
+1. **`pnpm build && pnpm test:smoke`.** It serves the exported site in `apps/web/out/`
+   on a port the OS picks, refuses a stale export, and stops the server itself. When it
+   covers the behavior, it is the whole answer; when a lasting assertion would, add one
+   there instead of observing by hand.
 2. **A server of your own, then `curl`.** For what the suite does not ask: a page's
    HTML, a status code, a header. See "Starting and stopping your own server" below.
 3. **The next-devtools MCP server.** This repository registers it in `.mcp.json` for
@@ -48,9 +48,10 @@ Stop at the first tier that shows what the change does.
   `node -e "const s=require('node:net').createServer().listen(0,'127.0.0.1',()=>{console.log(s.address().port);s.close()})"`.
   Never :3000, and never a port another process holds — a sibling worktree's server may.
 - **Which server.** `pnpm dev --port <port>` recompiles on every edit and is the only
-  one the MCP server talks to. `pnpm start --port <port>` serves `out/` from the last
-  `pnpm build`, so it shows the files a reader gets and goes stale on the next edit. It
-  stands in for a static host: the real host's headers and its `/api/*` are not there.
+  one the MCP server talks to. `pnpm start --port <port>` serves `apps/web/out/` from
+  the last `pnpm build`, so it shows the files a reader gets and goes stale on the next
+  edit. It stands in for a static host: the real host's headers and its `/api/*` are not
+  there.
 - **Loopback only.** `next dev` also listens on the machine's network address (observed
   with `pnpm dev --port <port>`, 2026-10-01); add `--hostname 127.0.0.1` to keep a check
   off the network. `pnpm start` listens on `127.0.0.1` only.
@@ -80,8 +81,9 @@ Stop at the first tier that shows what the change does.
 A server that answers is not yet evidence: it has to be serving this checkout's code as
 it is now.
 
-- **`pnpm start`** serves `out/`, which is stale the moment a build input changes after
-  `out/index.html` was written. The smoke suite's `BUILD_INPUTS` is the list;
+- **`pnpm start`** serves `apps/web/out/`, which is stale the moment a build input
+  changes after `apps/web/out/index.html` was written. The smoke suite's `BUILD_INPUTS`
+  is the list; run in `apps/web/`,
   `find <each path in BUILD_INPUTS> -newer out/index.html` printing anything means
   rebuild before you look. Simplest is to run `pnpm build` after your last edit and
   before `pnpm start`.
@@ -134,8 +136,8 @@ repository-relative one, and no credential, cookie, or authorization header appe
 - The `lsof` on every port you used prints nothing; no server of yours outlives the
   turn.
 - `git status --porcelain` shows only the change. A build or a dev server writes under
-  `.next/` and `out/`, which Git ignores; a log or a response body you saved belongs
-  outside the checkout.
+  `apps/web/.next/` and `apps/web/out/`, which Git ignores; a log or a response body you
+  saved belongs outside the checkout.
 
 ## Checklist
 

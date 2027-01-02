@@ -1,8 +1,8 @@
 ---
 name: building-screens
 description: >
-  Covers the states a screen under src/app/[locale]/ renders and a test covers -
-  loading.tsx or a Suspense fallback, error.tsx with retry, not-found.tsx and
+  Covers the states a screen under apps/web/src/app/[locale]/ renders and a test covers
+  - loading.tsx or a Suspense fallback, error.tsx with retry, not-found.tsx and
   notFound(), an empty state, a failed form action keeping its input - and the
   accessibility each one owes: accessible names from the catalog, keyboard reach, focus,
   live regions, nothing by color alone, and getByRole queries. Use when building a
@@ -26,14 +26,14 @@ states before the first line of markup, and give each one a test.
 
 ## The states, and where each lives
 
-| State          | The App Router mechanism                                  | Which side of the boundary                          |
-| -------------- | --------------------------------------------------------- | --------------------------------------------------- |
-| Loading        | `loading.tsx` beside the page, or a `<Suspense>` fallback | Server; a pending control is client                 |
-| Failed         | `error.tsx` beside the page, with a retry                 | Client — an error boundary always is                |
-| Not found      | `notFound()` from the page, rendered by `not-found.tsx`   | Server; `src/app/not-found.tsx` is the one 404 page |
-| Empty          | The page itself: a ready state with nothing in it         | Whichever side renders the data                     |
-| Failed action  | The form or button that made the request                  | Client: it owns the input and the pending state     |
-| Ready (normal) | The page                                                  | Server unless it needs the client                   |
+| State          | The App Router mechanism                                  | Which side of the boundary                                   |
+| -------------- | --------------------------------------------------------- | ------------------------------------------------------------ |
+| Loading        | `loading.tsx` beside the page, or a `<Suspense>` fallback | Server; a pending control is client                          |
+| Failed         | `error.tsx` beside the page, with a retry                 | Client — an error boundary always is                         |
+| Not found      | `notFound()` from the page, rendered by `not-found.tsx`   | Server; `apps/web/src/app/not-found.tsx` is the one 404 page |
+| Empty          | The page itself: a ready state with nothing in it         | Whichever side renders the data                              |
+| Failed action  | The form or button that made the request                  | Client: it owns the input and the pending state              |
+| Ready (normal) | The page                                                  | Server unless it needs the client                            |
 
 **REQUIRED:** `building-app-routes` › The Server / Client boundary before adding the
 directive any row above calls for — it goes on the smallest file that needs it, never on
@@ -61,25 +61,26 @@ a layout.
 - Render catalog copy, never `error.message` or `error.digest`. In production a Server
   Component's error reaches the boundary with a generic message by design, and a client
   error's message can carry anything the code put in it.
-- `src/app/[locale]/error.tsx` sits inside `src/app/[locale]/layout.tsx`'s
-  `NextIntlClientProvider`, so `useTranslations` works there. It does not catch an error
-  thrown by that layout itself.
+- `apps/web/src/app/[locale]/error.tsx` sits inside
+  `apps/web/src/app/[locale]/layout.tsx`'s `NextIntlClientProvider`, so
+  `useTranslations` works there. It does not catch an error thrown by that layout
+  itself.
 - An error thrown by a layout reaches the `error.tsx` of the segment above it, outside
   that layout's provider. Above `[locale]` that is the root, whose layout renders no
-  `<html>`, so a `src/app/error.tsx` brings its own shell as `src/app/not-found.tsx`
-  does. One thrown by `src/app/layout.tsx` reaches only `src/app/global-error.tsx`,
-  which replaces the root layout: it renders its own `<html>` and `<body>`, has no
-  provider above it, and does not inherit `globals.css`. The template's root boundary
-  reads catalog copy directly, using the URL's locale after hydration and the default
-  locale on the server. Its global boundary reuses that document and imports the
-  stylesheet explicitly, so recovery depends on neither the failed provider nor the
-  failed layout.
+  `<html>`, so an `apps/web/src/app/error.tsx` brings its own shell as
+  `apps/web/src/app/not-found.tsx` does. One thrown by `apps/web/src/app/layout.tsx`
+  reaches only `apps/web/src/app/global-error.tsx`, which replaces the root layout: it
+  renders its own `<html>` and `<body>`, has no provider above it, and does not inherit
+  `globals.css`. The template's root boundary reads catalog copy directly, using the
+  URL's locale after hydration and the default locale on the server. Its global boundary
+  reuses that document and imports the stylesheet explicitly, so recovery depends on
+  neither the failed provider nor the failed layout.
 
 ## Not found and empty
 
-- The site is static files, so a path nobody exported gets `src/app/not-found.tsx` from
-  the host. It is one page for every path and language. Never render an empty page with
-  a 200 for a URL that names nothing.
+- The site is static files, so a path nobody exported gets
+  `apps/web/src/app/not-found.tsx` from the host. It is one page for every path and
+  language. Never render an empty page with a 200 for a URL that names nothing.
 - Empty is a ready state, not a loading or a failed one: it says there is nothing yet
   and offers the next action — the control that creates the first item, or a link to
   where items come from. A blank region with no sentence is the failure.
@@ -107,8 +108,9 @@ width are its craft rules, and only its human review sees them.
 
 - **Every control has an accessible name.** Prefer visible text: a `<label>` tied to its
   field, a button's own words. A control with no visible text — an icon button, a
-  landmark — takes an `aria-label` from the catalog; `src/app/[locale]/page.tsx`'s
-  `<nav aria-label>` is the example. A placeholder is not a label.
+  landmark — takes an `aria-label` from the catalog;
+  `apps/web/src/app/[locale]/page.tsx`'s `<nav aria-label>` is the example. A
+  placeholder is not a label.
 - **Native elements first.** `<button>` for an action, `<a>`/`Link` for navigation,
   `<input>` with a `<label>` for a field. They are keyboard-reachable and announce their
   role for free; a `<div onClick>` is neither. Never set a positive `tabIndex`.
@@ -142,8 +144,8 @@ fallback is the bug this skill exists for, not a placeholder. **REQUIRED:**
 - jsdom computes no layout, focus ring or contrast. Those are `designing-ui`'s
   "Reviewing a screen", the agent part and the human part.
 - No axe, no browser and no E2E harness, deliberately — the same decision
-  `tests/server-smoke.test.ts` records. Proposing one is a dependency and a gate change,
-  not part of a screen.
+  `apps/web/tests/server-smoke.test.ts` records. Proposing one is a dependency and a
+  gate change, not part of a screen.
 
 ## Checklist
 

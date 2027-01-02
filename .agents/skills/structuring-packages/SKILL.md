@@ -71,7 +71,7 @@ decision, option, test, reason, recording, run, review item.
 - The accepted cost is more files per operation. What it buys is a second way in (the
   app) and a second way out (another database) without touching the rules.
 - An import that points outwards, or into another package's private module, fails a
-  gate. Until the monorepo exists that gate covers `src/` alone.
+  gate. So far that gate covers `apps/web/src/` alone.
 - No state that the next request relies on is kept in the Worker's memory. Login and
   progress are in the database. **BACKGROUND:** `deploying-the-site`.
 

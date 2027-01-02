@@ -35,12 +35,20 @@ const NO_EXPORT_STAR = {
     "`export *` publishes symbols implicitly. Re-export each public symbol by name.",
 };
 
+/** The repository's own tests, and each application's beside its `src/`. */
+const TEST_FILES = [
+  "tests/**/*.ts",
+  "tests/**/*.tsx",
+  "apps/*/tests/**/*.ts",
+  "apps/*/tests/**/*.tsx",
+];
+
 /** What `src/internal/**` is, in the words of the rule that made it private. */
 const INTERNAL_IS_PRIVATE =
   "src/internal/ is private. Tests reach it through the public surface of the module that owns it (see the `writing-tests` skill), and repository automation must not depend on module internals at all.";
 
 /**
- * Each zone under `src/`, as every specifier that can reach into it.
+ * Each zone under `apps/web/src/`, as every specifier that can reach into it.
  *
  * @remarks
  * A zone is reachable two ways. Relatively, leaving your own zone costs at
@@ -63,9 +71,9 @@ const INTERNAL_IS_PRIVATE =
  * specifier still cannot start with `./..`, so the twin is exactly as safe as
  * the pattern it doubles.
  *
- * The other way is the `@/*` → `./src/*` alias `tsconfig.json` declares,
- * because shadcn/ui writes `@/components/...` imports into every component it
- * copies in. That spelling carries no `../` to anchor and needs none: it is
+ * The other way is the `@/*` → `./src/*` alias `apps/web/tsconfig.json`
+ * declares, because shadcn/ui writes `@/components/...` imports into every
+ * component it copies in. That spelling carries no `../` to anchor and needs none: it is
  * already absolute from `src/`, so `@/i18n/**` names the zone from any depth,
  * and it is safe to match unanchored because no bare package name can start
  * with `@/` — a scoped package is `@scope/name`, and an empty scope is not
@@ -95,7 +103,7 @@ const ZONE = /** @type {Record<"app" | "i18n" | "components", string[]>} */ (
 
 /** Why `src/components/` looks only at `src/core/`, `src/i18n/` and the framework. */
 const COMPONENTS_LOOK_ONLY_DOWNWARD =
-  "src/components/ is UI: it renders what it is handed. The import order is app → components → core, so a component names no page or layout. Take the value as a prop and let src/app/ supply it.";
+  "apps/web/src/components/ is UI: it renders what it is handed. The import order is app → components → core, so a component names no page or layout. Take the value as a prop and let apps/web/src/app/ supply it.";
 
 export default defineConfig([
   // Only generated trees are ignored; everything hand-written is linted,
@@ -106,12 +114,14 @@ export default defineConfig([
   // A `tests/fixtures/` file is malformed on purpose, so linting it reports
   // the very defect a test asserts on.
   // `.next/`, `out/` and `next-env.d.ts` are written by `next dev`/`next build`.
+  // A pattern without `**/` would match at the root only, and each application
+  // writes its own.
   globalIgnores([
-    "dist/",
-    ".next/",
-    "out/",
-    "next-env.d.ts",
-    "coverage/",
+    "**/dist/",
+    "**/.next/",
+    "**/out/",
+    "**/next-env.d.ts",
+    "**/coverage/",
     ".claude/skills/",
     ".claude/worktrees/",
     "tests/fixtures/",
@@ -163,24 +173,27 @@ export default defineConfig([
   // entry has no `files` key (it is a global-ignores entry) and is taken as
   // published.
   ...next.map((entry) =>
-    "files" in entry ? { ...entry, files: ["src/**/*.{ts,tsx}"] } : entry,
+    "files" in entry ? { ...entry, files: ["apps/web/src/**/*.{ts,tsx}"] } : entry,
   ),
   {
-    name: "next/pinned-react-version",
-    files: ["src/**/*.{ts,tsx}"],
+    name: "next/settings",
+    files: ["apps/web/src/**/*.{ts,tsx}"],
     settings: {
+      // The Next.js plugin looks for the page tree here, and would otherwise
+      // look at the repository root.
+      next: { rootDir: "apps/web/" },
       // `eslint-config-next` asks eslint-plugin-react to *detect* the React
       // version, and that detection path calls an ESLint 9 context API that
       // ESLint 10 removed — every react/* rule throws while loading. Naming
       // the version skips detection entirely. Keep this in step with the
-      // `react` major/minor in package.json, and drop it once
+      // `react` major/minor in apps/web/package.json, and drop it once
       // eslint-plugin-react declares eslint 10 in its peer range.
       react: { version: "19.3" },
     },
   },
   {
-    name: "src/shared-syntax",
-    files: ["src/**/*.ts", "src/**/*.tsx"],
+    name: "source/shared-syntax",
+    files: ["apps/web/src/**/*.ts", "apps/web/src/**/*.tsx"],
     rules: {
       "no-restricted-syntax": ["error", NO_ENUM, NO_EXPORT_STAR],
 
@@ -197,7 +210,7 @@ export default defineConfig([
   },
   {
     name: "public-api/explicit-surface",
-    files: ["src/**/*.ts", "src/**/*.tsx"],
+    files: ["apps/web/src/**/*.ts", "apps/web/src/**/*.tsx"],
     // Next.js finds a page, layout, loading/error boundary or route handler by
     // its file name and reads it through its default export, so `src/app/**`
     // is the one tree where a default export is the interface rather than an
@@ -206,7 +219,7 @@ export default defineConfig([
     // that exact path through its default export. Both are framework-owned
     // entry points, named one by one; everywhere else under `src/` the surface
     // stays named exports, which is what a reviewer can read a diff of.
-    ignores: ["src/app/**", "src/i18n/request.ts"],
+    ignores: ["apps/web/src/app/**", "apps/web/src/i18n/request.ts"],
     rules: {
       "no-restricted-exports": [
         "error",
@@ -223,8 +236,8 @@ export default defineConfig([
     },
   },
   {
-    name: "src/size-budget",
-    files: ["src/**/*.ts", "src/**/*.tsx"],
+    name: "source/size-budget",
+    files: ["apps/web/src/**/*.ts", "apps/web/src/**/*.tsx"],
     rules: {
       // Blank lines and comments count, deliberately: the budget is on how
       // much a reader has to hold at once, and a file is not easier to follow
@@ -244,7 +257,7 @@ export default defineConfig([
   //
   // AGENTS.md states one import order — `app` → `components` → `core`, with
   // `i18n` a leaf the page tree and the components read — and the three blocks
-  // below are that order, written per zone as the zones each one may not name. The leaf
+  // below are that order inside `apps/web/`, written per zone as the zones each one may not name. The leaf
   // property is an edge like any other: `src/i18n/` may read `src/core/` and
   // nothing above it. `src/app/` is the top of the order, so it has no block.
   // `tests/boundaries.test.ts` asserts the same shape from the module graph, so
@@ -256,7 +269,7 @@ export default defineConfig([
   // drop another's patterns. Keep a new block disjoint from them too.
   {
     name: "boundaries/core-is-framework-free-and-imports-no-zone",
-    files: ["src/core/**/*.ts", "src/core/**/*.tsx"],
+    files: ["apps/web/src/core/**/*.ts", "apps/web/src/core/**/*.tsx"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -272,12 +285,12 @@ export default defineConfig([
                 "react-dom/**",
               ],
               message:
-                "src/core/ holds the vocabulary the other zones are written in — a Result, a domain type, a pure function — and it stays free of the framework and of any vendor SDK so it survives a change of either. Put the framework-aware code in src/app/ or src/components/.",
+                "apps/web/src/core/ holds the vocabulary the other zones are written in — a Result, a domain type, a pure function — and it stays free of the framework and of any vendor SDK so it survives a change of either. Put the framework-aware code in apps/web/src/app/ or apps/web/src/components/.",
             },
             {
               group: [...ZONE.app, ...ZONE.i18n, ...ZONE.components],
               message:
-                "src/core/ is the bottom of the import order app → components → core, so it names no zone above it. A type only one zone needs belongs in that zone; one they share belongs here, with nothing imported to define it.",
+                "apps/web/src/core/ is the bottom of the import order app → components → core, so it names no zone above it. A type only one zone needs belongs in that zone; one they share belongs here, with nothing imported to define it.",
             },
           ],
         },
@@ -286,7 +299,7 @@ export default defineConfig([
   },
   {
     name: "boundaries/i18n-is-a-leaf",
-    files: ["src/i18n/**/*.ts", "src/i18n/**/*.tsx"],
+    files: ["apps/web/src/i18n/**/*.ts", "apps/web/src/i18n/**/*.tsx"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -295,7 +308,7 @@ export default defineConfig([
             {
               group: [...ZONE.app, ...ZONE.components],
               message:
-                "src/i18n/ is a leaf: the page tree and the components read it, and it reads nothing but src/core/ and its own catalogs. An import here inverts that and makes the locale list depend on the code that renders it.",
+                "apps/web/src/i18n/ is a leaf: the page tree and the components read it, and it reads nothing but apps/web/src/core/ and its own catalogs. An import here inverts that and makes the locale list depend on the code that renders it.",
             },
           ],
         },
@@ -312,7 +325,7 @@ export default defineConfig([
     // Client Component, which is the opposite of what this zone is for, and
     // the marker's whole job is to fail the build far from the cause.
     name: "boundaries/components-import-only-core-and-i18n",
-    files: ["src/components/**/*.ts", "src/components/**/*.tsx"],
+    files: ["apps/web/src/components/**/*.ts", "apps/web/src/components/**/*.tsx"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -325,7 +338,7 @@ export default defineConfig([
             {
               group: ["server-only"],
               message:
-                "server-only pins a module to the server graph, and a component under src/components/ has to stay renderable from either graph. Do the build-time work in src/app/ and hand the component its result.",
+                "server-only pins a module to the server graph, and a component under apps/web/src/components/ has to stay renderable from either graph. Do the build-time work in apps/web/src/app/ and hand the component its result.",
             },
           ],
         },
@@ -354,7 +367,7 @@ export default defineConfig([
     // "warn", starting with the two that quietly shrink the suite.
     ...vitest.configs.recommended,
     name: "tests/vitest-rules",
-    files: ["tests/**/*.ts", "tests/**/*.tsx"],
+    files: TEST_FILES,
     rules: {
       ...vitest.configs.recommended.rules,
 
@@ -394,7 +407,7 @@ export default defineConfig([
   },
   {
     name: "tests/relaxations",
-    files: ["tests/**/*.ts", "tests/**/*.tsx"],
+    files: TEST_FILES,
     rules: {
       // Tests deliberately construct invalid input to prove it is rejected.
       "@typescript-eslint/no-confusing-void-expression": "off",
@@ -402,7 +415,7 @@ export default defineConfig([
   },
   {
     name: "boundaries/private-trees-are-not-importable",
-    files: ["tests/**/*.ts", "tests/**/*.tsx", "scripts/**/*.mjs"],
+    files: [...TEST_FILES, "scripts/**/*.mjs"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -415,7 +428,8 @@ export default defineConfig([
               // packaging gates), so the built spelling is gone and the source
               // one is the whole rule.
               // The `@/` spellings are the same module through the alias
-              // `tsconfig.json` declares, which no `**/src/...` pattern sees.
+              // `apps/web/tsconfig.json` declares, which no `**/src/...`
+              // pattern sees.
               group: [
                 "**/src/internal",
                 "**/src/internal/**",

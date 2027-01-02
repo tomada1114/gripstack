@@ -17,7 +17,7 @@
 
 - [ ] `pnpm check:source` が通る
 - [ ] 画面に出る変更なら、スクリーンショットを貼った
-- [ ] 新しい UI の文言を `messages/*.json` のすべての言語に足した
+- [ ] 新しい UI の文言を `apps/web/messages/*.json` のすべての言語に足した
 - [ ] 新しい依存が無い。あれば、理由をここに書いた
 - [ ] ゲートを緩めていない（eslint-disable、@ts-ignore、カバレッジの下限の引き下げ、
       coverage.exclude への追加、テストのスキップ）

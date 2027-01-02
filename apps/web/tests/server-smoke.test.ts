@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createExportServer } from "../scripts/serve-export.mjs";
+import { createExportServer } from "../../../scripts/serve-export.mjs";
 import { LOCALES, type Locale } from "../src/i18n/locales";
 import { MESSAGES } from "../src/i18n/messages";
 
@@ -20,11 +20,11 @@ import { MESSAGES } from "../src/i18n/messages";
 // No browser and no E2E harness, deliberately: a file server plus `fetch` needs
 // neither.
 
-/** The repository root, whose `out/` is what gets served. */
-const repoRoot = fileURLToPath(new URL("..", import.meta.url));
+/** The application's directory, whose `out/` is what gets served. */
+const webRoot = fileURLToPath(new URL("..", import.meta.url));
 
 /** The exported site. */
-const exportDirectory = path.join(repoRoot, "out");
+const exportDirectory = path.join(webRoot, "out");
 
 /**
  * Everything `pnpm build` reads that changes what the exported site says.
@@ -37,9 +37,9 @@ const exportDirectory = path.join(repoRoot, "out");
  */
 const BUILD_INPUTS = ["src", "messages", "next.config.ts", "postcss.config.mjs"];
 
-/** The most recent modification time anywhere under a repository-relative path. */
+/** The most recent modification time anywhere under a path relative to the application. */
 function newestMtimeMs(target: string): number {
-  const absolute = path.join(repoRoot, target);
+  const absolute = path.join(webRoot, target);
   const root = statSync(absolute);
   if (!root.isDirectory()) {
     return root.mtimeMs;
@@ -76,7 +76,7 @@ function assertFreshExport(): void {
   const entry = path.join(exportDirectory, "index.html");
   if (!existsSync(entry)) {
     throw new Error(
-      "This suite serves the output of `pnpm build`, and `out/index.html` is missing. Run `pnpm build` first.",
+      "This suite serves the output of `pnpm build`, and `apps/web/out/index.html` is missing. Run `pnpm build` first.",
     );
   }
 

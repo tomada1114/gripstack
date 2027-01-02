@@ -1,27 +1,13 @@
+// The options every project in the repository shares, and the project of the files at
+// the root. `apps/web/tsconfig.json` extends it.
 {
   "compilerOptions": {
     "target": "ES2023",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    // Next.js compiles through its own bundler, so module specifiers resolve
-    // the way a bundler resolves them, not the way Node does. `jsx`,
-    // `esModuleInterop`, `resolveJsonModule` and `incremental` below are
-    // likewise values `next build` requires: it rewrites this file when one of
-    // them is missing or different, so they are written out here rather than
-    // discovered as an unexplained diff after a build.
+    // Everything here is compiled by a bundler or run by Vitest, so module
+    // specifiers resolve the way a bundler resolves them, not the way Node does.
     "module": "ESNext",
     "moduleResolution": "bundler",
-    // shadcn/ui components are copied into this repository carrying
-    // `@/components/...` imports, so the alias is what lets that generated
-    // code compile unedited. `baseUrl` is deliberately unset — TypeScript 5+
-    // resolves `paths` against this file's own directory — because setting it
-    // would also make every bare specifier resolvable as a path from the
-    // project root. Two other resolvers have to be told the same thing by
-    // hand: `vitest.config.ts`'s `resolve.alias` (Vite never reads `paths`)
-    // and `eslint.config.mjs`'s zone patterns, which match specifier text and
-    // so need an `@/` twin of every `../` one.
-    "paths": { "@/*": ["./src/*"] },
-    "jsx": "react-jsx",
-    "plugins": [{ "name": "next" }],
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
@@ -51,20 +37,7 @@
     "allowJs": true,
     "checkJs": true
   },
-  "include": [
-    "src",
-    "tests",
-    "scripts",
-    ".agents/skills",
-    "*.ts",
-    "*.mts",
-    "*.mjs",
-    // Route and page types Next.js generates into the (gitignored) build
-    // directory. Absent before the first build, which an `include` glob
-    // tolerates.
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
-  ],
+  "include": ["tests", "scripts", ".agents/skills", "*.ts", "*.mts", "*.mjs"],
   // A `tests/fixtures/` file is malformed on purpose, so type-checking it
   // reports the very defect a test asserts on.
   "exclude": ["tests/fixtures/**"]

@@ -30,7 +30,7 @@ const automationTests = [
   "tests/labels.test.ts",
   "tests/lefthook-merge-guard.test.ts",
   "tests/lefthook-partial-stage.test.ts",
-  "tests/messages.test.ts",
+  "apps/web/tests/messages.test.ts",
   "tests/node-tools.test.ts",
   "tests/placeholders.test.ts",
   "tests/repo-tree.test.ts",
@@ -44,9 +44,9 @@ const automationTests = [
 ];
 
 // The one suite that needs `pnpm build`'s output on disk before it can run at
-// all: it serves the exported site in `out/` and asserts over HTTP. That is why it is its own project rather than another entry in
-// `automationTests` — the default run (`pnpm test`, `pnpm test:coverage`, and
-// ci.yml's `test` job) has no build to serve, and a suite that quietly built
+// all: it serves the exported site in `apps/web/out/` and asserts over HTTP. That is
+// why it is its own project rather than another entry in `automationTests` — the
+// default run (`pnpm test`, `pnpm test:coverage`, and ci.yml's `test` job) has no build to serve, and a suite that quietly built
 // one for itself would pay for a second build in every workflow. It refuses to
 // run against a missing or stale build instead, so the build stays the
 // caller's to do exactly once. `pnpm run test:smoke` is what runs it, from
@@ -54,18 +54,21 @@ const automationTests = [
 // default scripts name only unit, component and automation. Naming the file
 // here is still what keeps it out of `unit` below, whose glob would otherwise
 // collect it on a 5-second budget.
-const smokeTests = ["tests/server-smoke.test.ts"];
+const smokeTests = ["apps/web/tests/server-smoke.test.ts"];
 
-// `tsconfig.json` declares `paths: { "@/*": ["./src/*"] }`, and Vite reads
+// `apps/web/tsconfig.json` declares `paths: { "@/*": ["./src/*"] }`, and Vite reads
 // none of it — `paths` is a type-checker instruction, not a resolver one. A
 // test importing `@/components/ui/button` would fail to resolve without this,
 // so the mapping is restated here against this file's own directory rather
 // than against the process cwd, which `pnpm exec vitest` does not guarantee.
 // `extends: true` on every project below is what carries it into all four.
-const srcDirectory = path.join(path.dirname(fileURLToPath(import.meta.url)), "src");
+const webSource = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "apps/web/src",
+);
 
 export default defineConfig({
-  resolve: { alias: { "@": srcDirectory } },
+  resolve: { alias: { "@": webSource } },
   test: {
     environment: "node",
     server: {
@@ -110,7 +113,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: "unit",
-          include: ["tests/**/*.test.ts"],
+          include: ["tests/**/*.test.ts", "apps/*/tests/**/*.test.ts"],
           exclude: [...automationTests, ...smokeTests, fixtures],
           testTimeout: 5_000,
           hookTimeout: 5_000,
@@ -121,14 +124,14 @@ export default defineConfig({
         test: {
           name: "component",
           // A React Client Component needs `document`/`window` to render, so
-          // this project alone runs under jsdom; `tests/**/*.test.ts` stays on
+          // this project alone runs under jsdom; a `.test.ts` file stays on
           // the faster `node` environment inherited from the top level. An
           // asynchronous Server Component is out of scope for both — see
           // `writing-tests`.
           environment: "jsdom",
-          include: ["tests/**/*.test.tsx"],
+          include: ["tests/**/*.test.tsx", "apps/*/tests/**/*.test.tsx"],
           exclude: [fixtures],
-          setupFiles: ["./tests/dom-setup.ts"],
+          setupFiles: ["./apps/web/tests/dom-setup.ts"],
           // No I/O here either: rendering a component and querying the
           // result is the same budget as a unit test.
           testTimeout: 5_000,
@@ -166,7 +169,7 @@ export default defineConfig({
       reporter: ["text", "lcov"],
       // Report every source and automation file, so an untested module shows
       // up as 0% instead of vanishing from the denominator.
-      include: ["src/**/*.ts", "src/**/*.tsx", "scripts/**/*.mjs"],
+      include: ["apps/*/src/**/*.ts", "apps/*/src/**/*.tsx", "scripts/**/*.mjs"],
       // No top-level lines/functions/statements/branches here: Vitest's v8
       // provider checks those against the coverage of *all* included files
       // combined (src and scripts together), which would let a well-tested
@@ -176,11 +179,11 @@ export default defineConfig({
       // their own coverage.
       thresholds: {
         // The floor covers the zones whose code is this repository's own
-        // logic. `src/app/**` and the `.tsx` half of `src/components/**` are
+        // logic. The site's `src/app/**` and the `.tsx` half of `src/components/**` are
         // deliberately absent: they are Next.js entry points and rendered
         // markup, and a floor they cannot meet would only teach the next
         // author to move the number. What exercises them instead is
-        // `tests/server-smoke.test.ts`, which serves the exported site and
+        // `apps/web/tests/server-smoke.test.ts`, which serves the exported site and
         // asks it for a page over HTTP. Nothing of that shows up here: the
         // build rendered those pages in a process of its own, so the v8 provider reports
         // these files at whatever the in-process tests reach and no number
@@ -188,7 +191,7 @@ export default defineConfig({
         // above, so they still report as a percentage — they simply have no
         // floor to trip. This is a narrower threshold glob, not a
         // `coverage.exclude` entry, which AGENTS.md forbids by name.
-        "src/core/**": {
+        "apps/web/src/core/**": {
           lines: 80,
           functions: 80,
           statements: 80,
@@ -199,7 +202,7 @@ export default defineConfig({
         // `.tsx` files have a rendering step to excuse them. The `.ts` files
         // are held to the same floor as the zones above, so moving logic out
         // of `src/core/` into a component module is not a way out of one.
-        "src/components/**/*.ts": {
+        "apps/web/src/components/**/*.ts": {
           lines: 80,
           functions: 80,
           statements: 80,

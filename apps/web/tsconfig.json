@@ -1,10 +1,33 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
+    // shadcn/ui components are copied into this application carrying
+    // `@/components/...` imports, so the alias is what lets that generated
+    // code compile unedited. `baseUrl` is deliberately unset — TypeScript 5+
+    // resolves `paths` against this file's own directory — because setting it
+    // would also make every bare specifier resolvable as a path from here. Two
+    // other resolvers have to be told the same thing by hand:
+    // `vitest.config.ts`'s `resolve.alias` (Vite never reads `paths`) and
+    // `eslint.config.mjs`'s zone patterns, which match specifier text and so
+    // need an `@/` twin of every `../` one.
     "paths": { "@/*": ["./src/*"] },
-    // Only until the smoke test and the root `scripts/` stop naming each other through
-    // one `..`: the files move here unedited first.
-    "rootDirs": [".", "../.."]
+    // `next build` requires `jsx` here, and `esModuleInterop`,
+    // `resolveJsonModule` and `incremental` in the shared options: it rewrites
+    // this file when one of them is missing or different, so they are written
+    // out rather than discovered as an unexplained diff after a build.
+    "jsx": "react-jsx",
+    "plugins": [{ "name": "next" }]
   },
-  "include": ["src", "tests", "*.ts", "*.mts", "*.mjs"]
+  "include": [
+    "src",
+    "tests",
+    "*.ts",
+    "*.mts",
+    "*.mjs",
+    // Route and page types Next.js generates into the (gitignored) build
+    // directory. Absent before the first build, which an `include` glob
+    // tolerates.
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ]
 }

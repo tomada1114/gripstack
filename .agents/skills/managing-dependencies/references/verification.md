@@ -19,7 +19,7 @@ only as a wall of output: the suite for the module that actually consumes the bu
 package, run on its own.
 
 ```bash
-pnpm exec vitest run tests/<module>.test.ts
+pnpm exec vitest run apps/web/tests/<module>.test.ts
 ```
 
 A `zod` bump surfaces first in whichever suite parses with it; a `react` bump in the

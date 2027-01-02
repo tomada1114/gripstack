@@ -8,8 +8,8 @@ about a type, and the three ways such an assertion passes without testing anythi
 There is no separate types-only test file. An `expectTypeOf` assertion lives in the same
 suite as the runtime tests for the surface it checks, so a change to that surface breaks
 both halves in one place instead of leaving a type file nobody opened. Today that means
-`tests/result.test.ts` for the `Result` vocabulary and `tests/messages.test.ts` for the
-message keys.
+`apps/web/tests/result.test.ts` for the `Result` vocabulary and
+`apps/web/tests/messages.test.ts` for the message keys.
 
 An `it()` whose whole assertion is type-level is legitimate and needs no runtime
 `expect`. Enforced by: `eslint.config.mjs`'s `vitest/expect-expect`, which lists
@@ -32,16 +32,16 @@ Assert what inference is supposed to preserve, not what the annotation already s
   field, or carrying a field the interface does not declare, must fail to compile — with
   `@ts-expect-error`, written the way Trap 1 describes.
 - **A literal list that has to stay in step with a union.** `MESSAGE_KEYS` in
-  `tests/messages.test.ts` is checked against `MessageKey` (`DottedKeys<typeof en>` in
-  `src/i18n/messages.ts`) in both directions: `as const satisfies readonly MessageKey[]`
-  rejects an entry that is not a member, and an `expectTypeOf` comparing
-  `(typeof MESSAGE_KEYS)[number]` with the union rejects a member the list forgot.
-  Annotating the list `readonly MessageKey[]` instead would lose the literal tuple type
-  and let a new member land with no case for it. The manifest lives in the test rather
-  than in source because nothing under `src/` reads it — a compile-time assertion
-  belongs wherever the two things it holds together live, in source when one of them is
-  a constant the application ships, in a test when what is being pinned is an inference
-  the source cannot state about itself.
+  `apps/web/tests/messages.test.ts` is checked against `MessageKey`
+  (`DottedKeys<typeof en>` in `apps/web/src/i18n/messages.ts`) in both directions:
+  `as const satisfies readonly MessageKey[]` rejects an entry that is not a member, and
+  an `expectTypeOf` comparing `(typeof MESSAGE_KEYS)[number]` with the union rejects a
+  member the list forgot. Annotating the list `readonly MessageKey[]` instead would lose
+  the literal tuple type and let a new member land with no case for it. The manifest
+  lives in the test rather than in source because nothing under `apps/web/src/` reads it
+  — a compile-time assertion belongs wherever the two things it holds together live, in
+  source when one of them is a constant the application ships, in a test when what is
+  being pinned is an inference the source cannot state about itself.
 
 ## Trap 1: a `@ts-expect-error` inside `it()` still runs
 
@@ -97,9 +97,9 @@ The narrowing only bites when the initializer's own type is a single member of t
 declared union — an object literal, or a class instance.
 `const result: Result<string, RangeError> = ok("hello")` keeps the union, because `ok`
 returns `Result<T, never>`, itself a union; that is why the narrowing cases in
-`tests/result.test.ts` are real tests rather than instances of this trap. Do not rely on
-the difference: a parameter is unambiguous, and an initializer's type can change under
-you.
+`apps/web/tests/result.test.ts` are real tests rather than instances of this trap. Do
+not rely on the difference: a parameter is unambiguous, and an initializer's type can
+change under you.
 
 ## Trap 3: `@ts-expect-error` can be satisfied by the wrong error
 
@@ -123,7 +123,7 @@ precision for every caller. Any exported generic with an explicit return annotat
 needs a type test proving the annotation is no wider than the inferred type — compare
 `expectTypeOf(fn(...)).toEqualTypeOf<...>()` against a call whose input is concrete
 enough to pin down the narrowest expected result. `ok<T>(value: T): Result<T, never>` in
-`src/core/result.ts` is the worked example in the tree. **BACKGROUND:**
+`apps/web/src/core/result.ts` is the worked example in the tree. **BACKGROUND:**
 `writing-typescript` explains why annotating a generic export is the standard way to
 accidentally widen it.
 

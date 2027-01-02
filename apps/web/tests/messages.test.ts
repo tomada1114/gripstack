@@ -19,11 +19,11 @@ import { MESSAGES, type MessageKey, type Messages } from "../src/i18n/messages";
 // for the obvious reason: a translation catalog whose contents were English
 // would not be one.
 
-const repoRoot = fileURLToPath(new URL("..", import.meta.url));
+const webRoot = fileURLToPath(new URL("..", import.meta.url));
 
 /** One locale's catalog, parsed from `messages/<locale>.json`. */
 function readCatalog(locale: string): unknown {
-  const file = path.join(repoRoot, "messages", `${locale}.json`);
+  const file = path.join(webRoot, "messages", `${locale}.json`);
   return JSON.parse(readFileSync(file, "utf8")) as unknown;
 }
 
