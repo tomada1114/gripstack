@@ -1,3 +1,88 @@
+## slide: full-scan
+
+- heading: Full scans slow down as rows grow
+- text: Without an index it can use, the database does a full scan: it reads every row (`Seq Scan` in a PostgreSQL plan). Ten times the rows means ten times the reading.
+
+## slide: btree
+
+- heading: A B-tree keeps values sorted
+- text: A B-tree, the standard index, keeps values sorted. The database narrows down to the right place quickly, so more rows hardly mean more reading.
+
+## slide: column-order
+
+- heading: A composite index sorts in column order
+- text: An index on several columns sorts by the first, then by the second within equal values, as a phone book sorts first names within a surname.
+
+## slide: trigram
+
+- heading: For partial matches, use GIN (`pg_trgm`)
+- text: A B-tree sorts from the first character, so it cannot serve `LIKE '%abc%'`. The `pg_trgm` extension takes overlapping three-character pieces and a GIN index stores them.
+
+## slide: write-cost
+
+- heading: Every index slows down writes
+- text: Each new row is written to every index too. So do not index every column; choose for the conditions and sort orders you query often.
+
+## question: reads-all-rows
+
+- situation: The `users` table has only a B-tree index on `(email)`.
+- question: Which one does a full scan?
+
+### option: where-email
+
+- text: `WHERE email = 'a@example.com'`
+- reason: It follows the B-tree and reads only the matching row.
+
+### option: where-name
+
+- text: `WHERE name = 'Smith'`
+- reason: No index covers `name`, so the whole table is scanned.
+
+### option: order-by-email
+
+- text: `ORDER BY email LIMIT 10`
+- reason: The index is already sorted by `email`, so it takes the first 10 entries.
+
+## question: phone-book
+
+- situation: A phone book is sorted by surname, then first name.
+- question: Which is slow to find?
+
+### option: surname
+
+- text: Everyone named Smith
+- reason: Sorted by surname, they are all in one place.
+
+### option: full-name
+
+- text: Mary Smith
+- reason: First names are sorted within Smith.
+
+### option: first-name
+
+- text: Everyone called Mary
+- reason: They may be under any surname, so you turn every page.
+
+## question: read-the-plan
+
+- situation: You run `EXPLAIN` on a slow search in PostgreSQL, and the plan says `Seq Scan`.
+- question: What is happening?
+
+### option: every-row
+
+- text: It reads every row in turn
+- reason: That is a full scan, common when no index fits. Compare the condition with the indexes you have.
+
+### option: index
+
+- text: It walks an index
+- reason: That would be an `Index Scan`.
+
+### option: waiting
+
+- text: It waits for another query
+- reason: Waiting, such as for a lock, does not show in a plan.
+
 ## challenge: orders-slow
 
 - heading: Orders grew, and searches became slow

@@ -1,3 +1,88 @@
+## slide: full-scan
+
+- heading: フルスキャンは行が増えるほど遅くなる
+- text: インデックスを使えないと、全行を読むフルスキャン（PostgreSQL の実行計画では `Seq Scan`）になります。行が 10 倍なら読む量も 10 倍です。
+
+## slide: btree
+
+- heading: B-tree は値をソートして持つ
+- text: 標準の B-tree インデックスは、値をソートした状態で持ちます。目的の値の位置をすぐ絞り込めるため、行が増えても読む量はほとんど増えません。
+
+## slide: column-order
+
+- heading: 複合インデックスは列の順で並ぶ
+- text: 複数の列で作る複合インデックスは、1 列目で並べ、同じ値の中を 2 列目で並べます。電話帳が名字順、同じ名字なら名前順なのと同じです。
+
+## slide: trigram
+
+- heading: 部分一致の検索には GIN（`pg_trgm`）
+- text: B-tree は先頭からソートするため `LIKE '%abc%'` に使えません。拡張機能 `pg_trgm` なら連続する 3 文字をすべて GIN に登録します。
+
+## slide: write-cost
+
+- heading: 付けた分だけ書き込みは遅くなる
+- text: 行を追加するたびに、すべてのインデックスにも書き込みます。すべての列には付けず、よく使う検索の条件や並び順に合わせて選びます。
+
+## question: reads-all-rows
+
+- situation: `users` テーブルには `(email)` の B-tree インデックスだけがあります。
+- question: フルスキャンになるのはどれ？
+
+### option: where-email
+
+- text: `WHERE email = 'a@example.com'`
+- reason: B-tree インデックスをたどって該当する行だけを読めます。
+
+### option: where-name
+
+- text: `WHERE name = '佐藤'`
+- reason: `name` にインデックスがないため、テーブルをフルスキャンします。
+
+### option: order-by-email
+
+- text: `ORDER BY email LIMIT 10`
+- reason: インデックス内で `email` 順に並んでいるため、先頭から 10 件たどるだけで済みます。
+
+## question: phone-book
+
+- situation: 電話帳は「名字 → 名前」の順に並んでいます。
+- question: すぐに見つからないのは？
+
+### option: surname
+
+- text: 名字が「佐藤」の人
+- reason: 名字で並んでいるので、1 か所にまとまっています。
+
+### option: full-name
+
+- text: 「佐藤 花子」さん
+- reason: 佐藤の中が名前順なので、すぐ見つかります。
+
+### option: first-name
+
+- text: 名前が「花子」の人
+- reason: どの名字の中にもいる可能性があるので、全ページをめくることになります。
+
+## question: read-the-plan
+
+- situation: 遅い検索の実行計画を PostgreSQL の `EXPLAIN` で見ると、`Seq Scan` と出ました。
+- question: 何が起きている？
+
+### option: every-row
+
+- text: テーブルの全行を順番に読んでいる
+- reason: フルスキャンのことです。使えるインデックスがないときなどに出るので、検索条件と既存のインデックスを見比べます。
+
+### option: index
+
+- text: インデックスを順に読んでいる
+- reason: それは `Index Scan` です。
+
+### option: waiting
+
+- text: ほかの処理が終わるのを待っている
+- reason: ほかの処理によるロック待ちなどは実行計画には出ません。
+
 ## challenge: orders-slow
 
 - heading: 注文が増えて検索が遅くなった
