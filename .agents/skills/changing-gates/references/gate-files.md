@@ -235,20 +235,27 @@ Traps that have cost time here:
   to the `apps/web/src/` tree on the way in. Spreading a new shared config in unscoped
   puts framework rules on `scripts/**` and `tests/**`.
 - The named blocks are the map: `source/shared-syntax`, `source/size-budget`,
-  `public-api/explicit-surface`,
+  `public-api/explicit-surface`, `boundaries/workspace`,
   `boundaries/core-is-framework-free-and-imports-no-zone`, `boundaries/i18n-is-a-leaf`,
   `boundaries/components-import-only-core-and-i18n`,
   `boundaries/private-trees-are-not-importable`, `automation/node-scripts`,
   `tests/vitest-rules`, `tests/relaxations`. Three of the `boundaries/*` blocks are one
-  import order written per zone, so they match disjoint file sets by construction; the
-  fifth protects private trees from `tests/` and `scripts/`. Name a new block the same
+  import order written per zone, so they match disjoint file sets by construction;
+  another protects private trees from `tests/` and `scripts/`. Name a new block the same
   way — the name is what a reader, and ESLint's own config inspector, has to identify it
   by.
-- `tests/boundaries.test.ts` asserts those same edges from the module graph, and it pins
-  zones rather than files. An exhaustive list of the modules under `apps/web/src/`
-  failed on every legal new file, which teaches its reader to edit the meta-test until
-  the day that edit hides something real; a table of zones fails only on a change that
-  needs a boundary decision — a new zone, or a module at the root of `apps/web/src/`.
+- `boundaries/workspace` is a rule of this repository's own,
+  `scripts/lib/workspace-boundaries.mjs`, because the text of a specifier cannot tell
+  the edges between packages and layers apart: `../../player` is a folder of the same
+  package from one depth and another package from the next. A new layer folder or a new
+  host library is an entry in its `LAYERS` or `HOST`.
+- `tests/boundaries.test.ts` drives that rule through the real configuration, with files
+  that are not on disk. For the site it asserts the zone edges from the module graph,
+  and it pins zones rather than files. An exhaustive list of the modules under
+  `apps/web/src/` failed on every legal new file, which teaches its reader to edit the
+  meta-test until the day that edit hides something real; a table of zones fails only on
+  a change that needs a boundary decision — a new zone, or a module at the root of
+  `apps/web/src/`.
 - `vitest.config.ts` runs four projects — `unit`, `component` (jsdom), `automation`,
   `smoke` — and coverage is collected once for the whole run, never per project. `smoke`
   is omitted from the positive `unit`, `component`, `automation` lists in `test`,

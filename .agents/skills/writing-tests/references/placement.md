@@ -5,27 +5,28 @@ file lives, which vitest project it joins, and which floor governs what it cover
 
 ## Location: `tests/`, never beside the source
 
-A test of the site lives at `apps/web/tests/<subject>.test.ts` or `.test.tsx`, and a
-test of the repository itself (a script, a gate, a boundary) at
-`tests/<subject>.test.ts`. Each is named after the seam it covers rather than after a
-file path — `apps/web/tests/home-page.test.tsx` for the page component,
-`apps/web/tests/app-routes.test.ts` for the page tree, `apps/web/tests/result.test.ts`
-for the `Result` vocabulary. Never co-locate a test next to the module it covers.
+A test of an application or a package lives in its own `tests/`, such as
+`apps/web/tests/<subject>.test.ts` or `.test.tsx`, and a test of the repository itself
+(a script, a gate, a boundary) at `tests/<subject>.test.ts`. Each is named after the
+seam it covers rather than after a file path — `apps/web/tests/home-page.test.tsx` for
+the page component, `apps/web/tests/app-routes.test.ts` for the page tree,
+`apps/web/tests/result.test.ts` for the `Result` vocabulary. Never co-locate a test next
+to the module it covers.
 
 This is settled, and it is deliberately against the App Router convention of keeping a
 test beside its component. Four mechanical reasons, each of which would have to be
 undone to move a test into `apps/web/src/`:
 
-- `coverage.include` in `vitest.config.ts` is `apps/*/src/**/*.ts`,
-  `apps/*/src/**/*.tsx` and `scripts/**/*.mjs`. A test file under `apps/web/src/` would
-  count itself as covered source and quietly lift every floor it sits under — the one
-  direction a coverage number must never move by accident.
-- The `unit` and `component` projects select on `tests/**` and `apps/*/tests/**` globs
-  plus the file extension, and the automation project is an explicit list of paths. A
-  co-located test joins no project until every one of those globs is widened.
+- `coverage.include` in `vitest.config.ts` is the `src/` of every application and
+  package, and `scripts/**/*.mjs`. A test file under `apps/web/src/` would count itself
+  as covered source and quietly lift every floor it sits under — the one direction a
+  coverage number must never move by accident.
+- The `unit` and `component` projects select on the `tests/` of the root and of each
+  project plus the file extension, and the automation project is an explicit list of
+  paths. A co-located test joins no project until every one of those globs is widened.
 - `eslint.config.mjs` scopes rules by tree: the `tests/vitest-rules` and
-  `tests/relaxations` blocks match the same two trees, while `source/size-budget`'s
-  200-line cap and the Next.js rule set match `apps/web/src/**`. A test under
+  `tests/relaxations` blocks match the same trees, while `source/size-budget`'s 200-line
+  cap matches every `src/` and the Next.js rule set `apps/web/src/**`. A test under
   `apps/web/src/` would get the source rules and none of the test ones.
 - `next build` compiles the `apps/web/src/` tree. A test file there is build input.
 
@@ -43,10 +44,10 @@ an `automation` test as a child process.
 file actually touches and which environment it needs — never from its name or its
 subject:
 
-- **`unit`** — a `.test.ts` file under `tests/` or `apps/*/tests/`, the default. The
-  test imports only `apps/web/src/**` (plus, as a deliberate exception, the
-  pure-function modules under `scripts/lib/`) and touches no filesystem, subprocess, or
-  git. Node environment, 5-second budget.
+- **`unit`** — a `.test.ts` file under any of those `tests/`, the default. The test
+  imports only `apps/web/src/**` (plus, as a deliberate exception, the pure-function
+  modules under `scripts/lib/`) and touches no filesystem, subprocess, or git. Node
+  environment, 5-second budget.
 - **`component`** — a `.test.tsx` file under the same trees, selected by the extension
   alone. This is the only project running under jsdom, and the only one loading
   `apps/web/tests/dom-setup.ts`, which registers the DOM matchers and Testing Library's
@@ -115,6 +116,8 @@ a different question.
   a narrower _threshold_ glob keeps the number visible, while a `coverage.exclude` entry
   would hide it, which is what AGENTS.md's "never weaken a gate" forbids by name.
   Widening or narrowing the threshold glob is a decision to argue for in a PR.
+- **`packages/*/src/**`** carries the same floor for all of a package, which renders
+  nothing.
 - **`apps/web/src/components/**/*.ts`** splits the zone by extension. Its `.ts` files
   are plain logic — a hook, a formatter, a client for a JSON endpoint, `cn` — with no
   rendering step to hide behind, so they carry the same baseline floor as the

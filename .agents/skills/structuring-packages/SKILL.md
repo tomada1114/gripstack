@@ -7,7 +7,7 @@ description: >
   aggregates and value objects are used; commands and queries as use cases; and what has
   to stay free of the web so that a mobile app can share it. Use when adding a package,
   a use case, a gateway or a domain rule, when an import crosses a package or a layer,
-  or when moving the single-app scaffold into the monorepo.
+  or when the workspace/boundaries lint rule refuses one.
 ---
 
 # Structuring Packages
@@ -40,13 +40,29 @@ lessons/      the teaching material itself: data, not code of the site
 
 - `player`, `learning`, `content` and `contract` know no screen, no HTTP server, no
   database and no Cloudflare API. `apps/mobile` will import them as they are.
-- A package is reached through its published entry only.
+- A package is reached through its published entry only: `@gripstack/<package>`, which
+  its `package.json` maps to `src/index.ts`. Nothing imports an application.
 - The package names and borders are a proposal that the first six themes test. Moving a
   border is fine; blurring one is not.
 
 **Why a monorepo:** there are four programs already, and a package border is what stops
 a screen's component from being imported into code a mobile app shares. Folders in one
 app would not stop it; several repositories would split one change over many.
+
+## Adding a package
+
+Add one with the code that fills it, never as an empty folder.
+
+1. `packages/<name>/package.json`: `"name": "@gripstack/<name>"`, `"private": true`,
+   `"type": "module"`, and `"exports": "./src/index.ts"`. There is no build step: what
+   imports it compiles the TypeScript.
+2. `src/index.ts`, naming every symbol it publishes, and the tests in
+   `packages/<name>/tests/`.
+3. `pnpm --filter <importer> add @gripstack/<name> --workspace` for each project that
+   uses it.
+
+Lint, the type check, the tests and the coverage floor find it by its path, so no config
+changes.
 
 ## Three domains, treated differently
 
@@ -61,17 +77,23 @@ decision, option, test, reason, recording, run, review item.
 
 ## Four layers, imports point inwards
 
-| Layer (inner to outer) | Holds                                                                                           |
-| ---------------------- | ----------------------------------------------------------------------------------------------- |
-| Entities               | The rules of a domain. No HTTP, no database, no UI                                              |
-| Use Cases              | One per operation. Defines its input and output boundary and the gateway interfaces it needs    |
-| Interface Adapters     | Controllers (HTTP to input), presenters (output to response), gateway implementations (Drizzle) |
-| Frameworks and Drivers | The Worker, D1, the authentication library, Next.js                                             |
+| Layer (inner to outer) | Folder in `src/`                           | Holds                                                                                           |
+| ---------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| Entities               | `entities/`                                | The rules of a domain. No HTTP, no database, no UI                                              |
+| Use Cases              | `use-cases/`                               | One per operation. Defines its input and output boundary and the gateway interfaces it needs    |
+| Interface Adapters     | `controllers/`, `presenters/`, `gateways/` | Controllers (HTTP to input), presenters (output to response), gateway implementations (Drizzle) |
+| Frameworks and Drivers | The rest of `src/`, the entry included     | The Worker, D1, the authentication library, Next.js                                             |
 
+- The folder name is what makes a file part of a layer, in a package and in `apps/api`
+  alike. A file in a layer may not import the rest of `src/`, because the entry and a
+  `helpers/` folder can both lead back outwards. Code with no layers, such as `player`,
+  stays directly in `src/`. The site has zones of its own instead, in AGENTS.md.
 - The accepted cost is more files per operation. What it buys is a second way in (the
   app) and a second way out (another database) without touching the rules.
-- An import that points outwards, or into another package's private module, fails a
-  gate. So far that gate covers `apps/web/src/` alone.
+- An import that points outwards, into another package's private module, or from a
+  package to a screen, a web framework or a host fails lint. Enforced by:
+  `scripts/lib/workspace-boundaries.mjs`, which `tests/boundaries.test.ts` drives
+  through `eslint.config.mjs`.
 - No state that the next request relies on is kept in the Worker's memory. Login and
   progress are in the database. **BACKGROUND:** `deploying-the-site`.
 
