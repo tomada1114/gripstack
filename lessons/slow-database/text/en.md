@@ -40,7 +40,7 @@
 ## slide: trigram
 
 - heading: For partial matches, use GIN (`pg_trgm`)
-- text: A B-tree sorts from the first character, so it cannot serve `LIKE '%abc%'`. The `pg_trgm` extension takes overlapping three-character pieces and a GIN index stores them.
+- text: A B-tree sorts text from its first character, so it cannot serve `LIKE '%abc%'`. A GIN index built with the `pg_trgm` extension finds rows by any three consecutive characters.
 - figure switch: Text to find
 - figure pieces: Three-character pieces that the `pg_trgm` extension adds to GIN
 - figure omitted: Pieces with padding spaces are not shown.
