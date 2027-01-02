@@ -13,6 +13,7 @@ import {
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { createExportServer } from "../../../scripts/serve-export.mjs";
+import { isChange } from "../src/core/changes";
 import { LOCALES, type Locale } from "../src/i18n/locales";
 import { MESSAGES } from "../src/i18n/messages";
 
@@ -275,6 +276,15 @@ describe("the exported site, served as static files", () => {
       ok: true,
       value: { language: locale },
     });
+  });
+
+  // A page leaves the other themes out when their change has no name, without an error.
+  it("lists only changes that the site has a name for", async () => {
+    const list = parseThemeList(await (await get(contentPaths.themeList("en"))).json());
+    const slugs = list.ok ? list.value.changes.map(({ slug }) => slug) : [];
+
+    expect(slugs.length).toBeGreaterThan(0);
+    expect(slugs.filter((slug) => !isChange(slug))).toStrictEqual([]);
   });
 
   describe.each(LOCALES)("the page of a theme in %s", (locale) => {
