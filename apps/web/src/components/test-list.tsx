@@ -20,7 +20,10 @@ interface TestListProps {
   readonly title: string;
   /** How many passed, or that the run is in progress. */
   readonly count: string;
-  /** Set once at the end of a run: it is what a screen reader hears of it. */
+  /**
+   * What a screen reader hears of a run: the count, set once at its end. Empty it as a
+   * run starts, or the same count twice in a row is no change and stays unread.
+   */
   readonly announcement: string;
   readonly tests: readonly ListedTest[];
   /** The results come from a run, so each mark moves once as it lands. */
