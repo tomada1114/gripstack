@@ -1,4 +1,4 @@
-import { RecorderError } from "../entities/recorder-error.ts";
+import { RecorderError } from "../use-cases/recorder-error.ts";
 
 /** One step of a plan, as `EXPLAIN (ANALYZE, FORMAT JSON)` writes it. */
 type PlanNode = Readonly<Record<string, unknown>>;

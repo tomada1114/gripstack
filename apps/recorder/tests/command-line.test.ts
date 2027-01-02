@@ -32,6 +32,10 @@ describe("readCommandLine", () => {
 
   it.each([
     ["a URL without a host", ["--server", "postgres:///postgres", "slow-database"]],
+    [
+      "a URL without a port",
+      ["--server", "postgres://postgres@127.0.0.1/postgres", "slow-database"],
+    ],
     ["another protocol", ["--server", "https://127.0.0.1/", "slow-database"]],
     ["text that is no URL", ["--server", "127.0.0.1", "slow-database"]],
     ["no theme to record", ["--server", server]],

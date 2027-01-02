@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { requireVersion } from "../src/gateways/postgres-system.ts";
-import { RecorderError } from "../src/entities/recorder-error.ts";
+import { RecorderError } from "../src/use-cases/recorder-error.ts";
 
 describe("requireVersion", () => {
   it.each(["16.16", "16.16 (Debian 16.16-1.pgdg13+1)"])(

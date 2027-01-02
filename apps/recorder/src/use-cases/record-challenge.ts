@@ -9,7 +9,7 @@ import {
   type Run,
 } from "@gripstack/content";
 
-import { RecorderError } from "../entities/recorder-error.ts";
+import { RecorderError } from "./recorder-error.ts";
 import { type PickedOption, type SystemUnderTest } from "./system-under-test.ts";
 
 export interface RecordChallengeInput {

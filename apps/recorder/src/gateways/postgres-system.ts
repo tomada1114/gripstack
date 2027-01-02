@@ -2,7 +2,7 @@ import postgres, { type Sql } from "postgres";
 
 import { type TestResult } from "@gripstack/content";
 
-import { RecorderError } from "../entities/recorder-error.ts";
+import { RecorderError } from "../use-cases/recorder-error.ts";
 import { judgeRowsRead } from "../entities/rows-read-verdict.ts";
 import {
   type PickedOption,

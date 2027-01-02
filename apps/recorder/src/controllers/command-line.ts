@@ -1,6 +1,6 @@
 import { parseArgs } from "node:util";
 
-import { RecorderError } from "../entities/recorder-error.ts";
+import { RecorderError } from "../use-cases/recorder-error.ts";
 
 export interface RecorderCommand {
   /** Compare with the committed recordings, and write nothing. */
@@ -40,14 +40,15 @@ function parse(args: readonly string[]): {
   }
 }
 
-// The client fills in a missing host from the environment, where the address of a
-// server that is not disposable could be.
+// The client fills in a missing host or port from the environment, where the address of
+// a server that is not disposable could be.
 function namesServer(address: string): boolean {
   const url = URL.parse(address);
   return (
     url !== null &&
     ["postgres:", "postgresql:"].includes(url.protocol) &&
-    url.hostname !== ""
+    url.hostname !== "" &&
+    url.port !== ""
   );
 }
 
@@ -58,7 +59,7 @@ export function readCommandLine(args: readonly string[]): RecorderCommand {
     throw usageError("No server was given. The recorder reads it from nowhere else.");
   }
   if (!namesServer(server)) {
-    throw usageError("--server is not a postgres:// URL with a host.");
+    throw usageError("--server is not a postgres:// URL with a host and a port.");
   }
   if (themes.length > 1 || (themes.length === 0 && !check)) {
     throw usageError("Name one theme to record.");
