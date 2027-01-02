@@ -9,13 +9,16 @@ const GOLDEN_ANGLE = 137.5;
 
 const COLOURS = ["bg-recording-success", "bg-person-a", "bg-person-b", "bg-vivid"];
 
-/** Where a piece flies to, the same on every render and on the server. */
+/**
+ * Where a piece flies to, the same on every render and on the server. The unit is
+ * `motion.css`'s, which shrinks on a narrow screen so that no piece widens the page.
+ */
 function flight(index: number): CSSProperties {
   const angle = (index * GOLDEN_ANGLE * Math.PI) / 180;
   const distance = 5 + ((index * 7) % 12);
   return {
-    "--burst-x": `${(Math.cos(angle) * distance).toFixed(2)}rem`,
-    "--burst-y": `${(Math.sin(angle) * distance * 0.8).toFixed(2)}rem`,
+    "--burst-x": (Math.cos(angle) * distance).toFixed(2),
+    "--burst-y": (Math.sin(angle) * distance * 0.8).toFixed(2),
     "--burst-turn": `${String((index * 97) % 360)}deg`,
   } as CSSProperties;
 }

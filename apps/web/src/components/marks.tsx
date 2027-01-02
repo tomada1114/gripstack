@@ -4,7 +4,7 @@ interface MarkProps {
   readonly className?: string;
 }
 
-/** A tick. It never stands alone: a word beside it says the same. */
+/** A tick. It never stands alone: a word or a reason beside it says the same. */
 export function CheckMark({ className }: MarkProps): ReactElement {
   return <Mark className={className} path="M3.2 8.4l3.2 3.2 6.4-6.8" />;
 }

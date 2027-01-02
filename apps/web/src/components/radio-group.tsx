@@ -36,6 +36,8 @@ export function RadioGroup({
   children,
 }: RadioGroupProps): ReactElement {
   function move(event: KeyboardEvent<HTMLDivElement>): void {
+    // With a modifier it is the browser's key: Alt and the left arrow go back a page.
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const direction = DIRECTION[event.key];
     if (direction === undefined || !(event.target instanceof Element)) return;
     const options = radios(event.currentTarget);
@@ -61,10 +63,10 @@ export function RadioGroup({
 }
 
 /**
- * Which option `Tab` stops at: the picked one, or the first while nothing is picked.
+ * Which option `Tab` stops at: the current one, or the first while there is none.
  *
- * @param picked - the index of the picked option, or `-1`
+ * @param current - the index of the focused or else the picked option, or `-1`
  */
-export function tabIndexOf(index: number, picked: number): 0 | -1 {
-  return index === Math.max(picked, 0) ? 0 : -1;
+export function tabIndexOf(index: number, current: number): 0 | -1 {
+  return index === Math.max(current, 0) ? 0 : -1;
 }

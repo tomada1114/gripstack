@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { useState, type ReactElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -79,6 +79,48 @@ describe("QuestionOptions", () => {
     fireEvent.keyDown(first ?? document, { key: "a" });
     expect(first).toHaveFocus();
     expect(onPick).not.toHaveBeenCalled();
+  });
+
+  it("is left with one Tab from whichever option has the focus", () => {
+    render(<Question onPick={vi.fn()} />);
+    const radios = screen.getAllByRole("radio");
+    const stops = (): number[] => radios.map((radio) => radio.tabIndex);
+
+    act(() => radios[0]?.focus());
+    fireEvent.keyDown(radios[0] ?? document, { key: "ArrowDown" });
+    expect(stops()).toStrictEqual([-1, 0, -1]);
+    act(() => radios[1]?.blur());
+    expect(stops()).toStrictEqual([0, -1, -1]);
+  });
+
+  it("leaves the browser's own shortcuts alone, such as Alt and an arrow to go back", () => {
+    render(<Question onPick={vi.fn()} />);
+    const [first] = screen.getAllByRole("radio");
+
+    first?.focus();
+    for (const modifier of ["altKey", "ctrlKey", "metaKey"]) {
+      const passedOn = fireEvent.keyDown(first ?? document, {
+        key: "ArrowLeft",
+        [modifier]: true,
+      });
+      expect(passedOn).toBe(true);
+      expect(first).toHaveFocus();
+    }
+  });
+
+  it("reads the reason out, in a region that was there before the pick", () => {
+    render(<Question onPick={vi.fn()} />);
+    const regions = screen.getAllByRole("status");
+    expect(regions.map((region) => region.textContent)).toStrictEqual(["", "", ""]);
+
+    fireEvent.click(screen.getByRole("radio", { name: /email =/ }));
+
+    expect(screen.getAllByRole("status")).toStrictEqual(regions);
+    expect(regions.map((region) => region.textContent)).toStrictEqual([
+      "About email",
+      "",
+      "",
+    ]);
   });
 });
 

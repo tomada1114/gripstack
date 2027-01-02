@@ -84,6 +84,8 @@
   }
 
   .burst > i {
+    --burst-unit: min(1rem, 3.5vw);
+
     position: absolute;
     width: 0.6875rem;
     height: 0.6875rem;
@@ -143,8 +145,11 @@
 
   to {
     opacity: 0;
-    transform: translate(var(--burst-x), var(--burst-y)) rotate(var(--burst-turn))
-      scale(0.3);
+    transform: translate(
+        calc(var(--burst-x) * var(--burst-unit)),
+        calc(var(--burst-y) * var(--burst-unit))
+      )
+      rotate(var(--burst-turn)) scale(0.3);
   }
 }
 

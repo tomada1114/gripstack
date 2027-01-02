@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import { useState, type ReactElement } from "react";
 
 import { cn } from "@/components/lib/utils";
 import { CheckMark } from "@/components/marks";
@@ -37,6 +37,9 @@ export function QuestionOptions({
   onPick,
 }: QuestionOptionsProps): ReactElement {
   const pickedIndex = options.findIndex(({ id }) => id === picked);
+  // The focus walks away from the pick here, and `Tab` leaves the group from wherever
+  // it is instead of stopping at the pick again.
+  const [focusedIndex, setFocusedIndex] = useState<number>();
 
   return (
     <RadioGroup labelledBy={labelledBy} arrows="focus" className="gap-2.5">
@@ -48,7 +51,9 @@ export function QuestionOptions({
           <div
             key={id}
             className={cn(
-              "relative rounded-control border-2 border-border-strong bg-card transition-colors has-[button:hover]:border-link",
+              "rounded-control border-2 border-border-strong bg-card transition-colors has-[button:hover]:border-link",
+              // The ring goes around the frame, so that it does not cut off the reason.
+              "has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-link",
               isPicked && "border-link bg-picked",
               isAnswer &&
                 "border-recording-success bg-success-soft has-[button:hover]:border-recording-success",
@@ -59,11 +64,17 @@ export function QuestionOptions({
               role="radio"
               aria-checked={isPicked}
               aria-describedby={reason === undefined ? undefined : reasonId}
-              tabIndex={tabIndexOf(index, pickedIndex)}
+              tabIndex={tabIndexOf(index, focusedIndex ?? pickedIndex)}
+              onFocus={() => {
+                setFocusedIndex(index);
+              }}
+              onBlur={() => {
+                setFocusedIndex(undefined);
+              }}
               onClick={() => {
                 onPick(id);
               }}
-              className="grid min-h-13 w-full grid-cols-[auto_1fr] items-center gap-3 rounded-control px-4 py-3 text-left text-control font-bold"
+              className="grid min-h-13 w-full grid-cols-[auto_1fr] items-center gap-3 px-4 py-3 text-left text-control font-bold outline-none"
             >
               <span
                 aria-hidden="true"
@@ -77,17 +88,19 @@ export function QuestionOptions({
               </span>
               {code ? <code className="text-snippet font-semibold">{text}</code> : text}
             </button>
-            {reason === undefined ? null : (
-              <p
-                id={reasonId}
-                className={cn(
-                  "appear mr-4 mb-3 ml-13 border-t pt-2 text-body text-pretty",
-                  isAnswer ? "text-foreground" : "text-muted-foreground",
-                )}
-              >
-                {reason}
-              </p>
-            )}
+            <div role="status">
+              {reason === undefined ? null : (
+                <p
+                  id={reasonId}
+                  className={cn(
+                    "appear mr-4 mb-3 ml-13 border-t pt-2 text-body text-pretty",
+                    isAnswer ? "text-foreground" : "text-muted-foreground",
+                  )}
+                >
+                  {reason}
+                </p>
+              )}
+            </div>
           </div>
         );
       })}
