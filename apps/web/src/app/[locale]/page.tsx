@@ -74,7 +74,11 @@ export default function HomePage({
         <ul className="flex flex-wrap gap-2">
           {LOCALES.map((candidate) => (
             <li key={candidate}>
-              <Button asChild variant={candidate === locale ? "default" : "outline"}>
+              <Button
+                asChild
+                size="sm"
+                variant={candidate === locale ? "default" : "outline"}
+              >
                 <Link
                   href="/"
                   locale={candidate}

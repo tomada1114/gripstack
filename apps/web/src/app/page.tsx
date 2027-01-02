@@ -36,7 +36,7 @@ export default function LanguageChoice(): ReactElement {
           <ul className="flex flex-wrap justify-center gap-4">
             {LOCALES.map((locale) => (
               <li key={locale}>
-                <Button asChild variant="outline" size="lg" className="h-11">
+                <Button asChild variant="outline" size="sm">
                   <a href={`/${locale}/`} hrefLang={locale} lang={locale}>
                     {MESSAGES[locale].LocaleSwitcher[locale]}
                   </a>

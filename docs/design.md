@@ -52,6 +52,9 @@ faint behind the heading and the figure, so they never cross text.
 ## Component recipes
 
 - **Main button:** 54px high, blue fill, a soft shadow of the same blue.
+- **Second button:** beside the main one, or for an action that is not the next step.
+  White with a 2px line and the link colour. It is 44px high, as is a button in a
+  header.
 - **Progress bar:** one segment per slide, question and finish, in three groups with a
   wider gap between them. Finished segments are pale, the current one is full. It is not
   operated: nine targets do not fit 320px at 44px each. Below 440px the logo is its
@@ -91,7 +94,7 @@ faint behind the heading and the figure, so they never cross text.
 | `border` (`--line`)                   | `#e2e8f0` | `#223049` | Decorative lines                                      |
 | `border-strong` (`--edge`)            | `#7b8aa0` | `#6b7c96` | Outlines of a control and inside a figure             |
 | `primary` (`--primary`)               | `#155dfc` | `#2b66f6` | Main button                                           |
-| `primary-hover`                       | `#0f4fe0` | `#3d74fb` | Main button, hovered                                  |
+| `primary-hover`                       | `#0f4fe0` | `#1f57e0` | Main button, hovered                                  |
 | `primary-foreground` (`--on-primary`) | `#ffffff` | `#ffffff` | Text on the main button                               |
 | `vivid` (`--vivid`)                   | `#155dfc` | `#3f83ff` | One line of the top page's headline, the progress bar |
 | `link` (`--link`)                     | `#155dfc` | `#8ab4ff` | Links and the focus ring                              |
@@ -132,46 +135,50 @@ own soft ground is 4.07 in light.
 
 WCAG 2.x formula, on the values above. A pair is named by its tokens.
 
-| Pair                                 | Needs | Light | Dark  |
-| ------------------------------------ | ----- | ----- | ----- |
-| `foreground` / `background`          | 4.5   | 17.85 | 17.30 |
-| `foreground` / `card`                | 4.5   | 17.85 | 15.83 |
-| `muted-foreground` / `background`    | 4.5   | 7.58  | 9.23  |
-| `muted-foreground` / `card`          | 4.5   | 7.58  | 8.45  |
-| `muted-foreground` / `muted`         | 4.5   | 6.92  | 7.63  |
-| `primary-foreground` / `primary`     | 4.5   | 5.25  | 4.85  |
-| `link` / `background`                | 4.5   | 5.25  | 9.07  |
-| `link` / `card`                      | 4.5   | 5.25  | 8.30  |
-| `person-foreground` / `person-a`     | 4.5   | 4.86  | 8.85  |
-| `person-foreground` / `person-b`     | 4.5   | 5.70  | 8.17  |
-| `recording-failure` / `background`   | 3     | 5.20  | 7.04  |
-| `recording-success` / `background`   | 3     | 5.48  | 9.86  |
-| `background` / `recording-failure`   | 4.5   | 5.20  | 7.04  |
-| `vivid` / `background`               | 3     | 5.25  | 5.33  |
-| `person-a` / `card`                  | 4.5   | 4.86  | 8.09  |
-| `person-b` / `card`                  | 4.5   | 5.70  | 7.47  |
-| `border-strong` / `card`             | 3     | 3.51  | 4.09  |
-| `recording-failure` / `card`         | 4.5   | 5.20  | 6.44  |
-| `recording-success` / `card`         | 4.5   | 5.48  | 9.02  |
-| `recording-success` / `success-soft` | 4.5   | 4.98  | 7.36  |
-| `background` / `recording-success`   | 4.5   | 5.48  | 9.86  |
-| `foreground` / `picked`              | 4.5   | 15.91 | 13.68 |
-| `muted-foreground` / `picked`        | 4.5   | 6.75  | 7.30  |
-| `link` / `picked`                    | 3     | 4.67  | 7.18  |
-| `link` / `success-soft`              | 4.5   | 4.77  | 6.78  |
-| `foreground` / `success-soft`        | 4.5   | 16.22 | 12.92 |
-| `muted-foreground` / `success-soft`  | 4.5   | 6.88  | 6.90  |
-| `foreground` / `person-a-soft`       | 4.5   | 14.92 | 11.71 |
-| `foreground` / `person-b-soft`       | 4.5   | 15.37 | 12.35 |
-| `code-foreground` / `code-row`       | 4.5   | 12.69 | 12.88 |
-| `code-accent` / `code-row`           | 4.5   | 9.38  | 9.52  |
-| `code-accent-2` / `code-row`         | 4.5   | 8.47  | 8.60  |
+| Pair                                   | Needs | Light | Dark  |
+| -------------------------------------- | ----- | ----- | ----- |
+| `foreground` / `background`            | 4.5   | 17.85 | 17.30 |
+| `foreground` / `card`                  | 4.5   | 17.85 | 15.83 |
+| `muted-foreground` / `background`      | 4.5   | 7.58  | 9.23  |
+| `muted-foreground` / `card`            | 4.5   | 7.58  | 8.45  |
+| `muted-foreground` / `muted`           | 4.5   | 6.92  | 7.63  |
+| `primary-foreground` / `primary`       | 4.5   | 5.25  | 4.85  |
+| `primary-foreground` / `primary-hover` | 4.5   | 6.53  | 6.00  |
+| `link` / `background`                  | 4.5   | 5.25  | 9.07  |
+| `link` / `card`                        | 4.5   | 5.25  | 8.30  |
+| `person-foreground` / `person-a`       | 4.5   | 4.86  | 8.85  |
+| `person-foreground` / `person-b`       | 4.5   | 5.70  | 8.17  |
+| `recording-failure` / `background`     | 3     | 5.20  | 7.04  |
+| `recording-success` / `background`     | 3     | 5.48  | 9.86  |
+| `background` / `recording-failure`     | 4.5   | 5.20  | 7.04  |
+| `vivid` / `background`                 | 3     | 5.25  | 5.33  |
+| `person-a` / `card`                    | 4.5   | 4.86  | 8.09  |
+| `person-b` / `card`                    | 4.5   | 5.70  | 7.47  |
+| `border-strong` / `card`               | 3     | 3.51  | 4.09  |
+| `border-strong` / `muted`              | 3     | 3.20  | 3.69  |
+| `link` / `muted`                       | 4.5   | 4.79  | 7.50  |
+| `foreground` / `muted`                 | 4.5   | 16.30 | 14.30 |
+| `recording-failure` / `card`           | 4.5   | 5.20  | 6.44  |
+| `recording-success` / `card`           | 4.5   | 5.48  | 9.02  |
+| `recording-success` / `success-soft`   | 4.5   | 4.98  | 7.36  |
+| `background` / `recording-success`     | 4.5   | 5.48  | 9.86  |
+| `foreground` / `picked`                | 4.5   | 15.91 | 13.68 |
+| `muted-foreground` / `picked`          | 4.5   | 6.75  | 7.30  |
+| `link` / `picked`                      | 3     | 4.67  | 7.18  |
+| `link` / `success-soft`                | 4.5   | 4.77  | 6.78  |
+| `foreground` / `success-soft`          | 4.5   | 16.22 | 12.92 |
+| `muted-foreground` / `success-soft`    | 4.5   | 6.88  | 6.90  |
+| `foreground` / `person-a-soft`         | 4.5   | 14.92 | 11.71 |
+| `foreground` / `person-b-soft`         | 4.5   | 15.37 | 12.35 |
+| `code-foreground` / `code-row`         | 4.5   | 12.69 | 12.88 |
+| `code-accent` / `code-row`             | 4.5   | 9.38  | 9.52  |
+| `code-accent-2` / `code-row`           | 4.5   | 8.47  | 8.60  |
 
 ## Type
 
-Latin: Lexend (400, 600, 700, 800). Japanese: LINE Seed JP (400, 700, 800). Code:
-JetBrains Mono (500, 600, ligatures off). The mock loads them from Google Fonts; the
-site serves them itself.
+Latin: Lexend (400, 600, 700, 800). Japanese: LINE Seed JP (400 and 800; 700 is drawn as
+800). Code: JetBrains Mono (500, 600, ligatures off). The mock loads them from Google
+Fonts; the site serves them itself.
 
 | Element                                                 | Phone                  | Desktop    | Weight  |
 | ------------------------------------------------------- | ---------------------- | ---------- | ------- |

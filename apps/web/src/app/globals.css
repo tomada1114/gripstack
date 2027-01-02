@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../components/motion.css";
 
 /*
  * The values are the design document's; `tests/design-tokens.test.ts` compares the
@@ -38,6 +39,13 @@
   --color-code-accent: var(--code-accent);
   --color-code-accent-2: var(--code-accent-2);
 
+  --color-glow-rest: var(--glow-rest);
+  --color-glow-rest-2: var(--glow-rest-2);
+  --color-glow-failed: var(--glow-failed);
+  --color-glow-failed-2: var(--glow-failed-2);
+  --color-glow-cleared: var(--glow-cleared);
+  --color-glow-cleared-2: var(--glow-cleared-2);
+
   /* The names shadcn/ui components read. */
   --color-card-foreground: var(--foreground);
   --color-popover: var(--card);
@@ -58,6 +66,7 @@
   --font-mono: var(--font-code, ui-monospace), ui-monospace, Menlo, monospace;
 
   --shadow-raised: var(--raised);
+  --shadow-action: 0 12px 28px -12px var(--primary);
 }
 
 /*
@@ -67,6 +76,11 @@
  * them.
  */
 @theme static {
+  /* A lesson has two columns from `wide` on, and the whole logo from `compact` on. */
+  --breakpoint-compact: 27.5625rem;
+  --breakpoint-wide: 57.5625rem;
+  --container-page: 73.75rem;
+
   --radius-control: 0.875rem;
   --radius-tests: 1.125rem;
   --radius-card: 1.375rem;
@@ -156,7 +170,7 @@
     --border: #223049;
     --border-strong: #6b7c96;
     --primary: #2b66f6;
-    --primary-hover: #3d74fb;
+    --primary-hover: #1f57e0;
     --primary-foreground: #ffffff;
     --vivid: #3f83ff;
     --link: #8ab4ff;
