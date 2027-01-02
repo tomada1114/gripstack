@@ -8,19 +8,19 @@ changes:
         en: Where to start when the database is slow
       - slug: cache-invalidation
         ja: キャッシュした値をいつ捨てるか
-        en: When to throw away a cached value
+        en: When to invalidate a cached value
       - slug: hosting-and-scaling
         ja: どこで動かし、どう増やすか
-        en: Where to run it, and how to scale it
+        en: Where to run it and how to scale it
       - slug: background-jobs
         ja: 今すぐやるか、後でやるか
-        en: Do it now, or do it later
+        en: Do it now or later
       - slug: concurrent-updates
         ja: 同じものを 2 人が同時に変えたら
         en: When two people change the same thing at once
       - slug: cost-control
         ja: 費用をどこで抑えるか
-        en: Where to hold costs down
+        en: Where to keep costs down
   - slug: requirements
     themes:
       - slug: choosing-a-database

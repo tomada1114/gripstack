@@ -1,4 +1,4 @@
-import type { TextJson } from "@gripstack/contract";
+import type { SlideJson, TextJson } from "@gripstack/contract";
 import type { ReactElement } from "react";
 
 interface FigureProps<Name extends string> {
@@ -6,7 +6,7 @@ interface FigureProps<Name extends string> {
   readonly texts: Readonly<Record<Name, TextJson>>;
 }
 
-/** What every lecture figure is to a screen: given the texts of its slide, it draws. */
+/** What every lecture figure is: given the texts of its slide, it draws. */
 export type Figure = (props: FigureProps<string>) => ReactElement;
 
 /** The texts of a slide are not the ones its figure draws. */
@@ -42,5 +42,34 @@ export function createFigure<const Name extends string>(
       throw new FigureTextsError(missing, unused);
     }
     return <Drawing texts={texts} />;
+  };
+}
+
+/** A slide has no figure, which every slide owes. */
+export class FigureMissingError extends Error {
+  readonly code = "ERR_FIGURE_MISSING" as const;
+
+  constructor(theme: string, slide: string) {
+    super(`The slide ${slide} of ${theme} has no figure.`);
+    this.name = "FigureMissingError";
+  }
+}
+
+export interface SlideFigureProps {
+  /** The slug of the theme. */
+  readonly theme: string;
+  readonly slide: Pick<SlideJson, "id" | "figure">;
+}
+
+/** The figures of one theme, by the ID of the slide each belongs to. */
+export function createThemeFigures(
+  figures: Readonly<Partial<Record<string, Figure>>>,
+): (props: SlideFigureProps) => ReactElement {
+  return function ThemeFigures({ theme, slide }) {
+    const SlideFigure = figures[slide.id];
+    if (SlideFigure === undefined) {
+      throw new FigureMissingError(theme, slide.id);
+    }
+    return <SlideFigure texts={slide.figure} />;
   };
 }

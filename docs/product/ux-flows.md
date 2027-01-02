@@ -93,10 +93,15 @@ Four things, in this order.
 
 - Opens on the first slide of the lecture, with no page in between. Section 3 has the
   steps.
+- The address names the open step by its ID, such as `#btree`, so a step can be reloaded
+  and linked to. An ID that the lesson does not have opens the first slide.
 - `<title>`: `DB が重いとき、何から手を付けるか | Gripstack` /
   `Where to start when the database is slow | Gripstack`.
 - Below the lesson, as static HTML, for a reader who wants to read first and for search
-  engines: the whole lecture as text, and the other themes of the same change.
+  engines: the whole lecture as text, under `講義の全文` / `Full lecture text`, and the
+  other themes of the same change, under `「{change}」のほかのテーマ` /
+  `More themes: {change}`, with the change's name from section 1. It starts a screen's
+  height down, so that the lesson stands alone.
 - When not logged in, one line at the very bottom offers login (4.1).
 
 ### 2.4 Solve without theme names, also review

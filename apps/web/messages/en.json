@@ -11,6 +11,23 @@
     "intro": "Gripstack is being built. This page is in {language}.",
     "localeCount": "{count, plural, one {# language is available.} other {# languages are available.}}"
   },
+  "Changes": {
+    "growth": "Growth",
+    "requirements": "New requirements",
+    "attacks": "Attacks",
+    "leaks": "Leaks without an attack",
+    "outside": "Outside events",
+    "failures": "Failures and mistakes"
+  },
+  "Lesson": {
+    "close": "Back to home",
+    "progress": "Progress",
+    "next": "Next",
+    "preparingStep": "The rest is not ready yet",
+    "lectureText": "Full lecture text",
+    "otherThemes": "More themes: {change}",
+    "preparingTheme": "In preparation: {title}"
+  },
   "NotFound": {
     "title": "Page not found",
     "description": "The page you requested does not exist.",

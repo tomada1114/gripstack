@@ -88,10 +88,12 @@ type in Type, and its motion in the MOT rules. What is left to judge:
   more, it has a text alternative from the lesson's text files.
 
 A figure is one component under `apps/web/src/components/figures/<theme>/`, made with
-`createFigure` and the names of the texts it draws, and listed in `figures/index.ts` by
-theme and slide ID. A text that is missing, or that no figure draws, stops the export. A
-screen asks `figureOf` and never names a figure. A single value that the figure can
-point at is a `Chip`, so that all figures point the same way.
+`createFigure` and the names of the texts it draws. The `index.ts` of its theme lists it
+by slide ID, and `figures/slide-figure.tsx` loads each theme on its own, so that a
+reader of one gets the code of no other. A text that is missing, or that no figure
+draws, stops the export. A screen renders `SlideFigure` and never names a figure. A
+single value that the figure can point at is a `Chip`, so that all figures point the
+same way.
 
 A choice that the document does not cover, such as how a lit row differs from the
 others, is settled on a real figure and written there with it, as "Growing the system"

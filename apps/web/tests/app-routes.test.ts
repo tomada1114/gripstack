@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import * as layout from "../src/app/[locale]/layout";
 import * as home from "../src/app/[locale]/page";
+import * as theme from "../src/app/[locale]/themes/[theme]/page";
 import * as notFound from "../src/app/not-found";
 import * as choice from "../src/app/page";
 import en from "../messages/en.json";
@@ -26,6 +27,7 @@ describe("the locale page tree", () => {
   it.each([
     ["the locale layout", layout],
     ["the home page", home],
+    ["the page of a theme", theme],
     ["the language choice", choice],
     ["the 404 page", notFound],
   ])("lets the export refuse %s when it needs a request", (_label, module) => {
