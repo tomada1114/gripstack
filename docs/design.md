@@ -52,6 +52,9 @@ faint behind the heading and the figure, so they never cross text.
 ## Component recipes
 
 - **Main button:** 54px high, blue fill, a soft shadow of the same blue.
+- **Second button:** beside the main one, or for an action that is not the next step.
+  White with a 2px line and the link colour. It is 44px high, as is a button in a
+  header.
 - **Progress bar:** one segment per slide, question and finish, in three groups with a
   wider gap between them. Finished segments are pale, the current one is full. It is not
   operated: nine targets do not fit 320px at 44px each. Below 440px the logo is its

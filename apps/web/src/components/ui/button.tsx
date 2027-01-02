@@ -4,33 +4,25 @@ import type { ComponentProps, ReactElement } from "react";
 
 import { cn } from "@/components/lib/utils";
 
-// Copied from the shadcn/ui registry (`new-york` style) with four edits,
-// which is the whole diff a reviewer should expect against the registry copy:
-// `Slot` comes from `@radix-ui/react-slot` rather than the `radix-ui`
-// umbrella, `cn` from this repository's `src/components/lib/utils.ts`, and the
-// props are an `interface` with an explicit return type, as this repository's
-// ESLint config and `writing-typescript` require. Of the classes, the registry's
-// focus ring is gone, since its `outline-none` hides the one `src/app/globals.css`
-// draws on every control, and the outline takes the color of a control's edge.
+// Copied from the shadcn/ui registry (`new-york` style) and restyled to the design
+// document: `default` is the one blue button of a screen. `Slot` comes from
+// `@radix-ui/react-slot` rather than the `radix-ui` umbrella. The focus ring is the
+// base layer's outline, so no class here removes it.
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center rounded-control font-bold whitespace-nowrap no-underline transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        destructive:
-          "bg-destructive text-white hover:bg-destructive/90 dark:bg-destructive/60",
+        default:
+          "bg-primary text-primary-foreground shadow-action hover:bg-primary-hover disabled:shadow-none",
         outline:
-          "border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:hover:bg-input/50",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
-        link: "text-primary underline-offset-4 hover:underline",
+          "border-2 border-input bg-card text-link hover:border-link hover:bg-muted",
+        ghost: "text-link hover:bg-muted",
       },
       size: {
-        default: "h-9 px-4 py-2 has-[>svg]:px-3",
-        sm: "h-8 gap-1.5 rounded-md px-3 has-[>svg]:px-2.5",
-        lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
-        icon: "size-9",
+        default: "min-h-13.5 gap-2.5 px-7 py-3 text-control",
+        sm: "min-h-11 gap-2 px-4 py-2 text-support",
+        icon: "size-11",
       },
     },
     defaultVariants: {
