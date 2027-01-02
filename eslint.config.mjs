@@ -269,6 +269,26 @@ export default defineConfig([
     plugins: { workspace: { rules: { boundaries: workspaceBoundaries } } },
     rules: { "workspace/boundaries": "error" },
   },
+  {
+    // The type check, Vitest and the site's bundler all find `./lesson`, so without
+    // this only the command that Node runs would fail.
+    name: "packages/relative-imports-carry-their-extension",
+    files: ["packages/*/src/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: String.raw`^\.\.?(?:/(?!.*\.(?:ts|json)$)|$)`,
+              message:
+                "Node runs a package's TypeScript as it is and looks for exactly this path: write the file with its extension, `./lesson.ts`.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   // --- zone boundaries -------------------------------------------------------
   //
   // AGENTS.md states one import order — `app` → `components` → `core`, with

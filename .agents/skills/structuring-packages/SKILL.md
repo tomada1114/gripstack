@@ -65,11 +65,13 @@ Lint, the type check, the tests and the coverage floor find it by its path, so n
 changes.
 
 **Node runs a package's TypeScript as it is** when a command such as the content build
-or the recorder starts: it takes the types away and does nothing else. So in
-`packages/`, and in an application that Node starts, a relative import carries its
-extension (`./lesson.ts`), and no syntax that needs compiling is used: no parameter
-properties, no namespaces. Without the extension the type check, the tests and the site
-still pass, and only the command fails, with `ERR_MODULE_NOT_FOUND`.
+or the recorder starts: it takes the types away and does nothing else. So a relative
+import in `packages/` carries its extension (`./lesson.ts`), and no syntax that needs
+compiling is used, such as a parameter property or a namespace. Enforced by:
+`packages/relative-imports-carry-their-extension` in `eslint.config.mjs`, and
+`erasableSyntaxOnly`. An application that Node starts needs its `src/` in that lint
+block too: the type check, the tests and a bundler pass without the extension, and only
+the command fails, with `ERR_MODULE_NOT_FOUND`.
 
 ## Three domains, treated differently
 
