@@ -8,8 +8,8 @@ about a type, and the three ways such an assertion passes without testing anythi
 There is no separate types-only test file. An `expectTypeOf` assertion lives in the same
 suite as the runtime tests for the surface it checks, so a change to that surface breaks
 both halves in one place instead of leaving a type file nobody opened. Today that means
-`tests/ai-port.test.ts` for the port's request and response types and
-`tests/result.test.ts` for the `Result` vocabulary underneath it.
+`tests/result.test.ts` for the `Result` vocabulary and `tests/messages.test.ts` for the
+message keys.
 
 An `it()` whose whole assertion is type-level is legitimate and needs no runtime
 `expect`. Enforced by: `eslint.config.mjs`'s `vitest/expect-expect`, which lists
@@ -20,31 +20,28 @@ as assertion-less.
 
 Assert what inference is supposed to preserve, not what the annotation already says:
 
-- **A generic that must not widen.** `LlmPort.generate` returns
-  `Promise<Result<z.infer<TSchema>, LlmError>>`, so the caller's own schema type comes
-  back rather than a widened one. The assertion is on a concrete call —
+- **A generic that must not widen.** A function that takes a schema and returns
+  `z.infer<TSchema>` has to give the caller's own schema type back rather than a widened
+  one. The assertion is on a concrete call —
   `expectTypeOf(value).toEqualTypeOf<{ answer: string; confidence: number }>()` —
   because only a concrete input can prove the generic was not collapsed to its
   constraint.
 - **A discriminated union narrowing on its discriminant.** `Result` narrows on `ok`;
   assert both branches (see Trap 2 for how to do it without proving nothing).
-- **Which inputs are accepted and which are rejected.** An `LlmRequest` missing
-  `outputLanguage`, or carrying a field the interface does not declare, must fail to
-  compile — with `@ts-expect-error`, written the way Trap 1 describes.
-- **A literal list that has to stay in step with a union.** `ALL_CODES` in
-  `tests/ai-port.test.ts` is closed with `as const satisfies readonly LlmErrorCode[]`
-  and then compared to the union with
-  `expectTypeOf<(typeof ALL_CODES)[number]>().toEqualTypeOf<LlmErrorCode>()`. The two
-  halves pull in opposite directions: `satisfies` rejects an entry that is not a member,
-  and the `expectTypeOf` rejects a member the list forgot. Annotating the list
-  `readonly LlmErrorCode[]` instead would lose the literal tuple type and let a new code
-  land with no case for it. `MESSAGE_KEYS` in `tests/messages.test.ts`, checked against
-  `MessageKey` (`DottedKeys<typeof en>` in `src/i18n/messages.ts`), is the same pattern
-  a second time: the manifest lives in the test rather than in source because nothing
-  under `src/` reads it — a compile-time assertion belongs wherever the two things it
-  holds together live, in source when one of them is a constant the application ships,
-  in a test when what is being pinned is an inference the source cannot state about
-  itself.
+- **Which inputs are accepted and which are rejected.** An argument missing a required
+  field, or carrying a field the interface does not declare, must fail to compile — with
+  `@ts-expect-error`, written the way Trap 1 describes.
+- **A literal list that has to stay in step with a union.** `MESSAGE_KEYS` in
+  `tests/messages.test.ts` is checked against `MessageKey` (`DottedKeys<typeof en>` in
+  `src/i18n/messages.ts`) in both directions: `as const satisfies readonly MessageKey[]`
+  rejects an entry that is not a member, and an `expectTypeOf` comparing
+  `(typeof MESSAGE_KEYS)[number]` with the union rejects a member the list forgot.
+  Annotating the list `readonly MessageKey[]` instead would lose the literal tuple type
+  and let a new member land with no case for it. The manifest lives in the test rather
+  than in source because nothing under `src/` reads it — a compile-time assertion
+  belongs wherever the two things it holds together live, in source when one of them is
+  a constant the application ships, in a test when what is being pinned is an inference
+  the source cannot state about itself.
 
 ## Trap 1: a `@ts-expect-error` inside `it()` still runs
 
@@ -55,17 +52,17 @@ depends on a code path never reached, nothing was proven at all.
 
 ```ts
 // Wrong: runs the invalid call as part of the test body.
-it("rejects a request with no output language", async () => {
-  // @ts-expect-error outputLanguage is required by LlmRequest
-  await port.generate({ schema: CONTRACT_SCHEMA, prompt: "What is the answer?" });
+it("rejects an item with no title", () => {
+  // @ts-expect-error title is required by NewItem
+  createItem({ id: "a" });
 });
 
 // Right: declare the invalid call inside a function, never invoke it. The
 // assertion is that the function fails to compile.
-it("rejects a request with no output language", () => {
+it("rejects an item with no title", () => {
   const rejected = (): unknown =>
-    // @ts-expect-error outputLanguage is required by LlmRequest
-    port.generate({ schema: CONTRACT_SCHEMA, prompt: "What is the answer?" });
+    // @ts-expect-error title is required by NewItem
+    createItem({ id: "a" });
   expect(rejected).toBeTypeOf("function");
 });
 ```
@@ -79,21 +76,21 @@ member and proves nothing about the branch that is supposed to widen and narrow.
 
 ```ts
 // Wrong: `result` is already the failure member, so the union is never tested.
-const result: Result<Answer, LlmError> = {
+const result: Result<Item, RangeError> = {
   ok: false,
-  error: new LlmError("ERR_LLM_TIMEOUT", "LLM request aborted"),
+  error: new RangeError("out of range"),
 };
 
 // Right: receive the value as a function parameter, so the annotation on the
 // parameter — not the argument's own type — is what narrowing is checked against.
-function classify(result: Result<Answer, LlmError>): void {
+function classify(result: Result<Item, RangeError>): void {
   if (result.ok) {
-    expectTypeOf(result.value).toEqualTypeOf<Answer>();
+    expectTypeOf(result.value).toEqualTypeOf<Item>();
   } else {
-    expectTypeOf(result.error).toEqualTypeOf<LlmError>();
+    expectTypeOf(result.error).toEqualTypeOf<RangeError>();
   }
 }
-classify(await port.generate(request));
+classify(findItem("a"));
 ```
 
 The narrowing only bites when the initializer's own type is a single member of the
@@ -125,10 +122,10 @@ be annotated wider than what the implementation actually returns, which silently
 precision for every caller. Any exported generic with an explicit return annotation
 needs a type test proving the annotation is no wider than the inferred type — compare
 `expectTypeOf(fn(...)).toEqualTypeOf<...>()` against a call whose input is concrete
-enough to pin down the narrowest expected result. `LlmPort.generate` and
-`ok<T>(value: T): Result<T, never>` are the two worked examples in the tree.
-**BACKGROUND:** `writing-typescript` explains why annotating a generic export is the
-standard way to accidentally widen it.
+enough to pin down the narrowest expected result. `ok<T>(value: T): Result<T, never>` in
+`src/core/result.ts` is the worked example in the tree. **BACKGROUND:**
+`writing-typescript` explains why annotating a generic export is the standard way to
+accidentally widen it.
 
 ## What these assertions do not cover
 
@@ -137,8 +134,8 @@ packed or published, so there is no separate consumer-side resolution to diverge
 it. Two consequences worth planning around:
 
 - A type assertion is erased before anything runs. It says nothing about whether the
-  value at runtime matches the type, which is why a schema-validated answer is asserted
-  both ways in `tests/ai-port.test.ts`: once for the inferred type, once for the value.
+  value at runtime matches the type, which is why a schema-validated value is asserted
+  both ways: once for the inferred type, once for the value.
 - The App Router entry points are type-checked by `pnpm build`, not by a test. A page or
   a layout whose props stopped matching what Next.js passes fails there, and no
   `expectTypeOf` in `tests/` would have seen it.

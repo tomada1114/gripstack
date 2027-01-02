@@ -4,21 +4,19 @@ description: >
   Covers working inside the Next.js App Router tree: adding a page or a layout under
   src/app/, deciding which file carries a "use client" directive and what moves to
   src/components/, keeping src/app/api/<name>/route.ts a one-line re-export of a
-  Web-standard handler wired in src/server/composition.ts, what belongs in src/proxy.ts,
-  and reading configuration through src/server/env.ts. Use when adding or changing a
-  route, page, layout or Route Handler, editing the proxy matcher, adding an environment
-  variable or a NEXT_PUBLIC_ name, or when an unprefixed path 404s while every check
-  stays green.
+  Web-standard handler under src/server/, what belongs in src/proxy.ts, and reading
+  configuration through src/server/env.ts. Use when adding or changing a route, page,
+  layout or Route Handler, editing the proxy matcher, adding an environment variable or
+  a NEXT_PUBLIC_ name, or when an unprefixed path 404s while every check stays green.
 ---
 
 # Building App Routes
 
 **Owns:** what goes where when a request is served — the Server/Client boundary inside
 `src/app/`, the shape of a Route Handler and the handler behind it, `src/proxy.ts`, and
-how configuration reaches any of them. **Does not own:** the `LlmPort` contract and the
-adapter behind it (`integrating-llm`); message catalogs and the locale routing they
-configure (`localizing-ui`); how a test is written and which vitest project it joins
-(`writing-tests`); TypeScript idiom inside a module (`writing-typescript`).
+how configuration reaches any of them. **Does not own:** message catalogs and the locale
+routing they configure (`localizing-ui`); how a test is written and which vitest project
+it joins (`writing-tests`); TypeScript idiom inside a module (`writing-typescript`).
 
 The zones, the direction imports run in, and what each zone publishes are AGENTS.md's
 Architecture section; their literal patterns and budgets are `eslint.config.mjs`'s
@@ -30,10 +28,10 @@ This skill is the procedure for working inside them.
 
 A page request passes `src/proxy.ts` (locale detection), then `src/app/layout.tsx`,
 `src/app/[locale]/layout.tsx`, and the page. A JSON request goes to
-`src/app/api/<name>/route.ts`, which re-exports a handler that
-`src/server/composition.ts` built. Deciding where new code goes is mostly deciding which
-of those files is the smallest one that can hold it — and, for anything with logic, the
-answer is almost never a file under `src/app/`.
+`src/app/api/<name>/route.ts`, which re-exports a handler built under `src/server/`.
+Deciding where new code goes is mostly deciding which of those files is the smallest one
+that can hold it — and, for anything with logic, the answer is almost never a file under
+`src/app/`.
 
 ## The Server / Client boundary
 
@@ -50,10 +48,10 @@ that a file is a Client Component — the directive is, and nothing else is.
 - Never put the directive on a layout to make a child work. It marks the whole subtree,
   moves it into the client bundle, and the next reader has no way to see which
   descendant needed it.
-- Nothing under `src/server/` belongs in a client file. `src/server/env.ts` and
-  `src/server/composition.ts` import `server-only`, so those two fail the build instead
-  of inlining a secret into a bundle — but only `pnpm build` sees it, and a handler
-  module carries no such marker, so there the rule holds by discipline.
+- Nothing under `src/server/` belongs in a client file. `src/server/env.ts` imports
+  `server-only`, so it fails the build instead of inlining a secret into a bundle — but
+  only `pnpm build` sees it, and a module with no such marker holds the rule by
+  discipline.
 - UI a page renders goes under `src/components/` rather than beside the page — the
   shadcn/ui copies in `ui/`, the app's own components next to them — and a component
   that needs the client carries the directive in its own file, so the page above it
@@ -112,9 +110,8 @@ this, until proven otherwise.
 
 - What belongs in it: a cheap decision made on the way to a route, for every matching
   request. Locale detection is the one it ships.
-- What does not: data fetching, a database or model call, anything reading a secret, and
-  anything slow. It runs ahead of every matching request and its cost is paid on all of
-  them.
+- What does not: data fetching, a database call, anything reading a secret, and anything
+  slow. It runs ahead of every matching request and its cost is paid on all of them.
 - `config.matcher` and the `src/app/[locale]/` segment have to agree — a path the proxy
   skips never acquires a locale prefix and then 404s against the segment. Both halves
   are asserted by `tests/proxy.test.ts`; run it whenever you touch either.
@@ -127,8 +124,8 @@ this, until proven otherwise.
 
 `src/server/env.ts` is the only module under `src/` that reads `process.env`. Everything
 else — a page, a component, a handler, the proxy — receives what it needs as an
-argument, wired in `src/server/composition.ts`. That is what makes "where does this
-secret enter the process" a question answered by opening one file.
+argument, wired in the composition root under `src/server/`. That is what makes "where
+does this secret enter the process" a question answered by opening one file.
 
 - Adding a variable means adding it to the schema in `src/server/env.ts` _and_ to
   `.env.example` with an empty value. `tests/server-env.test.ts` asserts that the two
@@ -164,7 +161,7 @@ decision to state in the PR, not a detail.
 AGENTS.md's "Validating a change" table names the narrowest check per file; the part
 worth knowing while working here is what those checks cannot see.
 
-- `pnpm test` never renders the App Router tree and never starts a server. It covers the
+- `pnpm test` never renders the App Router tree and never starts a server. It covers a
   handler, the proxy's exported matcher and function, and synchronous components.
 - `pnpm typecheck` does not resolve `"use client"`, the `server-only` marker, or the
   export shape a page or route file must have.

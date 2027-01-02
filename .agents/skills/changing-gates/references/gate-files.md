@@ -213,23 +213,22 @@ Traps that have cost time here:
   `next/app`. `no-restricted-imports` matches this specifier text through the `ignore`
   package rather than resolving it, and `ignore` treats a leading `./` as a different
   string from a leading `../` — so `./../server` is invisible to `../**/server` even
-  though it resolves to the same module. Every `ZONE` entry and `AI_LAYER_PRIVATE`
-  therefore carries a `./../**` twin of each `../**` pattern; a bare specifier still
-  cannot start with `./..`, so the twin is exactly as safe as the pattern it doubles.
+  though it resolves to the same module. Every `ZONE` entry therefore carries a
+  `./../**` twin of each `../**` pattern; a bare specifier still cannot start with
+  `./..`, so the twin is exactly as safe as the pattern it doubles.
 - The `@/*` alias `tsconfig.json` declares is a third spelling of the same module, and
   it needs no anchor: no bare package name can start with `@/`, since an empty scope is
   not legal. It still needs its own entry — a zone left without an `@/` twin is a
   boundary the alias walks straight through — which is why `zonePatterns()` generates
-  all six forms per zone and `AI_LAYER_PRIVATE` carries an `!@/ai/index` exemption of
-  its own. A resolver added later (a bundler, a test runner) reads neither `paths` nor
-  this config, and has to be told about the alias separately, the way
-  `vitest.config.ts`'s `resolve.alias` is.
-- A `group` accepts `!` negations, and the **last matching entry wins**. That is how
-  `AI_LAYER_PRIVATE` states the AI layer's surface as an allow-list —
-  `["../**/ai/**", "./../**/ai/**", "!../**/ai/index", "!./../**/ai/index"]` — rather
-  than a deny-list naming each private module, which would go stale the next time
-  something lands under `src/ai/`. Both patterns must come before both negations, since
-  the `./../` twin needs its own exemption too.
+  all six forms per zone. A resolver added later (a bundler, a test runner) reads
+  neither `paths` nor this config, and has to be told about the alias separately, the
+  way `vitest.config.ts`'s `resolve.alias` is.
+- A `group` accepts `!` negations, and the **last matching entry wins**. That is how to
+  state a zone's surface as an allow-list — every module of the zone, then a negation
+  for the one it publishes — rather than a deny-list naming each private module, which
+  would go stale the next time something lands in the zone. Every pattern must come
+  before every negation, since the `./../` twin and the `@/` form each need their own
+  exemption too.
 - `eslintConfigPrettier` must stay the last element of the exported array. Anywhere else
   it stops turning off the stylistic rules that would fight Prettier, and the two gates
   then disagree about the same file.
@@ -238,15 +237,13 @@ Traps that have cost time here:
   framework rules on `scripts/**` and `tests/**`.
 - The named blocks are the map: `src/shared-syntax`, `src/size-budget`,
   `public-api/explicit-surface`,
-  `boundaries/core-is-framework-free-and-imports-no-zone`,
-  `boundaries/ai-imports-only-core`, `boundaries/port-does-not-know-its-adapters`,
-  `boundaries/i18n-is-a-leaf`, `boundaries/app-reaches-the-ai-layer-through-src-ai`,
-  `boundaries/server-reaches-ai-through-src-ai-and-never-app`,
+  `boundaries/core-is-framework-free-and-imports-no-zone`, `boundaries/i18n-is-a-leaf`,
+  `boundaries/server-never-names-app-or-components`,
   `boundaries/components-import-only-core-and-i18n`,
   `boundaries/private-trees-are-not-importable`, `automation/node-scripts`,
-  `tests/vitest-rules`, `tests/relaxations`. Seven of the `boundaries/*` blocks are one
+  `tests/vitest-rules`, `tests/relaxations`. Four of the `boundaries/*` blocks are one
   import order written per zone, so they match disjoint file sets by construction; the
-  eighth protects private trees from `tests/` and `scripts/`. Name a new block the same
+  fifth protects private trees from `tests/` and `scripts/`. Name a new block the same
   way — the name is what a reader, and ESLint's own config inspector, has to identify it
   by.
 - `tests/boundaries.test.ts` asserts those same edges from the module graph, and it pins

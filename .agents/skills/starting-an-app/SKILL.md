@@ -2,23 +2,21 @@
 name: starting-an-app
 description: >
   Covers turning this template into a new application: the copy-and-rename procedure
-  driven by tests/placeholders.test.ts, what a new project keeps untouched, removing the
-  AI layer whole under tests/ai-layer-removal.test.ts, whether to keep both locales or
-  drop one, and settling the design direction before the first screen. Use when starting
-  an app from this repository, replacing the package name, the app's display name or the
-  repository slug, deleting src/ai/, dropping a locale from src/i18n/locales.ts and
-  messages/, or replacing the stock shadcn/ui tokens.
+  driven by tests/placeholders.test.ts, what a new project keeps untouched, whether to
+  keep both locales or drop one, and settling the design direction before the first
+  screen. Use when starting an app from this repository, replacing the package name, the
+  app's display name or the repository slug, dropping a locale from src/i18n/locales.ts
+  and messages/, or replacing the stock shadcn/ui tokens.
 ---
 
 # Starting an App
 
 **Owns:** turning this repository into a new application — the rename, what the new app
-keeps, removing the AI layer whole, the locale decision, and when the design direction
-gets settled. **Does not own:** how a skill is authored or linked (`authoring-skills`);
-the README's own prose; what a gate file may contain (`changing-gates`); working inside
-the App Router tree (`building-app-routes`); the port, its adapters, and swapping one
-provider for another (`integrating-llm`); what a settled direction contains and how the
-tokens are edited (`designing-ui`).
+keeps, the locale decision, and when the design direction gets settled. **Does not
+own:** how a skill is authored or linked (`authoring-skills`); the README's own prose;
+what a gate file may contain (`changing-gates`); working inside the App Router tree
+(`building-app-routes`); what a settled direction contains and how the tokens are edited
+(`designing-ui`).
 
 There is deliberately no bootstrap script. The one this repository used to ship was
 profile-driven machinery that rewrote the tree and then deleted itself, so the only
@@ -32,17 +30,15 @@ reintroduce a script, a profile, or a self-deleting block.
    template's identity.
 2. **Human:** settle purpose, users, core actions and non-goals. **Agent:** fill the
    product document and remove its settled marker and inventory row.
-3. **Human:** decide whether the app keeps the AI layer. **Agent:** keep it or follow
-   the whole-layer removal procedure before app-specific server modules grow around it.
-4. **Human:** choose the locales. **Agent:** follow the locale checklist and its checks.
-5. **Agent:** research the design options. **Human:** choose the direction before the
+3. **Human:** choose the locales. **Agent:** follow the locale checklist and its checks.
+4. **Agent:** research the design options. **Human:** choose the direction before the
    first app screen. **Agent:** settle the lock and tokens and run their checks.
-6. **Agent:** run `pnpm check:source` on the resulting application. Each procedure names
+5. **Agent:** run `pnpm check:source` on the resulting application. Each procedure names
    the narrower checks to run during its own step.
-7. Enable the new repository's settings and apply `pnpm repo:ruleset` as soon as the
+6. Enable the new repository's settings and apply `pnpm repo:ruleset` as soon as the
    repository exists, before its first PR merges. For a private repository, settle the
    feature and replacement-gate decision below first.
-8. **Agent:** when the app is about to be released for the first time, restore the
+7. **Agent:** when the app is about to be released for the first time, restore the
    dependency cooldown ("Before the first release" below).
 
 ## The GitHub settings
@@ -65,9 +61,8 @@ the product and design rows for their later steps.
 ## The product
 
 Fill the product document immediately after the rename (AGENTS.md's "Where to write
-what" says where it is), and rewrite the architecture document as the app stops being
-the template's demo. AGENTS.md itself needs no edit: it holds what is true of every app
-on this stack. Remove the product marker's row from `EXPECTED_INVENTORY` and rerun
+what" says where it is). AGENTS.md itself needs no edit: it holds what is true of every
+app on this stack. Remove the product marker's row from `EXPECTED_INVENTORY` and rerun
 `tests/placeholders.test.ts`; keep the marker in `PLACEHOLDERS` so it cannot return
 unnoticed. Non-goals change only by human decision.
 
@@ -75,12 +70,6 @@ unnoticed. Non-goals change only by human decision.
 
 The [foundation checklist](references/rename.md#what-the-new-app-keeps) names the
 repository machinery that survives the rename.
-
-## Removing the AI layer
-
-Follow [the removal procedure](references/removing-ai.md). Read and run
-`tests/ai-layer-removal.test.ts` before deleting anything; it supplies the exact removed
-and edited paths while the layer is still present.
 
 ## The locale decision
 
