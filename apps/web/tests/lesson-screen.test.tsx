@@ -6,6 +6,7 @@ import {
   renderHook,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -21,10 +22,13 @@ import { sampleLesson } from "./sample-lesson";
 
 const en = MESSAGES.en.Lesson;
 
-function open(lesson: LessonJson = sampleLesson(), locale: Locale = "en"): void {
+function open(
+  lesson: LessonJson = sampleLesson(),
+  { locale = "en", nextTheme }: { locale?: Locale; nextTheme?: string } = {},
+): void {
   render(
     <NextIntlClientProvider locale={locale} messages={MESSAGES[locale]}>
-      <Lesson lesson={lesson} />
+      <Lesson lesson={lesson} nextTheme={nextTheme} />
     </NextIntlClientProvider>,
   );
 }
@@ -123,7 +127,7 @@ describe("a lesson", () => {
   });
 
   it.each(LOCALES)("names its progress bar and its way out in %s", (locale) => {
-    open(sampleLesson(), locale);
+    open(sampleLesson(), { locale });
     const { progress, close } = MESSAGES[locale].Lesson;
 
     const bar = screen.getByRole("progressbar", { name: progress });
@@ -140,6 +144,130 @@ describe("a lesson", () => {
     goOn();
 
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "2");
+  });
+});
+
+describe("a question", () => {
+  // jsdom loads no stylesheet, and this utility is what keeps the room of a control
+  // that is not there yet.
+  beforeEach(() => {
+    const style = document.createElement("style");
+    style.textContent = ".invisible { visibility: hidden }";
+    document.head.append(style);
+    return () => {
+      style.remove();
+    };
+  });
+
+  function openQuestion(id: string, options?: { nextTheme?: string }): void {
+    window.history.replaceState(null, "", `#${id}`);
+    open(sampleLesson(), options);
+  }
+
+  function pick(name: RegExp): void {
+    fireEvent.click(screen.getByRole("radio", { name }));
+  }
+
+  function othersButton(): HTMLElement {
+    return screen.getByRole("button", { name: en.otherReasons });
+  }
+
+  it("has its situation above it and its options in one group named by it", () => {
+    openQuestion("quiz-1");
+
+    expect(screen.getByText("The situation of quiz-1.")).toBeVisible();
+    expect(
+      screen.getByRole("radiogroup", { name: "The question of quiz-1?" }),
+    ).toBeVisible();
+    expect(screen.getAllByRole("radio")).toHaveLength(3);
+    expect(screen.queryByText(/The reason/)).not.toBeInTheDocument();
+  });
+
+  it("answers a pick with its reason and leaves the others to pick", () => {
+    openQuestion("quiz-1");
+
+    pick(/first/);
+
+    expect(screen.getByText("The reason of the first option.")).toBeVisible();
+    expect(screen.queryByText("The reason of the second option.")).toBeNull();
+    expect(screen.queryByRole("button", { name: en.next })).toBeNull();
+    for (const option of screen.getAllByRole("radio")) {
+      expect(option).toBeEnabled();
+    }
+  });
+
+  it("goes on once the answer is picked, in room that was there before", () => {
+    openQuestion("quiz-1");
+    const before = screen.getAllByText(en.next);
+
+    pick(/second/);
+
+    expect(before).toContain(screen.getByRole("button", { name: en.next }));
+    goOn();
+    expect(heading()).toHaveTextContent("The question of quiz-2?");
+  });
+
+  it("opens the reasons of the options nobody picked, and closes them", () => {
+    openQuestion("quiz-1");
+    pick(/second/);
+
+    fireEvent.click(othersButton());
+    expect(screen.getAllByText(/^The reason of/)).toHaveLength(3);
+    expect(othersButton()).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.click(othersButton());
+    expect(screen.getAllByText(/^The reason of/)).toHaveLength(1);
+  });
+
+  it("offers no other reasons when every option was picked", () => {
+    openQuestion("quiz-1");
+
+    pick(/first/);
+    pick(/third/);
+    pick(/second/);
+
+    expect(screen.queryByRole("button", { name: en.otherReasons })).toBeNull();
+    expect(screen.getByRole("button", { name: en.next })).toBeEnabled();
+  });
+
+  it("keeps what was picked when the reader comes back to it", async () => {
+    openQuestion("quiz-1");
+    pick(/second/);
+    goOn();
+
+    act(() => {
+      window.history.back();
+    });
+
+    await waitFor(() => {
+      expect(heading()).toHaveTextContent("The question of quiz-1?");
+    });
+    expect(screen.getByRole("radio", { name: /second/ })).toBeChecked();
+  });
+
+  it("ends a lesson of practice questions with the next theme", () => {
+    openQuestion("practice-2", { nextTheme: "cache-invalidation" });
+    expect(screen.queryByRole("link", { name: en.nextTheme })).toBeNull();
+
+    pick(/second/);
+
+    expect(screen.getByRole("link", { name: en.nextTheme })).toHaveAttribute(
+      "href",
+      "/en/themes/cache-invalidation",
+    );
+    expect(screen.queryByRole("button", { name: en.next })).toBeNull();
+  });
+
+  it("ends the last lesson there is with the way to the top", () => {
+    openQuestion("practice-2");
+
+    pick(/second/);
+
+    const main = screen.getByRole("main");
+    expect(within(main).getByRole("link", { name: en.close })).toHaveAttribute(
+      "href",
+      "/en",
+    );
   });
 });
 

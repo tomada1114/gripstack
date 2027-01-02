@@ -333,6 +333,19 @@ describe("the exported site, served as static files", () => {
       expect(text).toContain(MESSAGES[locale].Lesson.lectureText);
     });
 
+    it("holds every question with its options, and no reason yet", () => {
+      const text = visibleText(document);
+
+      for (const { situation, question, options } of lesson.quiz) {
+        expect(text).toContain(plain(situation));
+        expect(text).toContain(plain(question));
+        for (const option of options) {
+          expect(text).toContain(plain(option.text));
+          expect(text).not.toContain(plain(option.reason));
+        }
+      }
+    });
+
     it("names the other themes of the same change", async () => {
       const list = parseThemeList(
         await (await get(contentPaths.themeList(locale))).json(),

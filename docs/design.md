@@ -78,7 +78,9 @@ faint behind the heading and the figure, so they never cross text.
   one has a blue edge and a pale blue fill, never a full blue fill. Two short options of
   one decision may share a row.
 - **Reason of a question's option:** opens inside the option's frame. The answer turns
-  green, with a check.
+  green, with a check. Under the options are the main button and, as a link with `+` or
+  `−`, the reasons of the options that were not picked. Both take their room from the
+  start and appear with the answer.
 - **Cleared panel:** a pale green ground, `クリア` large, the run it passed on, the
   explanation, and the other options' reasons behind a disclosure that starts closed.
 - **Code:** rows that read as one sheet.

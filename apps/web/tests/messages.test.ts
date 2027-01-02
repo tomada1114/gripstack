@@ -306,6 +306,8 @@ const MESSAGE_KEYS = [
   "Lesson.close",
   "Lesson.progress",
   "Lesson.next",
+  "Lesson.nextTheme",
+  "Lesson.otherReasons",
   "Lesson.preparingStep",
   "Lesson.lectureText",
   "Lesson.otherThemes",
