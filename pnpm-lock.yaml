@@ -309,6 +309,12 @@ importers:
 
   packages/contract: {}
 
+  packages/player:
+    dependencies:
+      '@gripstack/contract':
+        specifier: workspace:*
+        version: link:../contract
+
 packages:
 
   '@adobe/css-tools@4.5.0':

@@ -26,6 +26,14 @@ const HOST =
   /^(?:(?:next|react)(?:-[\w-]+)?|@next|server-only|client-only|wrangler|@cloudflare)(?:\/|$)|^cloudflare:/;
 
 /**
+ * The projects whose source may import only what is listed, a library and a module of
+ * Node included. A project that is not here may use any package and any library.
+ *
+ * @type {Readonly<Partial<Record<string, readonly string[]>>>}
+ */
+const ONLY = { "packages/player": ["@gripstack/contract"] };
+
+/**
  * A file or an import target inside one project of the workspace.
  *
  * @typedef {object} Place
@@ -78,11 +86,27 @@ function resolve(file, from, specifier) {
 }
 
 /**
+ * Whether a project's source imports more than {@link ONLY} leaves it.
+ *
+ * @param {Place} from
+ * @param {string} specifier - A module outside the project.
+ * @returns {boolean}
+ */
+function exceedsOnly(from, specifier) {
+  const allowed = ONLY[from.project];
+  return (
+    allowed !== undefined &&
+    from.inside.startsWith("src/") &&
+    !allowed.includes(specifier)
+  );
+}
+
+/**
  * The border an import crosses, if any.
  *
  * @param {string} file - The importing file, relative to the repository root, with `/`.
  * @param {string} specifier - The module as written.
- * @returns {"host" | "application" | "private" | "outwards" | undefined}
+ * @returns {"host" | "application" | "private" | "outwards" | "dependency" | undefined}
  */
 function crossedBorder(file, specifier) {
   const from = placeOf(file);
@@ -91,9 +115,10 @@ function crossedBorder(file, specifier) {
   }
   const target = resolve(file, from, specifier);
   if (target === undefined) {
-    return from.project.startsWith("packages/") && HOST.test(specifier)
-      ? "host"
-      : undefined;
+    if (from.project.startsWith("packages/") && HOST.test(specifier)) {
+      return "host";
+    }
+    return exceedsOnly(from, specifier) ? "dependency" : undefined;
   }
 
   const to = placeOf(target);
@@ -108,7 +133,10 @@ function crossedBorder(file, specifier) {
   if (to.project.startsWith("apps/")) {
     return "application";
   }
-  return specifier.startsWith(SCOPE) && to.inside === "" ? undefined : "private";
+  if (!specifier.startsWith(SCOPE) || to.inside !== "") {
+    return "private";
+  }
+  return exceedsOnly(from, specifier) ? "dependency" : undefined;
 }
 
 /**
@@ -136,6 +164,8 @@ export const workspaceBoundaries = {
         "Nothing imports an application: `{{specifier}}` is one. Move what is shared into a package. See the `structuring-packages` skill.",
       private:
         "`{{specifier}}` is private to another part of the repository. Import a package by its name alone, `@gripstack/<package>`, and publish what is missing there. See the `structuring-packages` skill.",
+      dependency:
+        "This package is shared as it is by every client and may import only what `ONLY` in scripts/lib/workspace-boundaries.mjs names for it, which leaves out `{{specifier}}`. See the `structuring-packages` skill.",
       outwards:
         "Imports point inwards, entities ← use-cases ← controllers, presenters and gateways, and `{{specifier}}` points outwards. Define an interface in the inner layer and hand the implementation in. See the `structuring-packages` skill.",
     },
