@@ -191,7 +191,7 @@ to the right of the rest.
   reasons.
 - The main button is off until every decision has a pick.
 - **Running** shows the results one test after another, about 0.4 s apart. With reduced
-  motion they appear together.
+  motion they appear together. A run goes on to its end while another step is open.
 - **From the second failed run on**, each failed test shows its reason under its name.
   Changing a pick keeps the last result until the next run.
 - **Cleared** replaces the heading, the decisions and the main button with the

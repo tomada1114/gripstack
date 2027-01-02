@@ -7,9 +7,12 @@ import { Decision } from "@/components/decision";
 import { ChallengeTests } from "@/components/lesson/challenge-tests";
 import { LessonText } from "@/components/lesson-text";
 import { Button } from "@/components/ui/button";
+import type { RunView } from "@/core/run-playback";
 
 interface ChallengeProps {
   readonly step: ChallengeStep;
+  /** What shows of the last run by now. */
+  readonly run: RunView;
   readonly headingRef: Ref<HTMLHeadingElement> | undefined;
   /** What opens the reasons of the options that fail. */
   readonly otherReasonsLabel: string;
@@ -30,6 +33,7 @@ interface ChallengeProps {
  */
 export function Challenge({
   step,
+  run,
   headingRef,
   otherReasonsLabel,
   onDecide,
@@ -39,12 +43,13 @@ export function Challenge({
   children,
 }: ChallengeProps): ReactElement {
   const t = useTranslations("Challenge");
-  const { challenge, picks, recording, waiting, cleared, runs } = step;
-  const isRunning = waiting && recording.status !== "failed";
+  const { challenge, picks, recording, waiting, runs } = step;
+  const isLoading = waiting && recording.status !== "failed";
+  const isRunning = isLoading || run.isRunning;
 
   return (
     <div className="grid gap-5 wide:grid-cols-2 wide:items-start wide:gap-x-14">
-      {cleared ? (
+      {run.isCleared ? (
         <ClearedPanel
           title={t("cleared")}
           headingRef={headingRef}
@@ -60,6 +65,7 @@ export function Challenge({
               }))
               .filter(({ texts }) => texts.length > 0),
           )}
+          arriving={run.isArriving}
         >
           {children}
           <Button type="button" variant="outline" size="sm" onClick={onSolveAgain}>
@@ -92,17 +98,17 @@ export function Challenge({
           <Button
             type="button"
             className="w-full aria-disabled:opacity-50"
-            disabled={!waiting && !canRun(step)}
+            disabled={!isRunning && !waiting && !canRun(step)}
             // Not `disabled`, which would take the focus from the button just pressed.
             aria-disabled={isRunning}
-            onClick={onRun}
+            onClick={isRunning ? undefined : onRun}
           >
             {isRunning ? t("running") : t("run")}
           </Button>
         </div>
       )}
       <div className="wide:sticky wide:top-20">
-        <ChallengeTests step={step} isRunning={isRunning} onRetry={onRetry} />
+        <ChallengeTests step={step} run={run} isLoading={isLoading} onRetry={onRetry} />
       </div>
     </div>
   );

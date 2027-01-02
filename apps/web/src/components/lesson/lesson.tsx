@@ -10,17 +10,25 @@ import { Challenge } from "@/components/lesson/challenge";
 import { Question } from "@/components/lesson/question";
 import { Slide } from "@/components/lesson/slide";
 import { useLesson } from "@/components/lesson/use-lesson";
+import { useRunPlayback } from "@/components/lesson/use-run-playback";
 import { LessonHeader } from "@/components/lesson-header";
 import { cn } from "@/components/lib/utils";
 import { NextButton, NextLink } from "@/components/next-button";
 import { partSizes, stepId } from "@/core/lesson-steps";
+import type { RunView } from "@/core/run-playback";
 
-/** What the lights behind say of a step: only running the tests changes them. */
-function moodOf(step: LessonStep): Mood {
-  if (step.kind !== "challenge" || step.runs === 0) {
+/**
+ * What the lights behind say of a step. Only a run of the tests changes them, as its
+ * last result lands: until then they say what the run before it came to.
+ */
+function moodOf(step: LessonStep, run: RunView | undefined): Mood {
+  if (step.kind !== "challenge" || run === undefined) {
     return "rest";
   }
-  return step.cleared ? "cleared" : "failed";
+  if (run.isOver) {
+    return step.cleared ? "cleared" : "failed";
+  }
+  return step.runs > 1 ? "failed" : "rest";
 }
 
 interface LessonProps {
@@ -42,8 +50,11 @@ export function Lesson({ lesson, nextTheme }: LessonProps): ReactElement {
     useLesson(lesson);
   const heading = useRef<HTMLHeadingElement>(null);
 
-  const mood = moodOf(currentStep(state));
-  const isCleared = mood === "cleared";
+  const playback = useRunPlayback(
+    state.steps.find((step) => step.kind === "challenge"),
+  );
+  const open = currentStep(state);
+  const isCleared = open.kind === "challenge" && playback?.isCleared === true;
 
   // The button that was pressed is gone, so the focus goes to the new heading, which a
   // screen reader then reads. On arrival it stays where the browser puts it.
@@ -68,7 +79,7 @@ export function Lesson({ lesson, nextTheme }: LessonProps): ReactElement {
   function draw(
     step: LessonStep,
     headingRef: Ref<HTMLHeadingElement> | undefined,
-  ): ReactElement {
+  ): ReactElement | null {
     switch (step.kind) {
       case "slide":
         return (
@@ -88,9 +99,10 @@ export function Lesson({ lesson, nextTheme }: LessonProps): ReactElement {
           </Question>
         );
       case "challenge":
-        return (
+        return playback === undefined ? null : (
           <Challenge
             step={step}
+            run={playback}
             headingRef={headingRef}
             otherReasonsLabel={t("otherReasons")}
             onDecide={decide}
@@ -107,7 +119,7 @@ export function Lesson({ lesson, nextTheme }: LessonProps): ReactElement {
   return (
     // As high as the screen, so that what stands below the lesson starts out of sight.
     <div className="flex min-h-dvh flex-col">
-      <Backdrop mood={mood} />
+      <Backdrop mood={moodOf(open, playback)} />
       <LessonHeader
         closeLabel={t("close")}
         progressLabel={t("progress")}
