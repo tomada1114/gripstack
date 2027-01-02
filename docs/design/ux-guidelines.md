@@ -50,8 +50,10 @@ by its ID.
   and measured values are not shown.
   - Check: every recording has a source and its element is not empty; no component
     hard-codes an outcome; no test's text contains a time or a row count.
-- **FB-4**: After `テストを実行` the tests are in view, with the first one at the top.
-  - Check: at `390x844`, right after pressing, every test's name is in the viewport.
+- **FB-4**: After `テストを実行` every test's name is in view. Where the picks and the
+  tests do not fit together, the page scrolls the tests up as the run starts.
+  - Check: at `390x844` and at `320x640`, after a run with reasons, every test's name is
+    in the viewport.
 
 ## 3. Motion
 
@@ -83,7 +85,7 @@ by its ID.
     `leaderboard`, `\u2014`.
 - **WRD-2**: UI labels on `/ja/` pages are Japanese, except proper names and the English
   link. No decorative English and no written step number; the thin bar shows the step
-  (read out as `2 / 3`).
+  (read out as `2 / 9`).
   - Check: outside code and proper names, no step number and no all-capitals English
     label under `/ja/`.
 - **WRD-3**: Code in a lesson is at most 12 lines of at most 40 half-width characters,
@@ -170,8 +172,8 @@ by its ID.
     recording file per challenge.
 - **PERF-3**: The main button never moves under a finger. Room for the results is
   reserved while the tests run, and a reason that opens pushes only what is below it,
-  after the press ended.
-  - Check: from `pointerdown` until the last result appears, the button's coordinates
-    are equal.
+  after the press ended. The scroll of FB-4 is the one exception.
+  - Check: at `390x844` and `1440x900`, from `pointerdown` until the last result
+    appears, the button's coordinates are equal.
 - **PERF-5**: The background is one SVG and CSS. No `canvas` and no motion library.
   - Check: the build contains no motion library.

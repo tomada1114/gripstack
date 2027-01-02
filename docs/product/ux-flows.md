@@ -2,8 +2,8 @@
 
 What each screen contains, its states and its copy. The look is in
 [../design.md](../design.md), the rules every screen follows in
-[../design/ux-guidelines.md](../design/ux-guidelines.md), and a working mock of the
-challenge in [../design/mock/challenge.html](../design/mock/challenge.html).
+[../design/ux-guidelines.md](../design/ux-guidelines.md), and a working mock of a whole
+lesson in [../design/mock/lesson.html](../design/mock/lesson.html).
 
 Copy is quoted in both languages because its exact wording was decided; the prose around
 it is English.
@@ -51,7 +51,7 @@ Theme slugs are in [requirements.md](requirements.md) section 3.1.
   stored. Nothing else is added, and there is no light/dark switch: the operating
   system's setting decides.
 - **Lesson header:** `×` (to the top) and a thin progress bar in three parts (lecture,
-  quiz, finish), only. A part fills slide by slide or question by question.
+  quiz, finish), only. A part has one segment per slide or question.
 - **Footer:** `Gripstack`, `このサイトについて` / `About`, `プライバシー` / `Privacy`.
 
 ### 2.1 Language choice (`/`)
@@ -166,8 +166,9 @@ back button goes back one step; `×` leaves.
 
 ### 3.2 The challenge
 
-From top to bottom: the heading (what happened), one line of what to do, the tests, the
-decisions, the main button, the source line.
+In order: the heading (what happened), one line of what to do, the decisions, the main
+button, the tests, the source line. On a wide screen the tests and the source line stand
+to the right of the rest.
 
 | Element                      | Japanese                                                         | English                                                         |
 | ---------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------- |
@@ -184,11 +185,13 @@ decisions, the main button, the source line.
 - **Before the first run** the tests show the state the system is in now, without
   reasons.
 - The main button is off until every decision has a pick.
-- **Running** shows the results one test after another, about 0.45 s apart. With reduced
+- **Running** shows the results one test after another, about 0.4 s apart. With reduced
   motion they appear together.
 - **From the second failed run on**, each failed test shows its reason under its name.
   Changing a pick keeps the last result until the next run.
-- **Cleared** replaces the decisions with the explanation of why the design works.
+- **Cleared** replaces the heading, the decisions and the main button with the
+  explanation of why the design works. Under it, `ほかの選択肢の理由` opens the reasons
+  of the options that fail, for a reader who never saw them. The tests stay.
 - Opening the challenge again starts from run 1.
 
 ### 3.3 Lesson `slow-database` in full
