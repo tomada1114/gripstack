@@ -111,7 +111,8 @@ is solved. With the name in view, half the answer is given away.
 ### 3.1 The 28 themes
 
 Bold marks the first six. A theme sits under the change it mainly prepares for; the URL
-does not contain the change, so a theme can move.
+does not contain the change, so a theme can move. The site reads this list, with the
+English names, from `lessons/themes.yaml`.
 
 | No. | Change                             | Theme (slug)                                                       | Finish    |
 | --- | ---------------------------------- | ------------------------------------------------------------------ | --------- |

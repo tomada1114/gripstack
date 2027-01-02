@@ -1,0 +1,99 @@
+# Every theme, in the order the site lists them, under the change it prepares for. One
+# without a folder beside this file, or whose lesson is unfinished, shows as in preparation.
+changes:
+  - slug: growth
+    themes:
+      - slug: slow-database
+        ja: DB が重いとき、何から手を付けるか
+        en: Where to start when the database is slow
+      - slug: cache-invalidation
+        ja: キャッシュした値をいつ捨てるか
+        en: When to throw away a cached value
+      - slug: hosting-and-scaling
+        ja: どこで動かし、どう増やすか
+        en: Where to run it, and how to scale it
+      - slug: background-jobs
+        ja: 今すぐやるか、後でやるか
+        en: Do it now, or do it later
+      - slug: concurrent-updates
+        ja: 同じものを 2 人が同時に変えたら
+        en: When two people change the same thing at once
+      - slug: cost-control
+        ja: 費用をどこで抑えるか
+        en: Where to hold costs down
+  - slug: requirements
+    themes:
+      - slug: choosing-a-database
+        ja: どの種類の DB に置くか
+        en: Which kind of database to use
+      - slug: reference-or-copy
+        ja: ほかのテーブルの値を、参照するかコピーするか
+        en: Reference a value in another table, or copy it
+      - slug: modelling-state
+        ja: 進み具合や状態をどう表すか
+        en: How to represent progress and state
+      - slug: business-rules
+        ja: 業務のルールをどこに書くか（DDD）
+        en: Where to put business rules (DDD)
+      - slug: splitting-an-app
+        ja: 1 つのアプリのままか、分けるか
+        en: Keep one app, or split it
+      - slug: changing-an-api
+        ja: 使われている API をどう変えるか
+        en: How to change an API that is in use
+      - slug: changing-a-table
+        ja: 動いている DB のテーブルをどう変えるか
+        en: How to change a table in a live database
+  - slug: attacks
+    themes:
+      - slug: sessions
+        ja: ログイン中であることを、どこで覚えるか
+        en: Where to remember that someone is logged in
+      - slug: public-entrances
+        ja: 外からの入口を、どこで絞るか
+        en: Where to restrict access from outside
+  - slug: leaks
+    themes:
+      - slug: authorization
+        ja: だれに何を許すか
+        en: Who may do what
+      - slug: owning-login
+        ja: ログインを自分で持つか、任せるか
+        en: Build your own login, or hand it over
+      - slug: file-storage
+        ja: 画像やファイルをどこに置き、だれに見せるか
+        en: Where to keep files, and who can see them
+      - slug: production-data
+        ja: 本番のデータを、開発やログにどこまで渡すか
+        en: How much production data development and logs may have
+  - slug: outside
+    themes:
+      - slug: slow-dependencies
+        ja: 頼っている相手が遅い、落ちている
+        en: When a service you depend on is slow or down
+      - slug: wrapping-services
+        ja: 外部サービスを直接呼ぶか、間に 1 枚はさむか
+        en: Call an external service directly, or through a layer
+      - slug: account-deletion
+        ja: 「消してほしい」にどう応えるか（退会）
+        en: How to answer “please delete me” (account deletion)
+  - slug: failures
+    themes:
+      - slug: transaction-scope
+        ja: どこまでを「全部成功か、全部なし」にするか
+        en: How much has to succeed or fail as one
+      - slug: duplicate-requests
+        ja: 同じ依頼が 2 回届いたら
+        en: When the same request arrives twice
+      - slug: releasing
+        ja: 新しいバージョンをどう出すか
+        en: How to release a new version
+      - slug: production-access
+        ja: 本番を、だれがどう触れるようにするか
+        en: Who may touch production, and how
+      - slug: monitoring
+        ja: 何が起きたら、だれに知らせるか（監視）
+        en: What to alert on, and whom to tell (monitoring)
+      - slug: backups
+        ja: どこまで戻せるようにするか（バックアップ）
+        en: How far back you can restore (backups)

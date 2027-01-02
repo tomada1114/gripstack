@@ -17,6 +17,25 @@ function words(count: number): string {
   return Array.from({ length: count }, () => "word").join(" ");
 }
 
+describe("markup in a text", () => {
+  it.each([
+    ["a tag", "a <b>b</b>", "<b>"],
+    ["bold", "a **b**", "**"],
+    ["a link", "[a](https://example.com)", "]("],
+    ["an open code span", "a `b", "a backtick without its partner"],
+  ])("is refused for %s", (_, en, found) => {
+    expect(check({ ja: "あ", en })).toStrictEqual([
+      { rule: "text-markup", at: "here (en)", found },
+    ]);
+  });
+
+  it("is allowed inside code, as is a comparison in prose", () => {
+    expect(check({ ja: "`<b>` は 1 < 2", en: "`a **b**` is 1 < 2 > 0" })).toStrictEqual(
+      [],
+    );
+  });
+});
+
 describe("the ceiling of a text", () => {
   it.each([
     ["slide", 80, 40],

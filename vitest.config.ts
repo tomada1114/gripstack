@@ -20,6 +20,8 @@ const fixtures = "tests/fixtures/**";
 // their cost scales with the repository rather than with what they import, which
 // is exactly the case the short unit budget is not meant to cover.
 const automationTests = [
+  "packages/content/tests/content-build.test.ts",
+  "packages/content/tests/lesson-files.test.ts",
   "tests/apply-ruleset.test.ts",
   "tests/boundaries.test.ts",
   "tests/check-agents.test.ts",

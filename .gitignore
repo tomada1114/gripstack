@@ -5,6 +5,8 @@ node_modules/
 dist/
 .next/
 out/
+# Written by `pnpm content:build` from lessons/
+apps/web/public/content/
 
 # Test and coverage output
 coverage/

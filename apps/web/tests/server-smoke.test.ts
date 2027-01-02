@@ -3,6 +3,7 @@ import { existsSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { contentPaths, parseThemeList } from "@gripstack/contract";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { createExportServer } from "../../../scripts/serve-export.mjs";
@@ -23,6 +24,9 @@ import { MESSAGES } from "../src/i18n/messages";
 /** The application's directory, whose `out/` is what gets served. */
 const webRoot = fileURLToPath(new URL("..", import.meta.url));
 
+/** The repository, which holds the lessons and the packages the site is built from. */
+const repositoryRoot = path.join(webRoot, "../..");
+
 /** The exported site. */
 const exportDirectory = path.join(webRoot, "out");
 
@@ -35,11 +39,19 @@ const exportDirectory = path.join(webRoot, "out");
  * nothing under any of them, so a source newer than the export means the export
  * is not of that source.
  */
-const BUILD_INPUTS = ["src", "messages", "next.config.ts", "postcss.config.mjs"];
+const BUILD_INPUTS = [
+  "apps/web/src",
+  "apps/web/messages",
+  "apps/web/next.config.ts",
+  "apps/web/postcss.config.mjs",
+  "lessons",
+  "packages/content/src",
+  "packages/contract/src",
+];
 
-/** The most recent modification time anywhere under a path relative to the application. */
+/** The most recent modification time anywhere under a path relative to the repository. */
 function newestMtimeMs(target: string): number {
-  const absolute = path.join(webRoot, target);
+  const absolute = path.join(repositoryRoot, target);
   const root = statSync(absolute);
   if (!root.isDirectory()) {
     return root.mtimeMs;
@@ -229,6 +241,17 @@ describe("the exported site, served as static files", () => {
     // for a utility it never scanned, and a `.p-8` with an empty body would
     // mean the theme behind the utility is gone.
     await expect(stylesheet.text()).resolves.toMatch(/\.p-8\s*\{[^}]*padding:/u);
+  });
+
+  it.each(LOCALES)("serves the theme list of %s as JSON", async (locale) => {
+    const response = await get(contentPaths.themeList(locale));
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toContain("application/json");
+    expect(parseThemeList(await response.json())).toMatchObject({
+      ok: true,
+      value: { language: locale },
+    });
   });
 
   it.each(["/nope", "/nope/", ...LOCALES.map((locale) => `/${locale}/nope/`)])(

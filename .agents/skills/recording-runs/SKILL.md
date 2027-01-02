@@ -23,6 +23,10 @@ that promise.
 
 - **Run the real product**, never a model of it: PostgreSQL, an HTTP server, a process
   that is really killed.
+- **The lesson says what to run.** `readChallenge(folder)` of `@gripstack/content` reads
+  the tests, the decisions and the code each option runs (`run` in `lesson.yaml`). It
+  needs nothing else of the lesson to exist, so a challenge is recorded before its texts
+  are written. `createRecording` checks the result by the build's own rules.
 - **Run every combination** of the options against every test, the absurd ones too. The
   answer in `lesson.yaml` is checked against the result, not the other way round.
 - **Inside a test, enumerate; do not sample.** Two buyers have a finite number of
