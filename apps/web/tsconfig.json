@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "paths": { "@/*": ["./src/*"] },
+    // Only until the smoke test and the root `scripts/` stop naming each other through
+    // one `..`: the files move here unedited first.
+    "rootDirs": [".", "../.."]
+  },
+  "include": ["src", "tests", "*.ts", "*.mts", "*.mjs"]
+}
