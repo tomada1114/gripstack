@@ -15,11 +15,14 @@ const nextConfig: NextConfig = {
   // instead of redirecting to the one without it.
   trailingSlash: true,
 
-  // `next dev` otherwise appends a block of its own to AGENTS.md on every
-  // start. AGENTS.md is this repository's hand-written source of truth for
-  // every agent, and a file a tool rewrites behind the author is not one a
-  // reviewer can read a diff of.
+  // `next dev` otherwise writes two blocks of its own into `apps/web/AGENTS.md`,
+  // and creates the file when it is missing. The root AGENTS.md is this
+  // repository's hand-written source of truth for every agent, and a file a tool
+  // rewrites behind the author is not one a reviewer can read a diff of.
+  // `agentUpgrade` also prints upgrade reminders to agents; Dependabot and the
+  // OSV scan hold that job here.
   agentRules: false,
+  experimental: { agentUpgrade: false },
 };
 
 export default withNextIntl(nextConfig);

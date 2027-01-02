@@ -257,7 +257,8 @@ Traps that have cost time here:
   value of any threshold, are `writing-tests`. What belongs here is that `extends: true`
   is what carries the shared `allowOnly`/restore/unstub settings into a project: a
   hand-written project object without it drops them silently.
-- `next.config.ts` is a gate as well as a build config: `agentRules: false` is what
-  stops `next dev` appending to AGENTS.md behind the author. Removing it makes a
-  hand-written source of truth a tool rewrites. `output: "export"` is what makes the
-  build refuse a page that needs the request.
+- `apps/web/next.config.ts` is a gate as well as a build config: `agentRules: false` and
+  `experimental.agentUpgrade: false` are what stop `next dev` writing an
+  `apps/web/AGENTS.md` behind the author, and each holds back a block of its own.
+  Removing either adds instructions nobody here wrote. `output: "export"` is what makes
+  the build refuse a page that needs the request.

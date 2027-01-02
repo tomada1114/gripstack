@@ -44,9 +44,10 @@ const automationTests = [
 ];
 
 // The one suite that needs `pnpm build`'s output on disk before it can run at
-// all: it serves the exported site in `apps/web/out/` and asserts over HTTP. That is
-// why it is its own project rather than another entry in `automationTests` — the
-// default run (`pnpm test`, `pnpm test:coverage`, and ci.yml's `test` job) has no build to serve, and a suite that quietly built
+// all: it serves the exported site in `apps/web/out/` and asserts over HTTP.
+// That is why it is its own project rather than another entry in
+// `automationTests` — the default run (`pnpm test`, `pnpm test:coverage`, and
+// ci.yml's `test` job) has no build to serve, and a suite that quietly built
 // one for itself would pay for a second build in every workflow. It refuses to
 // run against a missing or stale build instead, so the build stays the
 // caller's to do exactly once. `pnpm run test:smoke` is what runs it, from

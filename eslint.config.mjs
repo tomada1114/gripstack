@@ -257,9 +257,10 @@ export default defineConfig([
   //
   // AGENTS.md states one import order — `app` → `components` → `core`, with
   // `i18n` a leaf the page tree and the components read — and the three blocks
-  // below are that order inside `apps/web/`, written per zone as the zones each one may not name. The leaf
-  // property is an edge like any other: `src/i18n/` may read `src/core/` and
-  // nothing above it. `src/app/` is the top of the order, so it has no block.
+  // below are that order inside `apps/web/`, written per zone as the zones each
+  // one may not name. The leaf property is an edge like any other: `src/i18n/`
+  // may read `src/core/` and nothing above it. `src/app/` is the top of the
+  // order, so it has no block.
   // `tests/boundaries.test.ts` asserts the same shape from the module graph, so
   // deleting a block here still fails the suite.
   //
