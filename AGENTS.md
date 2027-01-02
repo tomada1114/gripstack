@@ -142,7 +142,7 @@ shows at start-up may hold names only.
 | `writing-tests`         | a test: its body, its file and project, a coverage floor, an `expectTypeOf` |
 | `building-app-routes`   | a page or a layout under `src/app/`, the static export, `next.config.ts`    |
 | `building-screens`      | the states a screen renders and its accessibility                           |
-| `designing-ui`          | styling, theme tokens, a shadcn/ui component, the design direction          |
+| `designing-ui`          | the design system: a token, a component, a lecture figure, any styling      |
 | `localizing-ui`         | a UI string, a catalog under `messages/`, a module under `src/i18n/`        |
 | `designing-errors`      | an error type or an `ERR_*` code                                            |
 | `running-the-app`       | evidence from a running server that no test asserts                         |
