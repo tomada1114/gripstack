@@ -1,63 +1,86 @@
 import type { RecordingSourceJson } from "@gripstack/contract";
 import type { ChallengeStep } from "@gripstack/player";
 import { useTranslations } from "next-intl";
-import { useRef, type ReactElement } from "react";
+import { useEffect, useRef, type ReactElement } from "react";
 
-import { type ListedTest, TestList } from "@/components/test-list";
+import { type ListedTest, TestList, type TestOutcome } from "@/components/test-list";
 import { Button } from "@/components/ui/button";
+import type { RunView } from "@/core/run-playback";
 
 interface ChallengeTestsProps {
   readonly step: ChallengeStep;
-  /** A run was asked for and its results are not there yet. */
-  readonly isRunning: boolean;
+  /** What shows of the last run by now. */
+  readonly run: RunView;
+  /** A run was asked for and waits for the recording. */
+  readonly isLoading: boolean;
   /** Fetch the recording once more. */
   readonly onRetry: () => void;
+}
+
+/** A test nobody knows the result of looks like one that is still running. */
+function outcomeOf(pass: boolean | null): TestOutcome {
+  if (pass === null) return "waiting";
+  return pass ? "passed" : "failed";
 }
 
 /** The tests of a challenge with their last results, and where those come from. */
 export function ChallengeTests({
   step,
-  isRunning,
+  run,
+  isLoading,
   onRetry,
 }: ChallengeTestsProps): ReactElement {
   const t = useTranslations("Challenge");
+  const list = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const { challenge, recording, tests, runs } = step;
   const isUnknown = tests.some(({ pass }) => pass === null);
+  const isBusy = isLoading || run.landed < tests.length;
+  const isPlaying = run.isLanding && !run.isCleared;
   const count = t("passing", {
     passed: tests.filter(({ pass }) => pass === true).length,
     total: tests.length,
   });
 
+  // On a phone the tests begin below the screen. They come up as a run starts, and
+  // once more when the reasons make them longer. What is in view already stays put.
+  useEffect(() => {
+    if (isBusy || isPlaying) {
+      list.current?.scrollIntoView({ block: "nearest" });
+    }
+  }, [isBusy, isPlaying]);
+
   function announcement(): string {
     if (recording.status === "failed") return t("loadFailed");
-    if (isRunning) return t("loading");
-    return runs > 0 ? count : "";
+    if (isLoading) return t("loading");
+    return run.isOver ? count : "";
   }
 
   function shownCount(): string {
-    if (isRunning) return t("running");
+    if (isBusy) return t("running");
     return isUnknown ? "" : count;
   }
 
   return (
     <TestList
       title={t("tests")}
+      ref={list}
       headingRef={heading}
       count={shownCount()}
       announcement={announcement()}
-      tests={tests.map(({ id, text, pass, reason }): ListedTest => ({
+      tests={tests.map(({ id, text, pass, reason }, index): ListedTest => ({
         id,
         name: text,
-        outcome: pass === null ? "waiting" : pass ? "passed" : "failed",
-        reason: reason ?? undefined,
+        outcome: index < run.landed ? outcomeOf(pass) : "waiting",
+        // They open together at the end, so that no name moves while results land.
+        reason: isBusy ? undefined : (reason ?? undefined),
       }))}
       words={{
-        waiting: isRunning ? t("running") : "",
+        waiting: isBusy ? t("running") : "",
         passed: challenge.pass,
         failed: challenge.fail,
       }}
-      landing={runs > 0}
+      landing={run.isLanding}
       notice={
         recording.status === "failed" ? (
           <>
@@ -75,12 +98,12 @@ export function ChallengeTests({
               {t("retry")}
             </Button>
           </>
-        ) : isRunning ? (
+        ) : isLoading ? (
           <p>{t("loading")}</p>
         ) : undefined
       }
     >
-      {runs === 1 && !step.cleared ? (
+      {runs === 1 && !step.cleared && !isBusy ? (
         <p className="rounded-control bg-muted px-3.5 py-2.5 text-support">
           {t("reasonsNext")}
         </p>

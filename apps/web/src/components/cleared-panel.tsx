@@ -3,6 +3,7 @@ import type { ReactElement, ReactNode, Ref } from "react";
 
 import { Burst } from "@/components/burst";
 import { DesignName, LessonText } from "@/components/lesson-text";
+import { cn } from "@/components/lib/utils";
 
 interface ClearedPanelProps {
   /** `クリア` */
@@ -18,6 +19,8 @@ interface ClearedPanelProps {
     readonly option: TextJson;
     readonly texts: readonly TextJson[];
   }[];
+  /** The challenge was cleared just now. Without it the panel stands there at once. */
+  readonly arriving: boolean;
   /** The main button, and what may stand beside it. */
   readonly children: ReactNode;
 }
@@ -30,11 +33,17 @@ export function ClearedPanel({
   explanation,
   reasonsLabel,
   reasons,
+  arriving,
   children,
 }: ClearedPanelProps): ReactElement {
   return (
-    <section className="cleared-rises relative grid gap-3.5 rounded-panel border-2 border-recording-success/40 bg-success-soft p-5 shadow-raised wide:p-7">
-      <Burst />
+    <section
+      className={cn(
+        "relative grid gap-3.5 rounded-panel border-2 border-recording-success/40 bg-success-soft p-5 shadow-raised wide:p-7",
+        arriving && "cleared-rises",
+      )}
+    >
+      {arriving ? <Burst /> : null}
       <h1
         ref={headingRef}
         tabIndex={-1}

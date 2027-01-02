@@ -262,6 +262,7 @@ describe("ClearedPanel", () => {
             texts: [words("It sorts them.")],
           },
         ]}
+        arriving={false}
       >
         <a href="/en/">Next theme</a>
       </ClearedPanel>,

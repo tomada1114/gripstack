@@ -18,6 +18,8 @@ export interface ListedTest {
 
 interface TestListProps {
   readonly title: string;
+  /** The whole list, for a screen that scrolls to it. */
+  readonly ref?: Ref<HTMLElement>;
   /** For a screen that moves the focus here when a control of the list goes away. */
   readonly headingRef?: Ref<HTMLHeadingElement>;
   /** How many passed, or that the run is in progress. */
@@ -57,6 +59,7 @@ const WORD = {
 /** The tests of a challenge, as continuous integration lists them. */
 export function TestList({
   title,
+  ref,
   headingRef,
   count,
   announcement,
@@ -69,7 +72,11 @@ export function TestList({
   const allPassed = tests.every(({ outcome }) => outcome === "passed");
 
   return (
-    <section className="grid gap-2.5">
+    // Scrolled to, it stops clear of the header that sticks to the top.
+    <section
+      ref={ref}
+      className="grid scroll-mt-16 scroll-mb-3 gap-2.5 wide:scroll-mt-20"
+    >
       <div className="flex items-baseline justify-between gap-3">
         <h2 ref={headingRef} tabIndex={-1} className="text-control">
           {title}
