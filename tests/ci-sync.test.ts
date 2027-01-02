@@ -36,6 +36,10 @@ const CI_ONLY_EXCEPTIONS = new Map<string, string>([
     "test",
     "ci.yml's `Run tests without coverage` step is the `matrix.os != 'ubuntu-latest'` half of a pair that keeps coverage collected exactly once when a second OS joins the matrix; the `ubuntu-latest` half runs `test:coverage`. `check:source` runs `test:coverage` too, which is this suite plus the coverage floors, so a local run is not missing a gate.",
   ],
+  [
+    "test:database",
+    "It needs a PostgreSQL server of the pinned version, which a checkout does not come with. ci.yml starts one as a service; locally it is run by whoever changes the recorder.",
+  ],
 ]);
 
 /** Read a named package script, rejecting an absent or non-string command. */
@@ -177,7 +181,7 @@ describe("check:source stays in sync with ci.yml", () => {
   });
 });
 
-describe("every vitest project runs in check:source", () => {
+describe("every vitest project runs in check:source, or in a documented CI step", () => {
   const projects = vitestConfig.test?.projects ?? [];
   const names = projects.map((project) => {
     if (
@@ -191,7 +195,7 @@ describe("every vitest project runs in check:source", () => {
     return project.test.name;
   });
   const reached = new Set(
-    checkSourceSteps()
+    [...checkSourceSteps(), ...CI_ONLY_EXCEPTIONS.keys()]
       .filter((name) => name.startsWith("test"))
       .flatMap((name) =>
         [...script(name).matchAll(/(?:^|\s)--project=([\w-]+)(?=\s|$)/g)].map(
@@ -205,6 +209,8 @@ describe("every vitest project runs in check:source", () => {
   });
 
   it.each(names)("runs %s through a positive project filter", (name) => {
-    expect(reached, `No check:source test script selects ${name}`).toContain(name);
+    expect(reached, `No test script of check:source or CI selects ${name}`).toContain(
+      name,
+    );
   });
 });

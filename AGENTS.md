@@ -41,6 +41,7 @@ pnpm test          # tests only; one file: pnpm exec vitest run apps/web/tests/<
 pnpm test:coverage # tests with the coverage floors enforced
 pnpm build         # exports the site to apps/web/out/; also type-checks the App Router entry points
 pnpm test:smoke    # serves apps/web/out/ from the last `pnpm build` and asserts over HTTP
+pnpm test:database # the recorder on a disposable PostgreSQL; CI runs it, no other script does
 pnpm agents:check  # skill links, skill contents, AGENTS.md size, document links, MCP pins
 pnpm hooks:verify  # is the pre-commit hook really installed; `pnpm hooks:install` repairs it
 pnpm clean         # remove build and tool caches; `pnpm clean:deep` also removes node_modules
@@ -85,6 +86,7 @@ Run the narrowest check that can fail while you work, then `pnpm check:quick`, a
 | An import that crosses a zone of the site                                  | `pnpm exec vitest run tests/boundaries.test.ts`                |
 | An import that crosses a layer or a package                                | `pnpm exec eslint <file>`                                      |
 | A page, layout or route under `apps/web/src/app/`, or any style            | `pnpm build && pnpm test:smoke`                                |
+| A gateway or a setup under `apps/recorder/src/`                            | `pnpm test:database`, with the server `recording-runs` names   |
 | A script under `scripts/`                                                  | `pnpm exec vitest run tests/<script>.test.ts`                  |
 | A workflow under `.github/workflows/`                                      | `pnpm exec vitest run tests/workflows.test.ts`                 |
 | A skill, this file, `docs/`, or an MCP server entry                        | `pnpm agents:check && pnpm test`                               |
@@ -94,8 +96,8 @@ A behavior change starts from a failing test: `developing-test-first`.
 
 ## Architecture
 
-A pnpm workspace: programs under `apps/`, what they share under `packages/`. The site is
-the only one so far; `structuring-packages` names the others.
+A pnpm workspace: programs under `apps/`, what they share under `packages/`.
+`structuring-packages` names the ones still to come.
 
 ```text
 apps/web/         # the site: Next.js, exported as static files
@@ -106,6 +108,7 @@ apps/web/         # the site: Next.js, exported as static files
 │   └── app/        # the Next.js App Router tree
 ├── messages/       # one JSON catalog per locale, shaped by en.json
 └── tests/          # the site's tests; none sits beside the source
+apps/recorder/    # runs a challenge on the real product; never deployed
 packages/         # what programs share; each publishes src/index.ts and has its tests/
 └── contract/       # the shapes of the published JSON, and the parser of each
 scripts/          # repository automation in .mjs; runs on plain Node
