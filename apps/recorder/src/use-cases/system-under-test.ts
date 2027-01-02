@@ -1,4 +1,4 @@
-import { type TestResult } from "../entities/test-result.ts";
+import { type TestResult } from "@gripstack/content";
 
 /** One pick, with the code that puts it into the system. */
 export interface PickedOption {
