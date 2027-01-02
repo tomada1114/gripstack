@@ -23,6 +23,8 @@
     "close": "Back to home",
     "progress": "Progress",
     "next": "Next",
+    "nextTheme": "Next theme",
+    "otherReasons": "Why not the other options",
     "preparingStep": "The rest is not ready yet",
     "lectureText": "Full lecture text",
     "otherThemes": "More themes: {change}",

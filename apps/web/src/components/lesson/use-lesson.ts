@@ -10,6 +10,8 @@ interface LessonControls {
   readonly moves: number;
   /** Go on to the next step, if the open one is done. */
   readonly goOn: () => void;
+  /** Pick an option of the open question. */
+  readonly pick: (option: string) => void;
 }
 
 /**
@@ -55,5 +57,9 @@ export function useLesson(lesson: LessonJson): LessonControls {
     setMoves((count) => count + 1);
   }
 
-  return { state, moves, goOn };
+  function pick(option: string): void {
+    dispatch({ type: "pick", option });
+  }
+
+  return { state, moves, goOn, pick };
 }

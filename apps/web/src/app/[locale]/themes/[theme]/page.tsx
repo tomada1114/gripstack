@@ -9,6 +9,7 @@ import { Lesson } from "@/components/lesson/lesson";
 import { OtherThemes } from "@/components/lesson/other-themes";
 
 import { isChange } from "../../../../core/changes";
+import { nextTheme } from "../../../../core/next-theme";
 import { LOCALES } from "../../../../i18n/locales";
 import { readLesson, readThemeList } from "../../../content";
 
@@ -58,16 +59,15 @@ export default function ThemePage({ params }: ThemePageProps): ReactElement {
   setRequestLocale(locale);
 
   const lesson = readLesson(locale, theme);
-  const change = readThemeList(locale).changes.find(
-    ({ slug }) => slug === lesson.change,
-  );
+  const themes = readThemeList(locale);
+  const change = themes.changes.find(({ slug }) => slug === lesson.change);
   const others = (change?.themes ?? []).filter(
     (other) => other.status !== "ready" || other.slug !== theme,
   );
 
   return (
     <>
-      <Lesson lesson={lesson} />
+      <Lesson lesson={lesson} nextTheme={nextTheme(themes, theme)} />
       <div className="border-t bg-background">
         <div className="mx-auto grid w-full max-w-page gap-12 px-4 py-12 wide:grid-cols-[7fr_5fr] wide:gap-14 wide:py-16">
           <LectureText slides={lesson.lecture} />

@@ -2,6 +2,7 @@ import { startLesson } from "@gripstack/player";
 import { describe, expect, it } from "vitest";
 
 import { isChange } from "../src/core/changes";
+import { nextTheme } from "../src/core/next-theme";
 import { partSizes, positionFrom, stepId } from "../src/core/lesson-steps";
 
 import { words } from "./lesson-texts";
@@ -47,6 +48,30 @@ describe("the steps of a lesson", () => {
     ["#no-such-step", 0],
   ])("are found from the address %j at %i", (hash, position) => {
     expect(positionFrom(["full-scan", "btree"], hash)).toBe(position);
+  });
+});
+
+describe("nextTheme", () => {
+  const list = {
+    language: "en",
+    changes: [
+      {
+        slug: "growth",
+        themes: [
+          { status: "ready", slug: "one", title: "One" },
+          { status: "preparing", title: "Later" },
+        ],
+      },
+      { slug: "attacks", themes: [{ status: "ready", slug: "two", title: "Two" }] },
+    ],
+  } as const;
+
+  it.each([
+    ["one", "two"],
+    ["two", undefined],
+    ["no-such-theme", undefined],
+  ])("is, after %s, the next one with a lesson: %s", (current, next) => {
+    expect(nextTheme(list, current)).toBe(next);
   });
 });
 

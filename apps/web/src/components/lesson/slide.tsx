@@ -1,18 +1,17 @@
 import type { SlideJson } from "@gripstack/contract";
-import type { ReactElement, Ref } from "react";
+import type { ReactElement, ReactNode, Ref } from "react";
 
 import { FigurePanel } from "@/components/figure-panel";
 import { SlideFigure } from "@/components/figures/slide-figure";
 import { LessonText } from "@/components/lesson-text";
-import { NextButton } from "@/components/next-button";
 
 interface SlideProps {
   /** The theme's slug. With the slide's ID it says which figure this is. */
   readonly theme: string;
   readonly slide: SlideJson;
   readonly headingRef: Ref<HTMLHeadingElement> | undefined;
-  readonly nextLabel: string;
-  readonly onNext: () => void;
+  /** The way on. */
+  readonly children: ReactNode;
 }
 
 /**
@@ -26,8 +25,7 @@ export function Slide({
   theme,
   slide,
   headingRef,
-  nextLabel,
-  onNext,
+  children,
 }: SlideProps): ReactElement {
   return (
     <div className="grid gap-3 wide:grid-cols-[5fr_7fr] wide:grid-rows-[1fr_auto_1fr] wide:gap-x-14 wide:gap-y-4.5">
@@ -42,9 +40,7 @@ export function Slide({
       <p className="text-muted-foreground">
         <LessonText text={slide.text} />
       </p>
-      <div>
-        <NextButton onClick={onNext}>{nextLabel}</NextButton>
-      </div>
+      <div>{children}</div>
     </div>
   );
 }

@@ -167,7 +167,7 @@ back button goes back one step; `×` leaves.
   can be opened.
 - The last screen's main button is `次のテーマ` / `Next theme`, and beside it, as a
   link, `あとで復習` / `Review later` when logged in. After the last ready theme it is
-  `テーマ名を隠して解く`.
+  `テーマ名を隠して解く`, and until that screen exists `トップへ戻る` / `Back to home`.
 
 ### 3.2 The challenge
 

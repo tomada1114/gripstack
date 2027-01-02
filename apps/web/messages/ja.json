@@ -23,6 +23,8 @@
     "close": "トップへ戻る",
     "progress": "進み具合",
     "next": "次へ",
+    "nextTheme": "次のテーマ",
+    "otherReasons": "ほかの選択肢の理由",
     "preparingStep": "ここから先は準備中です",
     "lectureText": "講義の全文",
     "otherThemes": "「{change}」のほかのテーマ",
