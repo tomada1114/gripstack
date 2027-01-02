@@ -27,7 +27,7 @@ again from the module graph by `tests/boundaries.test.ts`.
 ## The site is files
 
 `next.config.ts` sets `output: "export"`, so `pnpm build` renders every page once and
-writes it to `out/`. Nothing of Next.js runs when a reader opens a page: a lesson opens
+writes it to `out/`. No server code runs when a reader opens a page: a lesson opens
 while the API is down, and no page is rendered per request.
 
 - **A page cannot read the request.** `headers()`, `cookies()` and `searchParams` fail
