@@ -36,15 +36,43 @@ browser ── one domain ── Worker
   (<https://developers.cloudflare.com/workers/platform/limits/>, checked 2026-12-31).
   Recordings, pages and JSON in two languages count towards the files; the build reports
   how many it made.
-- **Not proven yet:** an exported Next.js site and the API in one Worker, with the
-  language prefixes, trailing slashes and the 404 page behaving. Try it before building
-  on it, and record the result here.
 - Split it when separate teams own the halves, when the API has to be released at its
   own pace, or when heavy work drags the API down.
 
 No load balancer: Workers do that job. No read replica: one database in Asia-Pacific, so
 a read after a write is always current. Add a replica when readers far away are measured
 to wait too long for their progress.
+
+### The configuration that works
+
+Observed with `wrangler dev` 4.177.0 and an export of Next.js 16.5.3 with next-intl
+4.17.5, 2027-01-02. Nothing was deployed, so check the same requests on the first
+preview.
+
+```jsonc
+"compatibility_date": "2026-12-31",
+"assets": {
+  "directory": "<the export's out/>",
+  "html_handling": "auto-trailing-slash", // the default
+  "not_found_handling": "404-page",
+  "run_worker_first": ["/api/*"]
+}
+```
+
+- **Set `trailingSlash: true` in `next.config.ts`.** The export is then `ja/index.html`,
+  and `/ja/` answers 200, as the navigation rule for language URLs requires. With
+  `false` it is `ja.html`, and `/ja/` answers 307 to `/ja`.
+- **Keep `run_worker_first`.** Without it, a browser that navigates to `/api/…`
+  (`Sec-Fetch-Mode: navigate`), as a login callback does, gets the HTML 404 page and the
+  API never runs. With it, the API code runs for `/api/*` only: a page, a file and a
+  missing path never reach it, and a missing path under `/api/` is the API's own
+  JSON 404. `/api` itself does not match the pattern.
+- A missing path answers the exported `404.html` with status 404, in every language.
+  That page cannot read the locale: `getLocale()` in `src/app/not-found.tsx` calls
+  `headers()` and fails the export.
+- Next.js adds the slash to a `<Link>`, but not to a canonical or `hreflang` URL. Write
+  those with it.
+- Each page is four files (`index.html` and three `.txt` payloads) in the file count.
 
 ## Environments
 
