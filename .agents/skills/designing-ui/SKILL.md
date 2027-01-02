@@ -111,8 +111,7 @@ arbitrary-value color.
 - Rewrite the copy's imports on the way in: `cn` from `@/components/lib/utils`, and
   `Slot` from `@radix-ui/react-slot` rather than the `radix-ui` umbrella, which pulls
   every Radix primitive in for one. Give the props an `interface` and the function an
-  explicit return type. `apps/web/src/components/ui/button.tsx` is the worked example,
-  and its header lists exactly that diff.
+  explicit return type. `apps/web/src/components/ui/button.tsx` is the worked example.
 - A copied component is ordinary source to edit, not a dependency to configure around.
   Restyle each copy to the design document on the way in: an untouched default carries
   the stock palette and radius.

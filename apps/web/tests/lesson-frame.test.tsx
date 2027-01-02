@@ -65,6 +65,16 @@ describe("CaseSwitch", () => {
 });
 
 describe("Backdrop", () => {
+  it.each(["rest", "failed", "cleared"] as const)("lights only %s", (mood) => {
+    const { container } = render(<Backdrop mood={mood} />);
+
+    const lit = [...container.querySelectorAll(".opacity-100 > i")];
+    expect(lit).toHaveLength(2);
+    for (const light of lit) {
+      expect(light.className).toContain(`from-glow-${mood}`);
+    }
+  });
+
   it("is decoration: nothing in it is read out or focused", () => {
     const { container } = render(<Backdrop mood="failed" />);
 

@@ -27,7 +27,15 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
+  }
+
+  .backdrop-drift {
     animation: backdrop-drift 22s ease-in-out infinite alternate;
+  }
+
+  .backdrop-light-lower > .backdrop-drift {
+    animation-duration: 27s;
+    animation-direction: alternate-reverse;
   }
 
   .backdrop-strands {
@@ -42,7 +50,13 @@
     stroke-width: 2.5;
     stroke-linecap: round;
     stroke-dasharray: 110 2890;
+    opacity: 0.82;
     animation: backdrop-flow 16s linear infinite;
+  }
+
+  .backdrop-pulse-later {
+    animation-duration: 21s;
+    animation-delay: -7s;
   }
 
   .step-in {
@@ -78,7 +92,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .backdrop-light > i {
+  .backdrop-drift {
     animation: none;
   }
 

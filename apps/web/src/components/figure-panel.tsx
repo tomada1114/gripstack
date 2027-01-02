@@ -43,7 +43,7 @@ export function CaseSwitch<Id extends string>({
             "min-h-11 min-w-11 flex-1 rounded-full border-2 px-1.5 text-note font-bold transition-colors compact:text-figure",
             id === shown
               ? "border-foreground bg-foreground text-background"
-              : "bg-muted hover:border-border-strong",
+              : "border-input bg-muted hover:border-foreground",
           )}
         >
           {name}

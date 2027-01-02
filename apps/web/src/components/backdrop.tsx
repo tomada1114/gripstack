@@ -36,7 +36,8 @@ const JOINTS = [
  *
  * @remarks
  * Every mood is in the markup and only one is opaque, so a change of mood is a change
- * of opacity and needs no repaint of a gradient. It is decoration: what the mood means
+ * of opacity and needs no repaint of a gradient. Only the lights at rest drift: six
+ * screen-sized layers in endless motion cost a phone more than they show. It is decoration: what the mood means
  * is always said by the screen in front of it as well.
  */
 export function Backdrop({ mood = "rest" }: Readonly<{ mood?: Mood }>): ReactElement {
@@ -57,7 +58,13 @@ export function Backdrop({ mood = "rest" }: Readonly<{ mood?: Mood }>): ReactEle
                 candidate === mood ? "opacity-100" : "opacity-0",
               )}
             >
-              <i className={cn("bg-radial to-transparent to-66%", light)} />
+              <i
+                className={cn(
+                  "bg-radial to-transparent to-66%",
+                  light,
+                  candidate === "rest" && "backdrop-drift",
+                )}
+              />
             </div>
           ))}
         </div>
@@ -72,7 +79,10 @@ export function Backdrop({ mood = "rest" }: Readonly<{ mood?: Mood }>): ReactEle
           <path key={line} d={line} />
         ))}
         <path className="backdrop-pulse stroke-person-a" d={UPPER} />
-        <path className="backdrop-pulse stroke-person-b" d={LOWER} />
+        <path
+          className="backdrop-pulse backdrop-pulse-later stroke-person-b"
+          d={LOWER}
+        />
         {JOINTS.map(([x, y]) => (
           <circle key={x} className="fill-background" cx={x} cy={y} r="5.5" />
         ))}
