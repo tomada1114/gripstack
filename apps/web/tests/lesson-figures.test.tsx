@@ -83,6 +83,15 @@ describe("the figures of slow-database", () => {
     expect(cells()).toBe(10);
   });
 
+  it("full-scan names both of the numbers a table has", () => {
+    draw("full-scan");
+
+    for (const rows of ["10", "50", "100"]) {
+      const name = new RegExp(String.raw`^${rows} rows\s*Rows read\s*${rows}$`);
+      expect(screen.getByRole("button", { name })).toBeInTheDocument();
+    }
+  });
+
   it("btree follows one branch and one leaf to one row", () => {
     draw("btree");
 

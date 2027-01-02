@@ -67,6 +67,9 @@ export const FullScan = createFigure(
                     )}
                   />
                 </span>
+                <span className="sr-only">
+                  <LessonText text={texts.read} />
+                </span>
                 <span className="w-8 text-right font-extrabold tabular-nums">
                   {table.rows}
                 </span>

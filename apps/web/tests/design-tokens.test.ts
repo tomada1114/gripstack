@@ -196,3 +196,11 @@ describe("the colour scheme", () => {
     expect(stylesheet).not.toMatch(/data-theme|\.dark\b/);
   });
 });
+
+describe("reduced motion", () => {
+  it("takes the wait before an animation away too, or a sweep still runs", () => {
+    const reduced = stylesheet.split("prefers-reduced-motion: reduce")[1];
+
+    expect(reduced).toMatch(/animation-delay: 0s !important/);
+  });
+});
