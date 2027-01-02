@@ -1,18 +1,18 @@
+import type { TextJson } from "@gripstack/contract";
 import type { ReactElement } from "react";
 
+import { DesignName, LessonText } from "@/components/lesson-text";
 import { cn } from "@/components/lib/utils";
 import { RadioGroup, tabIndexOf } from "@/components/radio-group";
 
 interface DecisionProps {
   /** Unique on the screen; the heading and the options take their `id` from it. */
   readonly id: string;
-  readonly title: string;
+  readonly title: TextJson;
   readonly options: readonly {
     readonly id: string;
-    /** The design, as code. */
-    readonly code: string;
-    /** What kind of thing it is, in a word or two. */
-    readonly kind: string;
+    /** The design as code and what kind of thing it is, such as `(item)` B-tree. */
+    readonly text: TextJson;
   }[];
   readonly picked: string | undefined;
   /** While the tests run, and once they all passed. */
@@ -36,7 +36,7 @@ export function Decision({
   return (
     <div className="grid gap-2">
       <h2 id={titleId} className="text-control">
-        {title}
+        <LessonText text={title} />
       </h2>
       <RadioGroup
         labelledBy={titleId}
@@ -71,10 +71,7 @@ export function Decision({
                 )}
               />
               <span className="flex flex-1 flex-wrap items-baseline justify-between gap-x-2.5">
-                <code className="text-snippet font-semibold">{option.code}</code>
-                <span className="text-note font-semibold text-muted-foreground">
-                  {option.kind}
-                </span>
+                <DesignName text={option.text} />
               </span>
             </button>
           );

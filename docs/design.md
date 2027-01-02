@@ -62,8 +62,11 @@ faint behind the heading and the figure, so they never cross text.
 - **Slide:** the heading, one figure, one short text, the main button.
 - **Figure:** one panel, with no second frame inside. It carries one fact and is already
   telling it before anything is pressed. Up to three controls in one row switch the
-  case; the chosen one is filled with the foreground colour. Labels are two or three
-  words, and no sentence repeats the slide's text.
+  case; the chosen one is filled with the foreground colour. Where each case is itself a
+  row of the figure, such as a table of 10, 50 or 100 rows, the rows are the controls,
+  and the chosen one is lit. What is lit has the `person-a` colour and a second
+  difference, a heavier weight or an edge. Labels are two or three words, and no
+  sentence repeats the slide's text.
 - **Situation of a question:** plain supporting text above the question, without a frame
   or a bar at its side.
 - **Test:** one row with a mark, its name and a word for the result on the right. The
@@ -79,6 +82,8 @@ faint behind the heading and the figure, so they never cross text.
 - **Cleared panel:** a pale green ground, `クリア` large, the run it passed on, the
   explanation, and the other options' reasons behind a disclosure that starts closed.
 - **Code:** rows that read as one sheet.
+- **Code inside a sentence:** the code font alone, with the size, weight and colour of
+  the sentence. No ground and no frame, which would read as a control.
 - **Person in a figure:** a circle with an initial.
 - **Card:** the theme's name, and `クリア` small beneath it when finished.
 - **Ordinary controls** (button, dialog, menu): shadcn/ui, coloured by these tokens.
@@ -179,8 +184,8 @@ WCAG 2.x formula, on the values above. A pair is named by its tokens.
 ## Type
 
 Latin: Lexend (400, 600, 700, 800). Japanese: LINE Seed JP (400 and 800; 700 is drawn as
-800). Code: JetBrains Mono (500, 600, ligatures off). The mock loads them from Google
-Fonts; the site serves them itself.
+800). Code: JetBrains Mono (500, 600, 800, ligatures off). The mock loads them from
+Google Fonts; the site serves them itself.
 
 | Element                                                 | Phone                  | Desktop    | Weight  |
 | ------------------------------------------------------- | ---------------------- | ---------- | ------- |

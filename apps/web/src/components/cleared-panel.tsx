@@ -1,20 +1,21 @@
+import type { TextJson } from "@gripstack/contract";
 import type { ReactElement, ReactNode } from "react";
 
 import { Burst } from "@/components/burst";
+import { DesignName, LessonText } from "@/components/lesson-text";
 
 interface ClearedPanelProps {
   /** `クリア` */
   readonly title: string;
   /** On which run it passed. */
   readonly run: string;
-  readonly explanation: readonly string[];
+  readonly explanation: readonly TextJson[];
   /** The label of the disclosure that holds the reasons of the other options. */
   readonly reasonsLabel: string;
   readonly reasons: readonly {
     readonly id: string;
-    readonly code: string;
-    readonly kind: string;
-    readonly texts: readonly string[];
+    readonly option: TextJson;
+    readonly texts: readonly TextJson[];
   }[];
   /** The main button, and what may stand beside it. */
   readonly children: ReactNode;
@@ -34,9 +35,9 @@ export function ClearedPanel({
       <Burst />
       <h1 className="text-cleared text-recording-success">{title}</h1>
       <p className="text-control font-extrabold">{run}</p>
-      {explanation.map((paragraph) => (
-        <p key={paragraph} className="text-pretty">
-          {paragraph}
+      {explanation.map((paragraph, index) => (
+        <p key={index} className="text-pretty">
+          <LessonText text={paragraph} />
         </p>
       ))}
       <details className="group border-t border-recording-success/40 pt-2">
@@ -50,17 +51,18 @@ export function ClearedPanel({
           {reasonsLabel}
         </summary>
         <ul className="grid gap-2.5 pt-1.5">
-          {reasons.map(({ id, code, kind, texts }) => (
+          {reasons.map(({ id, option, texts }) => (
             <li
               key={id}
               className="grid gap-1 rounded-control border bg-card px-3 py-2.5 text-support"
             >
               <span className="flex flex-wrap items-baseline gap-x-2.5">
-                <code className="text-snippet font-semibold">{code}</code>
-                <span className="text-note text-muted-foreground">{kind}</span>
+                <DesignName text={option} />
               </span>
-              {texts.map((text) => (
-                <p key={text}>{text}</p>
+              {texts.map((text, index) => (
+                <p key={index}>
+                  <LessonText text={text} />
+                </p>
               ))}
             </li>
           ))}

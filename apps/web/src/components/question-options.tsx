@@ -1,16 +1,16 @@
+import type { TextJson } from "@gripstack/contract";
 import { useState, type ReactElement } from "react";
 
+import { LessonText } from "@/components/lesson-text";
 import { cn } from "@/components/lib/utils";
 import { CheckMark } from "@/components/marks";
 import { RadioGroup, tabIndexOf } from "@/components/radio-group";
 
 export interface QuestionOption {
   readonly id: string;
-  readonly text: string;
-  /** The text is code, and is set as code. */
-  readonly code?: boolean;
+  readonly text: TextJson;
   /** Present once the option's reason is open. */
-  readonly reason?: string | undefined;
+  readonly reason?: TextJson | undefined;
 }
 
 interface QuestionOptionsProps {
@@ -43,7 +43,7 @@ export function QuestionOptions({
 
   return (
     <RadioGroup labelledBy={labelledBy} arrows="focus" className="gap-2.5">
-      {options.map(({ id, text, code = false, reason }, index) => {
+      {options.map(({ id, text, reason }, index) => {
         const isPicked = id === picked;
         const isAnswer = id === answer;
         const reasonId = `${labelledBy}-${id}-reason`;
@@ -86,7 +86,14 @@ export function QuestionOptions({
               >
                 {isAnswer ? <CheckMark className="size-3.5" /> : null}
               </span>
-              {code ? <code className="text-snippet font-semibold">{text}</code> : text}
+              <span
+                className={cn(
+                  text.every(({ kind }) => kind === "code") &&
+                    "text-snippet font-semibold",
+                )}
+              >
+                <LessonText text={text} />
+              </span>
             </button>
             <div role="status">
               {reason === undefined ? null : (
@@ -97,7 +104,7 @@ export function QuestionOptions({
                     isAnswer ? "text-foreground" : "text-muted-foreground",
                   )}
                 >
-                  {reason}
+                  <LessonText text={reason} />
                 </p>
               )}
             </div>
