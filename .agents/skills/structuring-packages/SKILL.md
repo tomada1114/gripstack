@@ -70,8 +70,8 @@ import in `packages/` carries its extension (`./lesson.ts`), and no syntax that 
 compiling is used, such as a parameter property or a namespace. Enforced by:
 `packages/relative-imports-carry-their-extension` in `eslint.config.mjs`, and
 `erasableSyntaxOnly`. An application that Node starts needs its `src/` in that lint
-block too: the type check, the tests and a bundler pass without the extension, and only
-the command fails, with `ERR_MODULE_NOT_FOUND`.
+block too, as `apps/recorder` has: the type check, the tests and a bundler pass without
+the extension, and only the command fails, with `ERR_MODULE_NOT_FOUND`.
 
 ## Three domains, treated differently
 

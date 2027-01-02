@@ -25,7 +25,8 @@ design decisions behind it, and [`docs/`](docs/README.md) what the site does.
 
 The repository was cut from a Next.js template and still contains that template's
 scaffold around one demo page, which is not part of Gripstack. The site is in
-`apps/web/`; the open issues replace the page, and add an API and a recorder beside it.
+`apps/web/`, and `apps/recorder/` measures the challenges on a real PostgreSQL; the open
+issues replace the page and add an API.
 
 ## Quick start
 

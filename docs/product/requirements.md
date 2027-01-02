@@ -168,19 +168,20 @@ issue.
 ### 4.1 `slow-database`
 
 PostgreSQL 16.16, 2027-01-02. 2,000,000 orders, 40,000 members, one of whom has 5% of
-the orders; "rows read" is from `EXPLAIN ANALYZE`, and the time is the average of 50
-clients at once.
+the orders. "Rows read" is from `EXPLAIN ANALYZE` in the recorder, whose tests expect
+exactly these numbers. The time is the average of 50 clients at once, from a separate
+run on data of the same shape.
 
-| Query                           | Index                   | Rows read     | Time     | Test |
-| ------------------------------- | ----------------------- | ------------- | -------- | ---- |
-| Latest 20 of a member with few  | `(user_id)`             | 53            | 2.6 ms   | Pass |
-|                                 | `(created_at)`          | about 1.47 M  | 1,044 ms | Fail |
-|                                 | `(user_id, created_at)` | 20            | 1.4 ms   | Pass |
-| Latest 20 of a member with many | `(user_id)`             | about 100,000 | 1,434 ms | Fail |
-|                                 | `(created_at)`          | 381           | 1.4 ms   | Pass |
-|                                 | `(user_id, created_at)` | 20            | 0.8 ms   | Pass |
-| `item LIKE '%…%'`               | `(item)` B-tree         | 2,000,000     | 2,566 ms | Fail |
-|                                 | `(item)` GIN, `pg_trgm` | 17            | 9 ms     | Pass |
+| Query                           | Index                   | Rows read | Time     | Test |
+| ------------------------------- | ----------------------- | --------- | -------- | ---- |
+| Latest 20 of a member with few  | `(user_id)`             | 52        | 2.6 ms   | Pass |
+|                                 | `(created_at)`          | 934,992   | 1,044 ms | Fail |
+|                                 | `(user_id, created_at)` | 20        | 1.4 ms   | Pass |
+| Latest 20 of a member with many | `(user_id)`             | 100,000   | 1,434 ms | Fail |
+|                                 | `(created_at)`          | 381       | 1.4 ms   | Pass |
+|                                 | `(user_id, created_at)` | 20        | 0.8 ms   | Pass |
+| `item LIKE '%…%'`               | `(item)` B-tree         | 2,000,000 | 2,566 ms | Fail |
+|                                 | `(item)` GIN, `pg_trgm` | 17        | 9 ms     | Pass |
 
 With no index at all, every query reads all rows and takes about 3 s. The test is the
 number of rows read, because time differs on every run. Nothing sits between 400 and

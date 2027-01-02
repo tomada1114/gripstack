@@ -106,3 +106,45 @@ jobs:
       - name: Run tests without coverage
         if: matrix.os != 'ubuntu-latest'
         run: pnpm run test
+
+  # The suites that need a real PostgreSQL. They are not in the `test` job, so that
+  # `pnpm test` runs on a checkout with no database server.
+  database:
+    name: Recorder on PostgreSQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    services:
+      postgres:
+        # The version every recording is pinned to. Changing it means recording again,
+        # so nothing updates it automatically; the digest is that of the 16.16 tag.
+        image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+        env:
+          # A throwaway server that only this job can reach: no password to keep.
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run the recorder's tests on PostgreSQL
+        run: pnpm run test:database
+        env:
+          RECORDER_TEST_SERVER: postgres://postgres@127.0.0.1:5432/postgres

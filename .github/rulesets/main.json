@@ -33,6 +33,7 @@
         "required_status_checks": [
           { "context": "Static checks", "integration_id": 15368 },
           { "context": "Test (ubuntu-latest)", "integration_id": 15368 },
+          { "context": "Recorder on PostgreSQL", "integration_id": 15368 },
           {
             "context": "Validate the Conventional Commit prefix",
             "integration_id": 15368
