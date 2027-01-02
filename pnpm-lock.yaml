@@ -303,6 +303,9 @@ importers:
         specifier: workspace:*
         version: link:../contract
     devDependencies:
+      '@gripstack/player':
+        specifier: workspace:*
+        version: link:../player
       yaml:
         specifier: ^2.9.1
         version: 2.9.1

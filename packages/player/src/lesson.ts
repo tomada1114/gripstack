@@ -1,10 +1,13 @@
-import {
-  type ChallengeJson,
-  type FinishJson,
-  type LessonJson,
-  type SlideJson,
-} from "@gripstack/contract";
+import { type FinishJson, type LessonJson, type SlideJson } from "@gripstack/contract";
 
+import {
+  type ChallengeEvent,
+  type ChallengeStep,
+  changeChallenge,
+  changeRecording,
+  type RecordingEvent,
+  startChallenge,
+} from "./challenge.ts";
 import {
   isAnswered,
   pickOption,
@@ -16,12 +19,6 @@ export interface SlideStep {
   readonly kind: "slide";
   readonly part: "lecture";
   readonly slide: SlideJson;
-}
-
-export interface ChallengeStep {
-  readonly kind: "challenge";
-  readonly part: "finish";
-  readonly challenge: ChallengeJson;
 }
 
 /** One thing to read or to solve, with what the reader has done there. */
@@ -45,12 +42,16 @@ export type LessonEvent =
    */
   | { readonly type: "open"; readonly position: number }
   /** Pick an option of the open question. */
-  | { readonly type: "pick"; readonly option: string };
+  | { readonly type: "pick"; readonly option: string }
+  /** Something the reader does in the open challenge. */
+  | ChallengeEvent
+  /** News of the challenge's recording, whichever step is open. */
+  | RecordingEvent;
 
 function finishSteps(finish: FinishJson): readonly LessonStep[] {
   switch (finish.kind) {
     case "challenge":
-      return [{ kind: "challenge", part: "finish", challenge: finish.challenge }];
+      return [startChallenge(finish.challenge)];
     case "practice":
       return finish.questions.map((question) => startQuestion("finish", question));
   }
@@ -80,7 +81,10 @@ export function currentStep({ steps, position }: LessonState): LessonStep {
   return step;
 }
 
-/** Whether the reader may go on: a slide always, a question once it is answered. */
+/**
+ * Whether the reader may go on: a slide always, a question once it is answered, a
+ * challenge once it is cleared.
+ */
 export function isDone(step: LessonStep): boolean {
   switch (step.kind) {
     case "slide":
@@ -88,7 +92,7 @@ export function isDone(step: LessonStep): boolean {
     case "question":
       return isAnswered(step);
     case "challenge":
-      return false;
+      return step.cleared;
   }
 }
 
@@ -98,15 +102,14 @@ function openStep(state: LessonState, position: number): LessonState {
     : { ...state, position };
 }
 
-function replaceStep(state: LessonState, step: LessonStep): LessonState {
-  return step === state.steps[state.position]
+function replaceStep(
+  state: LessonState,
+  from: LessonStep,
+  to: LessonStep,
+): LessonState {
+  return from === to
     ? state
-    : {
-        ...state,
-        steps: state.steps.map((other, index) =>
-          index === state.position ? step : other,
-        ),
-      };
+    : { ...state, steps: state.steps.map((step) => (step === from ? to : step)) };
 }
 
 /**
@@ -125,7 +128,21 @@ export function advance(state: LessonState, event: LessonEvent): LessonState {
       return openStep(state, event.position);
     case "pick":
       return step.kind === "question"
-        ? replaceStep(state, pickOption(step, event.option))
+        ? replaceStep(state, step, pickOption(step, event.option))
         : state;
+    case "decide":
+    case "run":
+    case "solve-again":
+      return step.kind === "challenge"
+        ? replaceStep(state, step, changeChallenge(step, event))
+        : state;
+    case "recording-requested":
+    case "recording-failed":
+    case "recording-loaded": {
+      const challenge = state.steps.find(({ kind }) => kind === "challenge");
+      return challenge?.kind === "challenge"
+        ? replaceStep(state, challenge, changeRecording(challenge, event))
+        : state;
+    }
   }
 }
