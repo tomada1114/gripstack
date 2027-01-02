@@ -1,25 +1,55 @@
 ---
 name: authoring-lessons
 description: >
-  Covers a lesson under lessons/, one per theme: the files (lesson.yaml, record.json,
-  code, text/ja.md, text/en.md), the lecture, the quiz, and the finish as a challenge or
-  practice questions, immutable item IDs, how to choose decisions, options and tests so
-  that exactly one combination passes, the limits on code and text, the state machine
-  behind every lesson, and adding a display language. Use when writing or changing a
-  lesson, a question, a challenge, a figure or its Japanese or English text, the content
-  build's rules, or when a lesson check fails.
+  Covers a lesson under lessons/, one per theme: the order to write a new theme in, the
+  files (lesson.yaml, record.json, code, text/ja.md, text/en.md), the lecture, the quiz,
+  the finish as a challenge or practice questions, immutable item IDs, choosing options
+  and tests so that exactly one combination passes, the limits on code and text, the
+  state machine behind every lesson, and adding a display language. Use when starting a
+  theme, writing or changing a lesson, a question, a challenge, a figure or its text,
+  the content build's rules, or when a lesson check fails.
 ---
 
 # Authoring Lessons
 
-**Owns:** what a lesson is made of, what makes it valid, how it advances, and how
-languages are added. **Does not own:** producing `record.json` (`recording-runs`); the
-package it is built in (`structuring-packages`); the published JSON's versioning
-(`designing-the-api`); colours, type and motion (`designing-ui`); UI strings outside a
-lesson (`localizing-ui`).
+**Owns:** what a lesson is made of, the order it is written in, what makes it valid, how
+it advances, and how languages are added. **Does not own:** producing `record.json`
+(`recording-runs`); the package it is built in (`structuring-packages`); the published
+JSON's versioning (`designing-the-api`); colours, type, motion and how a figure is drawn
+(`designing-ui`); how a Japanese sentence is worded (`writing-japanese-copy`); UI
+strings outside a lesson (`localizing-ui`).
 
 What each theme is about, and the full copy of the first lesson, are in the requirements
 and the screen-flow documents. Read both before writing a lesson.
+
+## The order for a new theme
+
+Backwards, from the finish to the first slide. A run can replace an option, and a
+lecture written before it then teaches the wrong thing.
+
+1. **Draft the finish**, from the theme's issue when it holds one: the change, the
+   tests, the decisions and their options, as in "Writing each part". For practice
+   questions: the one fact that turns the answer.
+2. **Prove it** before any other text exists. Record a challenge (**REQUIRED:**
+   `recording-runs`), and change options and tests until the recording meets the rules
+   the content build enforces. Practice questions have no recording: check the facts
+   behind every option, as "Before a lesson is done" asks.
+3. **List what the reader has to know** to pick each answer and to see why each wrong
+   option fails: one line per option.
+4. **Turn that list into slides**, in an order where each needs only the ones before it.
+   One slide often serves several options; an idea that serves none is left out, except
+   the cost of the design. A term comes after the problem it names: first what goes
+   wrong, then what the remedy is called. If 6 slides are not enough, the finish decides
+   too much: narrow it and go back to step 1.
+5. **Write the quiz** from the same list, for the ideas that are easiest to get wrong. A
+   question asks only what a slide has taught, in words a slide has used: `Seq Scan`
+   appears in a question only if a slide has shown it. Its situation is not the
+   finish's.
+6. **Word everything**, the finish included. **REQUIRED:** `writing-japanese-copy` for
+   the Japanese. Write the English from the same facts, not from the Japanese sentence.
+7. **Draw the figures.** **REQUIRED:** `designing-ui`.
+8. **Put the full copy into the screen-flow document**, in the form of the first lesson,
+   and go through "Before a lesson is done".
 
 ## The folder
 
@@ -81,6 +111,11 @@ would believe, and each reason says what would happen instead.
 - **A wrong option looks reasonable.** It is what an AI agent could well propose, and it
   fails because something breaks. An option that everybody rejects on sight tests
   nothing. An option that is only more than needed is not used.
+- **Every condition that decides between the options is on the screen**, in a test or in
+  the name of a decision. "The history shows at once" hides that only the latest orders
+  are read, and then nobody can work out why one index is faster. Say it without a
+  number: "the latest orders", not "the newest 20". Check by reading the challenge
+  alone.
 - Make one decision fail different tests with different options, so that a result tells
   the reader something. "`(user_id)` is fast for a member with few orders and slow for
   one with many" teaches; "slow" alone does not.
@@ -125,10 +160,17 @@ No text is drawn into an image, and no limit above is relaxed for a longer langu
 ## Before a lesson is done
 
 1. Recording it again gives no difference.
-2. Neither display language has a gap.
-3. Somebody who did not write it has solved it from the first slide, and could say why
+2. Every claim and every value that the recording does not show, in a text or a figure,
+   has been run once on the product, at the recorded version if there is one, or read in
+   its official documentation where it cannot be run. Reading it over is not enough: a
+   figure cut `-40` out of `AX-402B`, but pg_trgm drops the hyphen (observed with
+   `SELECT show_trgm('AX-402B')` on PostgreSQL 16.16, 2027-01-02). A figure that shows
+   only a part says so. The pull request carries the commands, their output and the
+   pages.
+3. Neither display language has a gap.
+4. Somebody who did not write it has solved it from the first slide, and could say why
    each wrong option fails.
-4. Every step has been looked at, in both languages, at 320px and on a desktop.
+5. Every step has been looked at, in both languages, at 320px and on a desktop.
    **REQUIRED:** `building-screens`.
 
 Code and settings in a wrong option are broken on purpose. They never run in the site or
