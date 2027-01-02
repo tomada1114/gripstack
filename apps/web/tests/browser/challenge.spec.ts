@@ -183,7 +183,8 @@ it.describe("the tests of a challenge", () => {
         await expect(button).toHaveText(MESSAGES[locale].Challenge.running);
         expect(await namesOutOfView(page, locale)).toEqual([]);
         await expect(testList(page, locale).locator("li p").first()).toBeVisible();
-        expect(await namesOutOfView(page, locale)).toEqual([]);
+        // The page scrolls a moment after the reasons are in the document.
+        await expect.poll(() => namesOutOfView(page, locale)).toEqual([]);
       });
     }
   }
