@@ -1,47 +1,36 @@
-# Researching the lock and measuring its tokens
+# Researching a surface, and measuring its tokens
 
-Two procedures `designing-ui` points at: how to research a direction, or a screen with
-no precedent, and how to compute the contrast ratio of a token pair from
+Two procedures `designing-ui` points at: how to research a surface that no recipe comes
+close to, and how to compute the contrast ratio of a token pair from
 `src/app/globals.css`.
 
 ## Research
 
 Nothing below needs a named skill, an MCP server, or a browsing tool. A session that can
-open web pages, or that has a design-reference service connected, uses it; one that
-cannot asks the owner for the names and links, and still does the writing itself.
+open web pages uses them; one that cannot asks the owner for the names and links, and
+still does the writing itself.
 
-1. **Start from the product, not the palette.** Read the app's product description, once
-   it has one, or ask the owner: who uses the app, what the main screen is for, and what
-   the app must never feel like. Every later choice is judged against that answer, not
-   against taste.
-2. **Collect three to five references in the same category** — shipped products a user
-   of this app would also use, not concept shots or a gallery of mockups. For each,
-   write one line on what to keep and one on what to leave.
-3. **Pick one primary reference and say why.** It is the one whose visual system fits
-   the product's job, which is not always the most attractive one. A second reference
-   contributes only the named pieces that go under "Borrow only".
-4. **Draft the lock fields** from those notes. Each field names the reference it came
-   from; a field with no source is taste, and goes back to step 2.
-5. **Ask the owner where the references disagree** — density, rules versus shadows, one
-   accent or two. Ask once, with every open point, each set out as options side by side
-   with the reference behind each and what it costs. Never settle a disagreement by
-   averaging the two: the middle is the generic screen the lock exists to prevent.
+1. **Start from the reader's task**: what this surface lets them do, and what it must
+   never feel like. Every later choice is judged against that answer, not against taste.
+2. **Collect three to five shipped products** with the same surface, not concept shots
+   or a gallery of mockups. For each, write one line on what to keep and one on what to
+   leave.
+3. **Adapt what was found to the lock.** A choice with no source is taste, and goes back
+   to step 2.
+4. **Ask the owner where a finding and the lock disagree.** Ask once, with every open
+   point set out as options side by side, each with its reference and what it costs.
+   Never settle a disagreement by averaging the two: the middle is the generic screen
+   the lock exists to prevent.
 
-Every reference is written down — product, URL, and the date it was viewed — in the
-ledger rows that cite it, so a later reader can reopen exactly what the decision was
-made from.
-
-For a screen with no precedent, run steps 2, 3 and 5 on that surface alone, then adapt
-what was found to the existing lock. A finding that conflicts with the lock goes to step
-5 rather than quietly loosening it.
+Write every reference down in the ledger of the design document: product, URL, and the
+date it was viewed, so that a later reader can reopen what the decision was made from.
 
 ## Computing a contrast ratio
 
-The stock tokens are OKLCH, and OKLCH lightness is not WCAG relative luminance — a pair
-that looks safe by its `L` values can fail. Convert each value to sRGB, then apply the
-WCAG 2.x formula; a value already written as hex or `rgb()` skips the conversion, each
-channel divided by 255. A token with alpha (the stock dark `--border` and `--input`) is
-first composited over the surface it sits on.
+A value written as hex or `rgb()` is sRGB already: divide each channel by 255 and apply
+the WCAG 2.x formula. An OKLCH value is converted first, because its lightness is not
+WCAG relative luminance, and a pair that looks safe by its `L` values can fail. A token
+with alpha is first composited over the surface it sits on.
 
 The thresholds are 4.5:1 for body text, and 3:1 for large text (at least 24px, or about
 18.5px bold) and for the boundary of a control, a focus ring, or an icon that carries
