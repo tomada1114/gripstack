@@ -87,9 +87,11 @@ the evidence, the code, the text per display language.
 ## Rules the content build enforces
 
 `pnpm content:build` checks every lesson; add `--include-unfinished` to check, and see,
-the unfinished ones too. A violation stops the build, which publishes nothing and names
-every broken rule at once: the lesson, the place, what was found and the rule. They live
-in `packages/content/src/entities/`, where `createLesson` checks a whole lesson.
+the unfinished ones too. `pnpm dev` runs it once, before the server starts: after an
+edit to a lesson, run it again and reload the page. A violation stops the build, which
+publishes nothing and names every broken rule at once: the lesson, the place, what was
+found and the rule. They live in `packages/content/src/entities/`, where `createLesson`
+checks a whole lesson.
 
 - A lecture of 3 to 6 slides, a quiz of 3 to 5 questions, and exactly one kind of
   finish: one challenge, or 2 or 3 practice questions.

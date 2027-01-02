@@ -3,7 +3,13 @@ import { existsSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { contentPaths, parseThemeList } from "@gripstack/contract";
+import {
+  contentPaths,
+  type LessonJson,
+  parseLesson,
+  parseThemeList,
+  type TextJson,
+} from "@gripstack/contract";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { createExportServer } from "../../../scripts/serve-export.mjs";
@@ -47,6 +53,7 @@ const BUILD_INPUTS = [
   "lessons",
   "packages/content/src",
   "packages/contract/src",
+  "packages/player/src",
 ];
 
 /** The most recent modification time anywhere under a path relative to the repository. */
@@ -113,6 +120,11 @@ function visibleText(document: string): string {
 function homeIntro(locale: Locale): string {
   const { HomePage, LocaleSwitcher } = MESSAGES[locale];
   return HomePage.intro.replace("{language}", LocaleSwitcher[locale]);
+}
+
+/** A text of a lesson without the marks around its code. */
+function plain(text: TextJson): string {
+  return text.map(({ value }) => value).join("");
 }
 
 const server = createExportServer(exportDirectory);
@@ -265,7 +277,73 @@ describe("the exported site, served as static files", () => {
     });
   });
 
-  it.each(["/", "/ja/", "/en/", "/nope/"])(
+  describe.each(LOCALES)("the page of a theme in %s", (locale) => {
+    const pathname = `/${locale}/themes/slow-database/`;
+    let document = "";
+    let lesson: LessonJson;
+
+    beforeAll(async () => {
+      document = await (await get(pathname)).text();
+      const published = await get(contentPaths.lesson(locale, "slow-database"));
+      const parsed = parseLesson(await published.json());
+      if (!parsed.ok) {
+        throw parsed.error;
+      }
+      lesson = parsed.value;
+    });
+
+    it("is titled after the theme and knows its own address in every language", () => {
+      expect(document).toContain(`<title>${lesson.title} | Gripstack</title>`);
+      expect(document).toMatch(
+        new RegExp(
+          `<link(?=[^>]*rel="canonical")(?=[^>]*href="[^"]*${pathname}")[^>]*>`,
+        ),
+      );
+      for (const other of LOCALES) {
+        expect(document).toMatch(
+          new RegExp(
+            `<link(?=[^>]*hrefLang="${other}")(?=[^>]*href="[^"]*/${other}/themes/slow-database/")[^>]*>`,
+          ),
+        );
+      }
+    });
+
+    it("holds every slide, and below the lesson the lecture once more", () => {
+      const text = visibleText(document);
+
+      for (const slide of lesson.lecture) {
+        // The first one is the slide, the second the text below the lesson.
+        expect(text.split(plain(slide.heading))).toHaveLength(3);
+        expect(text.split(plain(slide.text))).toHaveLength(3);
+        for (const label of Object.values(slide.figure)) {
+          // One that names a control stands in an attribute.
+          expect(text + document).toContain(plain(label));
+        }
+      }
+      expect(text).toContain(MESSAGES[locale].Lesson.lectureText);
+    });
+
+    it("names the other themes of the same change", async () => {
+      const list = parseThemeList(
+        await (await get(contentPaths.themeList(locale))).json(),
+      );
+      if (!list.ok) {
+        throw list.error;
+      }
+      const change = list.value.changes.find(({ slug }) => slug === lesson.change);
+      const others = (change?.themes ?? []).filter(
+        ({ title }) => title !== lesson.title,
+      );
+      const text = visibleText(document);
+
+      expect(others.length).toBeGreaterThan(0);
+      for (const { title } of others) {
+        expect(text).toContain(title);
+      }
+    });
+  });
+
+  it.each(["/", "/ja/", "/en/", "/ja/themes/slow-database/", "/nope/"])(
     "draws %s with fonts and styles of its own origin only",
     async (pathname) => {
       const document = await (await get(pathname)).text();

@@ -11,6 +11,23 @@
     "intro": "Gripstack は準備中です。このページは{language}で表示しています。",
     "localeCount": "{count, plural, other {# 言語で読めます。}}"
   },
+  "Changes": {
+    "growth": "データやアクセスの増加",
+    "requirements": "仕様変更",
+    "attacks": "外部からの攻撃",
+    "leaks": "意図しないデータ漏洩",
+    "outside": "外の事情",
+    "failures": "障害や操作ミス"
+  },
+  "Lesson": {
+    "close": "トップへ戻る",
+    "progress": "進み具合",
+    "next": "次へ",
+    "preparingStep": "ここから先は準備中です",
+    "lectureText": "講義の全文",
+    "otherThemes": "「{change}」のほかのテーマ",
+    "preparingTheme": "準備中: {title}"
+  },
   "NotFound": {
     "title": "ページが見つかりません",
     "description": "お探しのページは存在しません。",

@@ -23,10 +23,11 @@ design decisions behind it, and [`docs/`](docs/README.md) what the site does.
 
 ## State of the tree
 
-The repository was cut from a Next.js template and still contains that template's
-scaffold around one demo page, which is not part of Gripstack. The site is in
-`apps/web/`, and `apps/recorder/` measures the challenges on a real PostgreSQL; the open
-issues replace the page and add an API.
+The repository was cut from a Next.js template, and `/ja/` and `/en/` still show that
+template's demo page, which is not part of Gripstack. One theme has a lesson, at
+`/ja/themes/slow-database/` and `/en/themes/slow-database/`. The site is in `apps/web/`,
+and `apps/recorder/` measures the challenges on a real PostgreSQL; the open issues
+replace the page and add an API.
 
 ## Quick start
 
@@ -38,7 +39,7 @@ scripts/setup.sh
 pnpm dev
 ```
 
-Then open <http://localhost:3000>.
+Then open <http://localhost:3000/en/themes/slow-database/>.
 
 ## Development
 

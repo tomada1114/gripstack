@@ -121,6 +121,21 @@ width are its craft rules, and only its human review sees them.
 - **The document language comes from the locale layout's `<html lang>`.** A fragment in
   another language sets its own `lang`.
 
+## A screen of several steps
+
+A lesson is one page with many steps, `apps/web/src/components/lesson/`. Another screen
+that goes step by step follows it:
+
+- Every step is in the markup and all but the open one are `hidden`, so the exported
+  HTML holds every text and a step opens without a wait.
+- Each step is an entry of the browser's history with its own fragment, written with
+  `history.pushState`, so the back button goes back one step. `popstate` opens the step
+  the address names.
+- The button that was pressed is gone with its step, so the focus goes to the new step's
+  `h1` (`tabIndex={-1}`) and the page to its top. Neither happens on arrival.
+- What a step means and when it is done is `@gripstack/player`'s to say. The screen
+  sends events and draws the state.
+
 ## Strings
 
 Every string a state renders comes from a catalog — the loading label, the error and

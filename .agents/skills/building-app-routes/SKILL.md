@@ -90,6 +90,9 @@ an unprefixed pathname: `next/link` produces a URL with no locale, which is a 40
   `hreflang` URL: write those with it.
 - The layout supplies title and description defaults. Canonical and language alternates
   belong with the page they identify, so a child never inherits the home's URL.
+- A page that shows a lesson or the themes reads the published JSON at build time
+  through `apps/web/src/app/content.ts`, which checks its shape, and hands a component
+  the result. A component never reads a file.
 - The page calls `setRequestLocale(locale)` before it reads a message, as
   `apps/web/src/app/[locale]/page.tsx` does.
 
@@ -109,6 +112,6 @@ worth knowing while working here is what those checks cannot see.
   have.
 - `pnpm build` is the only check that renders the real tree, so run it after touching
   anything under `apps/web/src/app/`.
-- `pnpm test:smoke` serves `apps/web/out/` and reads `/`, both home pages and the 404
-  page. A new page is seen by none of its assertions until you add one, or open the
-  page.
+- `pnpm test:smoke` serves `apps/web/out/` and reads `/`, both home pages, the page of a
+  theme and the 404 page. A new page is seen by none of its assertions until you add
+  one, or open the page.

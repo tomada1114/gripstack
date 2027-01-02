@@ -187,18 +187,18 @@ Latin: Lexend (400, 600, 700, 800). Japanese: LINE Seed JP (400 and 800; 700 is 
 800). Code: JetBrains Mono (500, 600, 800, ligatures off). The mock loads them from
 Google Fonts; the site serves them itself.
 
-| Element                                                 | Phone                  | Desktop    | Weight  |
-| ------------------------------------------------------- | ---------------------- | ---------- | ------- |
-| Headline of the top page                                | from 43px              | up to 84px | 800     |
-| Heading of a slide, a question or a challenge           | from 25px              | up to 40px | 800     |
-| `クリア`                                                | from 34px              | up to 60px | 800     |
-| Section heading                                         | from 28px              | up to 46px | 800     |
-| Buttons, options and tests                              | 16–17px                | 17px       | 700–800 |
-| Body of a slide, a reason of a question, an explanation | 16px (line height 1.7) | 17px       | 400     |
-| A test's reason, a secondary link, a hint               | 15px                   | 15px       | 400–700 |
-| Text in a figure                                        | 14px                   | 14px       | 400–700 |
-| Code                                                    | 12.5px                 | up to 16px | 500     |
-| Smallest (the source line, a label in a figure)         | 13px                   | 13px       | 400–700 |
+| Element                                                             | Phone                  | Desktop    | Weight  |
+| ------------------------------------------------------------------- | ---------------------- | ---------- | ------- |
+| Headline of the top page                                            | from 43px              | up to 84px | 800     |
+| Heading of a slide, a question or a challenge, and below the lesson | from 25px              | up to 40px | 800     |
+| `クリア`                                                            | from 34px              | up to 60px | 800     |
+| Section heading                                                     | from 28px              | up to 46px | 800     |
+| Buttons, options and tests                                          | 16–17px                | 17px       | 700–800 |
+| Body of a slide, a reason of a question, an explanation             | 16px (line height 1.7) | 17px       | 400     |
+| A test's reason, a secondary link, a hint                           | 15px                   | 15px       | 400–700 |
+| Text in a figure                                                    | 14px                   | 14px       | 400–700 |
+| Code                                                                | 12.5px                 | up to 16px | 500     |
+| Smallest (the source line, a label in a figure)                     | 13px                   | 13px       | 400–700 |
 
 ## Layout
 

@@ -1,11 +1,12 @@
 import { readdirSync } from "node:fs";
 
 import type { TextJson } from "@gripstack/contract";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { figureOf } from "@/components/figures";
 import { createFigure, FigureTextsError } from "@/components/figures/figure";
+import { SlideFigure } from "@/components/figures/slide-figure";
+import { SlowDatabaseFigures } from "@/components/figures/slow-database";
 import { LOCALES } from "@/i18n/locales";
 
 import { figureTexts, LESSONS, words } from "./lesson-texts";
@@ -25,8 +26,12 @@ const slides = themes.flatMap((theme) =>
 /** Draw a figure of `slow-database` with the English texts of its slide. */
 function draw(slide: string): void {
   const found = figureTexts("slow-database", "en").find((each) => each.slide === slide);
-  const Figure = figureOf("slow-database", slide);
-  render(<Figure texts={found?.texts ?? {}} />);
+  render(
+    <SlowDatabaseFigures
+      theme="slow-database"
+      slide={{ id: slide, figure: found?.texts ?? {} }}
+    />,
+  );
 }
 
 function press(name: string | RegExp): void {
@@ -45,19 +50,22 @@ describe("the figure of a slide", () => {
 
   it.each(slides)(
     "draws $theme/$slide from its texts in $language, and nothing is left over",
-    ({ theme, slide, texts }) => {
-      const Figure = figureOf(theme, slide);
-      const { container } = render(<Figure texts={texts} />);
+    async ({ theme, slide, texts }) => {
+      const { container } = render(
+        <SlideFigure theme={theme} slide={{ id: slide, figure: texts }} />,
+      );
 
-      expect(container).not.toBeEmptyDOMElement();
+      await waitFor(() => {
+        expect(container).not.toBeEmptyDOMElement();
+      });
     },
   );
 
   it.each([
-    ["slow-database", "no-such-slide"],
-    ["no-such-theme", "btree"],
-  ])("is refused for %s/%s, which has none", (theme, slide) => {
-    expect(() => figureOf(theme, slide)).toThrow(
+    ["a slide", SlowDatabaseFigures, { theme: "slow-database", id: "no-such-slide" }],
+    ["a theme", SlideFigure, { theme: "no-such-theme", id: "btree" }],
+  ])("is refused for %s that has none", (_label, Figures, { theme, id }) => {
+    expect(() => Figures({ theme, slide: { id, figure: {} } })).toThrow(
       expect.objectContaining({ code: "ERR_FIGURE_MISSING" }),
     );
   });

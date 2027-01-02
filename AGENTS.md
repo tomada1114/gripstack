@@ -39,7 +39,7 @@ pnpm check:source  # everything CI runs on the source: the above, the build, the
 pnpm fix           # ESLint autofix, then Prettier
 pnpm test          # tests only; one file: pnpm exec vitest run apps/web/tests/<name>.test.ts
 pnpm test:coverage # tests with the coverage floors enforced
-pnpm content:build # checks every lesson and writes its JSON to apps/web/public/; `pnpm build` starts with it
+pnpm content:build # checks every lesson and writes its JSON to apps/web/public/; `pnpm build` and `pnpm dev` start with it
 pnpm build         # exports the site to apps/web/out/; also type-checks the App Router entry points
 pnpm test:smoke    # serves apps/web/out/ from the last `pnpm build` and asserts over HTTP
 pnpm test:database # the recorder on a disposable PostgreSQL; CI runs it, no other script does

@@ -35,6 +35,7 @@ const automationTests = [
   "tests/labels.test.ts",
   "tests/lefthook-merge-guard.test.ts",
   "tests/lefthook-partial-stage.test.ts",
+  "apps/web/tests/content.test.ts",
   "apps/web/tests/messages.test.ts",
   "tests/node-tools.test.ts",
   "tests/placeholders.test.ts",
