@@ -172,9 +172,9 @@ WCAG 2.x formula, on the values above. A pair is named by its tokens.
 
 ## Type
 
-Latin: Lexend (400, 600, 700, 800). Japanese: LINE Seed JP (400, 700, 800). Code:
-JetBrains Mono (500, 600, ligatures off). The mock loads them from Google Fonts; the
-site serves them itself.
+Latin: Lexend (400, 600, 700, 800). Japanese: LINE Seed JP (400 and 800; 700 is drawn as
+800). Code: JetBrains Mono (500, 600, ligatures off). The mock loads them from Google
+Fonts; the site serves them itself.
 
 | Element                                                 | Phone                  | Desktop    | Weight  |
 | ------------------------------------------------------- | ---------------------- | ---------- | ------- |

@@ -14,7 +14,9 @@ const latin = Lexend({
 
 const japanese = LINE_Seed_JP({
   subsets: ["latin"],
-  weight: ["400", "700", "800"],
+  // No 700: a browser draws it as 800, and each weight adds over a hundred files and a
+  // third of the style sheet to every page.
+  weight: ["400", "800"],
   display: "swap",
   preload: false,
   // Next.js has no metrics for this family to adjust a fallback by.
