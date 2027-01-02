@@ -5,6 +5,8 @@ import next from "eslint-config-next";
 import eslintConfigPrettier from "eslint-config-prettier";
 import tseslint from "typescript-eslint";
 
+import { workspaceBoundaries } from "./scripts/lib/workspace-boundaries.mjs";
+
 /**
  * The `enum` ban, applied to every file this config sees.
  *
@@ -35,13 +37,15 @@ const NO_EXPORT_STAR = {
     "`export *` publishes symbols implicitly. Re-export each public symbol by name.",
 };
 
-/** The repository's own tests, and each application's beside its `src/`. */
+/** The repository's own tests, and each project's beside its `src/`. */
 const TEST_FILES = [
-  "tests/**/*.ts",
-  "tests/**/*.tsx",
-  "apps/*/tests/**/*.ts",
-  "apps/*/tests/**/*.tsx",
+  "tests/**/*.{ts,tsx}",
+  "apps/*/tests/**/*.{ts,tsx}",
+  "packages/*/tests/**/*.{ts,tsx}",
 ];
+
+/** What the applications and the packages are made of. */
+const SOURCE_FILES = ["apps/*/src/**/*.{ts,tsx}", "packages/*/src/**/*.{ts,tsx}"];
 
 /** What `src/internal/**` is, in the words of the rule that made it private. */
 const INTERNAL_IS_PRIVATE =
@@ -193,7 +197,7 @@ export default defineConfig([
   },
   {
     name: "source/shared-syntax",
-    files: ["apps/web/src/**/*.ts", "apps/web/src/**/*.tsx"],
+    files: SOURCE_FILES,
     rules: {
       "no-restricted-syntax": ["error", NO_ENUM, NO_EXPORT_STAR],
 
@@ -210,7 +214,7 @@ export default defineConfig([
   },
   {
     name: "public-api/explicit-surface",
-    files: ["apps/web/src/**/*.ts", "apps/web/src/**/*.tsx"],
+    files: SOURCE_FILES,
     // Next.js finds a page, layout, loading/error boundary or route handler by
     // its file name and reads it through its default export, so `src/app/**`
     // is the one tree where a default export is the interface rather than an
@@ -237,7 +241,7 @@ export default defineConfig([
   },
   {
     name: "source/size-budget",
-    files: ["apps/web/src/**/*.ts", "apps/web/src/**/*.tsx"],
+    files: SOURCE_FILES,
     rules: {
       // Blank lines and comments count, deliberately: the budget is on how
       // much a reader has to hold at once, and a file is not easier to follow
@@ -252,6 +256,18 @@ export default defineConfig([
       // nature, and capping them would buy nothing but split files.
       "max-lines": ["error", { max: 200, skipBlankLines: false, skipComments: false }],
     },
+  },
+  // --- workspace boundaries --------------------------------------------------
+  //
+  // What a package may know, what it publishes, and the direction of imports
+  // between the layers inside a project. One rule resolves the path and holds all
+  // three; `tests/boundaries.test.ts` drives it through this file, so removing it
+  // here, or narrowing `files`, fails the suite.
+  {
+    name: "boundaries/workspace",
+    files: ["apps/**", "packages/**"],
+    plugins: { workspace: { rules: { boundaries: workspaceBoundaries } } },
+    rules: { "workspace/boundaries": "error" },
   },
   // --- zone boundaries -------------------------------------------------------
   //

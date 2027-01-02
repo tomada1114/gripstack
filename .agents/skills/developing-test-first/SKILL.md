@@ -33,10 +33,11 @@ Decide this before the test: the zone decides which interface the test drives. T
 and the direction imports run in are AGENTS.md's "Architecture"; this is only what each
 means for the order of work.
 
-- **A decision** — a rule, a calculation, a state transition — goes in
-  `apps/web/src/core/`. It is framework-free, tested by calling it, and counted against
-  the `apps/web/src/` coverage floor. **REQUIRED:** `writing-typescript`'s "Core logic"
-  for what core is handed rather than reads.
+- **A decision** — a rule, a calculation, a state transition — goes in the package that
+  owns the domain (**REQUIRED:** `structuring-packages`), or in `apps/web/src/core/`
+  when only the site needs it. It is framework-free, tested by calling it, and counted
+  against a coverage floor. **REQUIRED:** `writing-typescript`'s "Core logic" for what
+  core is handed rather than reads.
 - **A component** renders what it is handed. Logic that chooses what to show is a value
   core computes and the component receives as a prop.
 - **A page or layout** under `apps/web/src/app/` — **REQUIRED:** `building-app-routes`
