@@ -59,11 +59,11 @@ function newestMtimeMs(target: string): number {
  *
  * @remarks
  * A suite that serves the export runs after `pnpm build`, never instead of it, so that
- * whoever runs several of them builds once. Both halves are checked because the missing export and
- * the stale one fail differently: an `out/` from an earlier commit answers every
- * assertion below happily, about code that is no longer here. The file compared
- * is the export's own rather than `.next/BUILD_ID`, which a build that fails
- * while exporting has already written.
+ * whoever runs several of them builds once. Both halves are checked because the missing
+ * export and the stale one fail differently: an `out/` from an earlier commit answers
+ * every assertion happily, about code that is no longer here. The file compared is the
+ * export's own rather than `.next/BUILD_ID`, which a build that fails while exporting
+ * has already written.
  */
 export function assertFreshExport(): void {
   const entry = path.join(exportDirectory, "index.html");

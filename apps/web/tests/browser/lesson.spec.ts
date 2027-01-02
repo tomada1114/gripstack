@@ -15,6 +15,24 @@ function codeSizes(page: Page): Promise<number[]> {
     );
 }
 
+/**
+ * What is wider than its frame: the page itself, or a box in it that scrolls or cuts its
+ * content off, which the page's own width does not show. Text for a screen reader
+ * alone is 1px wide on purpose.
+ */
+function tooWide(page: Page): Promise<string[]> {
+  return page
+    .locator("html, main *:visible")
+    .evaluateAll((elements) =>
+      elements
+        .filter(
+          ({ scrollWidth, clientWidth }) =>
+            clientWidth > 1 && scrollWidth > clientWidth,
+        )
+        .map(({ outerHTML }) => outerHTML.slice(0, 200)),
+    );
+}
+
 it.describe("a lesson, step by step", () => {
   for (const locale of LOCALES) {
     for (const colorScheme of ["light", "dark"] as const) {
@@ -57,12 +75,7 @@ it.describe("a lesson, step by step", () => {
         await page.setViewportSize({ width, height: 640 });
 
         await walk(page, locale, async ({ id }) => {
-          const overflow = await page.evaluate(
-            () =>
-              document.documentElement.scrollWidth -
-              document.documentElement.clientWidth,
-          );
-          expect(overflow, id).toBeLessThanOrEqual(0);
+          expect(await tooWide(page), id).toEqual([]);
           for (const size of await codeSizes(page)) {
             expect(size, id).toBeGreaterThanOrEqual(12.5);
           }
