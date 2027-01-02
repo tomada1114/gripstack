@@ -2,6 +2,9 @@ import { contentPaths, parseRecording } from "@gripstack/contract";
 import type { LessonStep, RecordingEvent } from "@gripstack/player";
 import { useEffect } from "react";
 
+/** A connection that hangs never fails by itself, and a run waits for the recording. */
+const PATIENCE_MS = 10_000;
+
 /** Fetch the recording of a challenge. Whatever goes wrong, it can be tried again. */
 async function fetchRecording(
   itemId: string,
@@ -35,12 +38,16 @@ export function useRecording(
       return;
     }
     const abort = new AbortController();
+    const patience = setTimeout(() => {
+      onNews({ type: "recording-failed" });
+    }, PATIENCE_MS);
     void fetchRecording(wanted, abort.signal).then((event) => {
       if (!abort.signal.aborted) {
         onNews(event);
       }
     });
     return () => {
+      clearTimeout(patience);
       abort.abort();
     };
   }, [wanted, onNews]);

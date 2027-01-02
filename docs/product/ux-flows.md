@@ -200,7 +200,8 @@ to the right of the rest.
   never saw them; opening it does not put the challenge in the review. The tests stay.
 - While a run waits for the recording, the picks are held still: the run takes what is
   picked when the recording arrives.
-- After the recording failed, `テストを実行` fetches it again as `再試行` does.
+- After the recording failed, `テストを実行` fetches it again as `再試行` does. One that
+  has not arrived after 10 s counts as failed, so that no run waits for ever.
 - Opening the challenge again starts from run 1.
 
 ### 3.3 Lesson `slow-database` in full

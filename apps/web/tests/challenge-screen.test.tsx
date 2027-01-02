@@ -1,7 +1,14 @@
 import type { RecordingJson } from "@gripstack/contract";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 
 import { Lesson } from "@/components/lesson/lesson";
 import { LOCALES, type Locale } from "@/i18n/locales";
@@ -13,7 +20,7 @@ import { sampleLesson } from "./sample-lesson";
 const en = MESSAGES.en.Challenge;
 const RECORDING_ADDRESS = "/content/v1/recordings/sample-slow.json";
 
-const serve = vi.fn<(address: string) => Promise<Response>>();
+const serve = vi.fn<(address: string, init?: RequestInit) => Promise<Response>>();
 
 function open({
   locale = "en",
@@ -237,7 +244,17 @@ describe("a cleared challenge", () => {
     expect(screen.getByText(en.reasonsNext)).toBeVisible();
   });
 
-  it("leads on to the next theme, or to the top after the last one", async () => {
+  it("leads to the top after the last theme", async () => {
+    await clear();
+
+    expect(
+      within(screen.getByRole("main")).getByRole("link", {
+        name: MESSAGES.en.Lesson.close,
+      }),
+    ).toHaveAttribute("href", "/en");
+  });
+
+  it("leads on to the next theme", async () => {
     await clear({ nextTheme: "cache-invalidation" });
 
     expect(
@@ -339,6 +356,31 @@ describe("the recording of a challenge", () => {
 
     expect(screen.getByRole("heading", { name: en.tests })).toHaveFocus();
     await screen.findByText(/PostgreSQL/);
+  });
+
+  it("can be fetched again when a run waits for a connection that hangs", async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
+    const signals: (AbortSignal | null | undefined)[] = [];
+    serve.mockImplementationOnce((_, init) => {
+      signals.push(init?.signal);
+      return new Promise(() => undefined);
+    });
+    open();
+    run("member", "sorted");
+    expect(screen.queryByRole("button", { name: en.retry })).toBeNull();
+
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
+    vi.useRealTimers();
+
+    expect(screen.getByRole("radio", { name: /^both/ })).toBeEnabled();
+    expect(signals.map((signal) => signal?.aborted)).toStrictEqual([true]);
+    fireEvent.click(screen.getByRole("button", { name: en.retry }));
+    expect(await screen.findByText(en.reasonsNext)).toBeVisible();
   });
 
   it("is given up when the reader leaves the lesson", () => {
