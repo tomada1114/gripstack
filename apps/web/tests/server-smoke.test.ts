@@ -271,9 +271,14 @@ describe("the exported site, served as static files", () => {
 
     expect(files.length).toBeGreaterThan(0);
     expect(new Set(files.map((file) => file.origin))).toEqual(new Set([baseUrl]));
-    const sample = await fetch(files[0] ?? baseUrl);
-    expect(sample.status).toBe(200);
-    expect(sample.headers.get("content-type")).toContain("font/woff2");
+    const answers = await Promise.all(
+      [...new Set(files.map(String))].map(async (file) => {
+        const answer = await fetch(file);
+        await answer.arrayBuffer();
+        return `${String(answer.status)} ${answer.headers.get("content-type") ?? ""}`;
+      }),
+    );
+    expect(new Set(answers)).toEqual(new Set(["200 font/woff2"]));
   });
 
   it.each(["--strand:", "--glow-cleared:", "--radius-panel:", "--text-snippet:"])(

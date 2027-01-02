@@ -84,10 +84,5 @@ console.log(contrast(oklchToSrgb(0.556, 0, 0), oklchToSrgb(1, 0, 0)).toFixed(2))
 The last line is the check on the script itself: if it does not print `4.73`, the
 conversion is wrong, and no ratio it reports can be trusted.
 
-Record the result in the pull request as one row per pair and scheme:
-
-```text
-Pair                                      Scheme  Ratio   Needs
---muted-foreground on --background        light   4.73:1  4.5:1
---muted-foreground on --background        dark    7.63:1  4.5:1
-```
+Write the result into the design document's contrast table, one row per pair with its
+ratio in each scheme, as `SKILL.md` says under "Measuring contrast".

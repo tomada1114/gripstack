@@ -210,7 +210,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--ring);
+    outline: 3px solid var(--link);
     outline-offset: 3px;
   }
 

@@ -51,10 +51,8 @@ const dark = properties(
 
 const colours = tableUnder("## Colour").map(
   ([name = "", lightHex = "", darkHex = ""]) => {
-    const [token = "", mock = token] = [...name.matchAll(/`-{0,2}([\w-]+)`/g)].map(
-      (match) => match[1] ?? "",
-    );
-    return { token, mock, light: lightHex.slice(1, -1), dark: darkHex.slice(1, -1) };
+    const token = /^`([\w-]+)`/.exec(name)?.[1] ?? "";
+    return { token, light: lightHex.slice(1, -1), dark: darkHex.slice(1, -1) };
   },
 );
 
@@ -74,12 +72,11 @@ function contrast(one: string, other: string): number {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-/** The value the stylesheet gives a colour that the contrast table names. */
-function drawn(name: string, scheme: ReadonlyMap<string, string>): string {
-  const colour = colours.find(({ mock, token }) => mock === name || token === name);
-  const value = colour && (scheme.get(colour.token) ?? light.get(colour.token));
+/** The value the stylesheet gives a token that the contrast table names. */
+function drawn(token: string, scheme: ReadonlyMap<string, string>): string {
+  const value = scheme.get(token);
   if (value === undefined || !HEX.test(value)) {
-    throw new Error(`${name} has no #rrggbb value in globals.css`);
+    throw new Error(`${token} has no #rrggbb value in globals.css`);
   }
   return value;
 }
@@ -102,12 +99,14 @@ describe("the colours of globals.css", () => {
   });
 });
 
-const pairs = tableUnder("### Measured contrast").map(([pair = "", needs = ""]) => {
-  const [text = "", ground = ""] = [...pair.matchAll(/`([\w-]+)`/g)].map(
-    (match) => match[1] ?? "",
-  );
-  return { text, ground, needs: Number(needs) };
-});
+const pairs = tableUnder("### Measured contrast").map(
+  ([pair = "", needs = "", inLight = "", inDark = ""]) => {
+    const [text = "", ground = ""] = [...pair.matchAll(/`([\w-]+)`/g)].map(
+      (match) => match[1] ?? "",
+    );
+    return { text, ground, needs: Number(needs), inLight, inDark };
+  },
+);
 
 describe("the contrast of globals.css", () => {
   it("self-checks the formula against black on white", () => {
@@ -120,13 +119,14 @@ describe("the contrast of globals.css", () => {
   });
 
   it.each(pairs)(
-    "keeps $text on $ground at $needs or more",
-    ({ text, ground, needs }) => {
-      for (const scheme of [light, dark]) {
-        expect(
-          contrast(drawn(text, scheme), drawn(ground, scheme)),
-        ).toBeGreaterThanOrEqual(needs);
-      }
+    "keeps $text on $ground at the written ratios, $needs or more",
+    ({ text, ground, needs, inLight, inDark }) => {
+      const ratios = [light, dark].map((scheme) =>
+        contrast(drawn(text, scheme), drawn(ground, scheme)),
+      );
+
+      expect(ratios.map((ratio) => ratio.toFixed(2))).toEqual([inLight, inDark]);
+      expect(Math.min(...ratios)).toBeGreaterThanOrEqual(needs);
     },
   );
 });
@@ -171,6 +171,22 @@ describe("cn with the roles of globals.css", () => {
       expect(cn("rounded-md", role)).toBe(role);
     }
     expect(cn("shadow-xs", "shadow-raised")).toBe("shadow-raised");
+  });
+});
+
+// A declaration that reads a name nobody defines is dropped whole, without a warning:
+// a focus ring written that way is never drawn.
+describe("the variables of globals.css", () => {
+  it("defines every one it reads without a fallback", () => {
+    const defined = new Set(
+      [...stylesheet.matchAll(/(--[\w-]+)\s*:/g)].map((match) => match[1]),
+    );
+    const read = [...stylesheet.matchAll(/var\((--[\w-]+)\)/g)].map(
+      (match) => match[1],
+    );
+
+    expect(read.length).toBeGreaterThan(0);
+    expect(read.filter((name) => !defined.has(name))).toEqual([]);
   });
 });
 
