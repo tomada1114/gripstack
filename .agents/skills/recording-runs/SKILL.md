@@ -91,8 +91,11 @@ is one file under `apps/recorder/src/setups/`. The code of an option is not in i
 pinned version, which `RECORDER_TEST_SERVER` names for the tests alone:
 
 ```sh
-docker run --rm -e POSTGRES_HOST_AUTH_METHOD=trust -p 127.0.0.1:54316:5432 postgres:16.16
+docker run -d --rm --name recorder-postgres -e POSTGRES_HOST_AUTH_METHOD=trust \
+  -p 127.0.0.1:54316:5432 postgres:16.16
+until docker exec recorder-postgres pg_isready -h 127.0.0.1; do sleep 1; done
 RECORDER_TEST_SERVER=postgres://postgres@127.0.0.1:54316/postgres pnpm test:database
+docker stop recorder-postgres
 ```
 
 The same numbers on every machine rest on five things. Keep them when changing
@@ -104,7 +107,8 @@ The same numbers on every machine rest on five things. Keep them when changing
 - `ANALYZE` reads every row (`default_statistics_target = 10000`). By default it takes a
   random sample, and another sample can lead to another plan.
 - Each combination runs in a transaction that is rolled back, so that no index is left
-  for the next one. An option therefore cannot use `CREATE INDEX CONCURRENTLY`.
+  for the next one. An option therefore cannot use `CREATE INDEX CONCURRENTLY`, and one
+  that ends the transaction itself stops the recording.
 - An option whose code fails stops the recording. It is never a failed test.
 
 The pinned version is in three places that move together: `version` in the setup, the

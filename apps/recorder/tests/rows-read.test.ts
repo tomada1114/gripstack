@@ -78,6 +78,17 @@ describe("rowsReadIn", () => {
     ["an empty answer", []],
     ["a plan as text", ["Seq Scan on orders"]],
     ["a plan that was not executed", explained({ "Node Type": "Seq Scan" })],
+    [
+      "a step that does not say how often it ran",
+      explained({
+        "Node Type": "Limit",
+        "Actual Rows": 20,
+        "Actual Loops": 1,
+        Plans: [
+          { "Node Type": "Seq Scan", "Relation Name": "orders", "Actual Rows": 20 },
+        ],
+      }),
+    ],
   ])("refuses %s", (_, answer) => {
     expect(() => rowsReadIn(answer)).toThrow(
       expect.objectContaining({ code: "ERR_RECORDER_PLAN" }),

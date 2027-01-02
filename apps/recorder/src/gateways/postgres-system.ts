@@ -68,6 +68,9 @@ async function load(sql: Sql, setup: PostgresSetup): Promise<void> {
 async function apply(sql: Sql, pick: PickedOption): Promise<void> {
   try {
     await sql.unsafe(pick.code);
+    // Fails outside a transaction. An option that ended it would stay for every later
+    // run, and their results would be wrong without an error.
+    await sql.unsafe("SAVEPOINT applied");
   } catch (error) {
     throw new RecorderError(
       "ERR_RECORDER_OPTION",
@@ -96,9 +99,12 @@ export async function openPostgresSystem(
     server.unsafe(`DROP DATABASE IF EXISTS ${DATABASE} WITH (FORCE)`);
   let sql: Sql | undefined;
   const close = async (): Promise<void> => {
-    await sql?.end();
-    await dropDatabase();
-    await server.end();
+    try {
+      await sql?.end();
+      await dropDatabase();
+    } finally {
+      await server.end();
+    }
   };
 
   try {

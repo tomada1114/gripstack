@@ -1,11 +1,6 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    // Node runs these files as they are, by removing the types. A relative import
-    // therefore names the file with its extension, and syntax that needs a compiler is
-    // an error.
-    "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
     "types": ["node"]
   },
   "include": ["src", "tests"]

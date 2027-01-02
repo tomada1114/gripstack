@@ -1,6 +1,6 @@
 import process from "node:process";
 
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 import {
   openPostgresSystem,
@@ -45,10 +45,7 @@ describe("the slow-database challenge on PostgreSQL", () => {
       );
     }
     system = await openPostgresSystem(address, slowDatabase);
-  });
-
-  afterAll(async () => {
-    await system.close();
+    return () => system.close();
   });
 
   // The expected rows are the table in the requirements document.
@@ -120,5 +117,14 @@ describe("the slow-database challenge on PostgreSQL", () => {
       message: "The code of item-search/broken failed to run.",
     });
     expect(await system.run([])).toMatchObject({ "few-orders": fails(2_000_000) });
+  });
+
+  it("stops at an option that ends the transaction, which would outlive its run", async () => {
+    const committing = { ...btree, option: "committing", code: "COMMIT;" };
+
+    await expect(system.run([committing])).rejects.toMatchObject({
+      code: "ERR_RECORDER_OPTION",
+      message: "The code of item-search/committing failed to run.",
+    });
   });
 });

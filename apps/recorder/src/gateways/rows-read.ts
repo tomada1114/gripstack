@@ -7,9 +7,19 @@ function isPlanNode(value: unknown): value is PlanNode {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function countOf(node: PlanNode, key: string): number {
+/** A count that a step leaves out when there is nothing to count, such as a filter. */
+function countIfAny(node: PlanNode, key: string): number {
   const value = node[key];
   return typeof value === "number" ? value : 0;
+}
+
+/** A count every executed step has. Read as 0, a missing one would pass the test. */
+function countOf(node: PlanNode, key: string): number {
+  const value = node[key];
+  if (typeof value !== "number") {
+    throw new RecorderError("ERR_RECORDER_PLAN", `A step of the plan has no "${key}".`);
+  }
+  return value;
 }
 
 /**
@@ -24,8 +34,8 @@ function rowsOfStep(node: PlanNode): number {
   }
   const perLoop =
     countOf(node, "Actual Rows") +
-    countOf(node, "Rows Removed by Filter") +
-    countOf(node, "Rows Removed by Index Recheck");
+    countIfAny(node, "Rows Removed by Filter") +
+    countIfAny(node, "Rows Removed by Index Recheck");
   return perLoop * countOf(node, "Actual Loops");
 }
 

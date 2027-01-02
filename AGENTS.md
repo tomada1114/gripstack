@@ -109,6 +109,8 @@ apps/web/         # the site: Next.js, exported as static files
 ├── messages/       # one JSON catalog per locale, shaped by en.json
 └── tests/          # the site's tests; none sits beside the source
 apps/recorder/    # runs a challenge on the real product; never deployed
+packages/         # what programs share; each publishes src/index.ts and has its tests/
+└── contract/       # the shapes of the published JSON, and the parser of each
 scripts/          # repository automation in .mjs; runs on plain Node
 tests/            # the tests of the repository itself: its scripts, gates and boundaries
 ```

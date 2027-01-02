@@ -1,0 +1,8 @@
+{
+  "name": "@gripstack/contract",
+  "version": "0.0.0",
+  "description": "The shapes that the site, the API and every client agree on.",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts"
+}

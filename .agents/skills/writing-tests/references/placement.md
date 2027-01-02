@@ -45,9 +45,9 @@ file actually touches and which environment it needs — never from its name or 
 subject:
 
 - **`unit`** — a `.test.ts` file under any of those `tests/`, the default. The test
-  imports only `apps/web/src/**` (plus, as a deliberate exception, the pure-function
-  modules under `scripts/lib/`) and touches no filesystem, subprocess, or git. Node
-  environment, 5-second budget.
+  imports only the `src/` of its own project (plus, as a deliberate exception, the
+  pure-function modules under `scripts/lib/`) and touches no filesystem, subprocess, or
+  git. Node environment, 5-second budget.
 - **`component`** — a `.test.tsx` file under the same trees, selected by the extension
   alone. This is the only project running under jsdom, and the only one loading
   `apps/web/tests/dom-setup.ts`, which registers the DOM matchers and Testing Library's

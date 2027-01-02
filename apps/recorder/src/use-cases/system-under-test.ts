@@ -15,6 +15,9 @@ export interface SystemUnderTest {
    * that no run sees another's options. No picks at all is the state the reader starts
    * from.
    *
+   * Await one run before starting the next: they share the one system. Rejects when the
+   * code of an option does not run, because that is no result of any test.
+   *
    * @returns The results by test name.
    */
   run(picks: readonly PickedOption[]): Promise<Readonly<Record<string, TestResult>>>;

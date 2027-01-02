@@ -236,6 +236,7 @@ Traps that have cost time here:
   puts framework rules on `scripts/**` and `tests/**`.
 - The named blocks are the map: `source/shared-syntax`, `source/size-budget`,
   `public-api/explicit-surface`, `boundaries/workspace`,
+  `packages/relative-imports-carry-their-extension`,
   `boundaries/core-is-framework-free-and-imports-no-zone`, `boundaries/i18n-is-a-leaf`,
   `boundaries/components-import-only-core-and-i18n`,
   `boundaries/private-trees-are-not-importable`, `automation/node-scripts`,
