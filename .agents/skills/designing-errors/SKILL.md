@@ -99,6 +99,8 @@ what happened, and a copy breaks that.
   about each, which is the axis the vocabulary is built on, not by which provider
   produced it. Add a member there, once, rather than per implementation: a new member
   changes what every implementation promises.
+- Under `packages/**`, the prefix names the package: `ERR_CONTRACT_SHAPE` is
+  `packages/contract`'s.
 - Under `scripts/**`, the code carries the stage prefix of the check that raised it
   (`ERR_AGENTS_*` in `scripts/check-agents.mjs`, `ERR_LABELS_*` in
   `scripts/lib/labels-manifest.mjs`, `ERR_GIT_*`, `ERR_GH_*`), so the code alone —

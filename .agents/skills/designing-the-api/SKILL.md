@@ -82,8 +82,26 @@ accepted.
 
 ## The content JSON
 
-- Built from the lesson files into static files, one tree per display language.
+Built from the lesson files into static files. `packages/contract` holds the types, a
+parser for each file, and the addresses (`contentPaths`); use those, in the build and in
+every client.
+
+| File                                      | Holds                                                                                            |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `/content/v1/{lang}/themes.json`          | Every theme under its change, in order. One without a lesson is `preparing` and has only a title |
+| `/content/v1/{lang}/lessons/{theme}.json` | One lesson in one display language, without the results of its challenge                         |
+| `/content/v1/recordings/{itemId}.json`    | The results of one challenge. Outside the languages, because they are the same in all            |
+
 - It says what a lesson is, not how it looks: no HTML fragment, no CSS class, no colour.
+- **A text is a list of spans**, each prose or code, so that `(user_id)` inside a
+  sentence can be set as code without any client parsing a markup.
+- **The answer of a question is in the lesson; the answer of a challenge is not.** The
+  recording says which combination passes, and a second copy could disagree with what
+  was run.
+- **A parser drops a field it does not know and does not fail**, or adding a field would
+  break an installed app. For the same reason a value that is only a label, such as the
+  slug of a change or the language of a code file, is any string, and only what a client
+  has to branch on is a closed set.
 - The web renders from the same shape, which keeps it honest while no app exists.
 
 ## If something should be cached later

@@ -30,6 +30,11 @@
     // standard library for TypeScript's built-in lib files.
     "libReplacement": false,
     "noEmit": true,
+    // Node runs the commands of a package from the TypeScript itself, and resolves a
+    // relative import only when it is written with its extension.
+    "allowImportingTsExtensions": true,
+    // It also only takes the types away, so syntax that needs compiling is an error.
+    "erasableSyntaxOnly": true,
 
     // Repository automation (package checks, agent skills) must run
     // on plain Node before `pnpm install`, so it is authored as `.mjs`.

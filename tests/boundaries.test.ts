@@ -592,3 +592,33 @@ describe("every spelling of an import is seen", () => {
     ).resolves.toStrictEqual(["outwards"]);
   });
 });
+
+describe("Node can run a package's source as it is", () => {
+  async function extensionErrors(file: string, specifier: string): Promise<number> {
+    const results = await eslint.lintText(`import "${specifier}";\n`, {
+      filePath: path.join(repoRoot, file),
+    });
+    const messages = results.flatMap((result) => result.messages);
+    expect(messages.filter((message) => message.ruleId === null)).toStrictEqual([]);
+    return messages.filter((message) => message.ruleId === "no-restricted-imports")
+      .length;
+  }
+
+  it.each(["./lesson", "../lesson", "./lesson.js", "..", "."])(
+    "refuses %s, which only a bundler finds",
+    async (specifier) => {
+      await expect(
+        extensionErrors("packages/content/src/entities/a.ts", specifier),
+      ).resolves.toBe(1);
+    },
+  );
+
+  it.each([
+    ["a relative import with its extension", "packages/content/src/a.ts", "./b.ts"],
+    ["a package by name", "packages/content/src/a.ts", "@gripstack/contract"],
+    ["a library", "packages/content/src/a.ts", "yaml"],
+    ["the site, which a bundler builds", "apps/web/src/app/a.ts", "./b"],
+  ])("lets %s", async (_label, file, specifier) => {
+    await expect(extensionErrors(file, specifier)).resolves.toBe(0);
+  });
+});
