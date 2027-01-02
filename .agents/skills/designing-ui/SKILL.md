@@ -27,39 +27,37 @@ design document before styling, and compare the rendered screen with it afterwar
 ## The system, and where each part is
 
 The direction is settled. The design document opens with the **lock**: the reference,
-what is kept from it, what each colour means, what is rejected, and the one memorable
-move. A later screen adapts to the lock; it does not renegotiate it.
+what is kept from it, what each colour means, the media allowed, what is rejected, and
+the one memorable move.
 
 | You are deciding                           | Look it up in                                           |
 | ------------------------------------------ | ------------------------------------------------------- |
 | A colour                                   | The colour table, by the **Meaning** column, not by hue |
 | What a button, test, option or card is     | The component recipes, then `src/components/`           |
 | A radius, a shadow, a type size            | Shapes and Type, by the role of the element             |
-| How strongly something reacts to the input | The size of a response: small, medium, large, miss      |
+| How strongly something reacts to the input | The size of a response, by the event                    |
 | Width, margins, what fits without a scroll | Layout                                                  |
-| Whether a rule can be bent                 | The UX rules; each has an ID and a check                |
+| How a screen behaves and is operated       | The UX rules, cited by ID                               |
 | How it looks and moves when put together   | The working mocks, opened in a browser                  |
 
-Where a mock and the document disagree, the document wins. A stock shadcn/ui value still
-in `globals.css` for a token the document defines gives way to the document's value
-before a screen uses it.
+A stock shadcn/ui value still in `globals.css`, whatever the comment beside it says,
+gives way to the document's value before a screen uses it.
 
 ## Building a screen from it
 
-1. **Name the one thing the screen asks.** One main button, one question. A second blue
-   fill means that the screen is two screens.
+1. **Name the one thing the screen asks** (NAV-5, NAV-6). A second main button or a
+   second question means that it is two screens.
 2. **List its parts as recipes.** Every part is a recipe of the document or an ordinary
    control. Use the component when it exists; build it once, in `src/components/`, when
    it does not.
 3. **Style with tokens by role.** A value that is missing is a missing role: see the
    next section, and never write the raw value in the component.
-4. **Reserve the space** of whatever appears later: a button, a result, a reason.
-5. **Look at it** in both colour schemes, in both languages, at 320px and on a desktop,
-   and with reduced motion. Japanese and English wrap at different places.
+4. **List what appears later**, such as a button or a result, and reserve its space in
+   the first markup (PERF-3). Added afterwards, it moves everything around it.
+5. **Review it** as "Reviewing a screen" below says.
 
-A component knows no theme. Its texts, names and results arrive as props, so that the
-next lesson needs no new one. A lesson that seems to need its own screen needs other
-content: **BACKGROUND:** `authoring-lessons`.
+Texts, names and results arrive as props. Only a lecture figure belongs to one theme;
+every other component serves them all. **BACKGROUND:** `authoring-lessons`.
 
 ## Growing the system
 
@@ -72,24 +70,28 @@ other content; a variant of a recipe; a new recipe. For a variant or a new recip
 - Write the recipe, any new token with both its values and its meaning, and the reason
   into the design document **in the pull request that adds the component**. A component
   that the document does not know is how the next screen drifts.
-- Measure every new pair of colours (below).
+- Measure every new pair of colours (below), and add it to the document's contrast
+  table.
 
 A surface with no precedent, one that no recipe comes close to, is researched and not
 invented: [references/design-lock.md](references/design-lock.md).
 
 ## Lecture figures
 
-- One figure shows the one thing its slide says. Cover the heading and ask what the
-  figure is about; another answer than the heading means another figure.
-- Draw it from the document's vocabulary: lines, circles, squares, in the colours of
-  their meaning. What the slide is about is lit; everything else is quiet.
-- Its words come from the lesson's text files, so leave room for the longer language.
-- It has to read at 320px without shrinking the type below the smallest sizes in Type.
-  Show fewer rows, not smaller ones.
-- Motion explains a change or an order, runs once, and ends in the state that carries
-  the meaning: with reduced motion the reader sees only that last state.
+What a figure may be drawn from and what its colours mean are in the lock, its smallest
+type in Type, and its motion in the MOT rules. What is left to judge:
+
+- It shows the one thing its slide says. Cover the heading and ask what the figure is
+  about; if the answer is not the heading, draw another figure.
+- When it does not fit at 320px, show fewer rows, not smaller ones.
+- If it moves, its last state carries the meaning alone, because with reduced motion it
+  may be all the reader sees.
 - It is decoration to a screen reader when the slide's text says the same. When it says
-  more, it has a text alternative from the text files.
+  more, it has a text alternative from the lesson's text files.
+
+A choice that the document does not cover, such as how a lit row differs from the
+others, is settled on a real figure and written there with it, as "Growing the system"
+says.
 
 ## Foundation
 
@@ -162,10 +164,10 @@ them with [references/design-lock.md](references/design-lock.md)'s script.
   the pointer for enabled buttons. Keep that rule rather than adding `cursor-pointer`
   per component.
 - Focus is visible on every control; never remove a ring to tidy a field.
-- Motion is functional and short, and `prefers-reduced-motion` collapses all of it. A
-  wait state is one shared inline status, not a new spinner per screen.
-- Mobile is not a later pass: the column is fluid with a 16px gutter below the first
-  breakpoint, and no screen scrolls horizontally.
+- Motion, and what remains of it under `prefers-reduced-motion`, follows the MOT rules.
+  A wait state is one shared inline status, not a new spinner per screen.
+- Mobile is not a later pass: the column is fluid below the first breakpoint, and no
+  screen scrolls horizontally.
 
 ## Reviewing a screen
 
@@ -181,10 +183,11 @@ No gate sees what a screen looks like. The agent's part comes first:
 
 The human's part, asked once: in a single message, give the owner the command that
 starts a dev server on a free port (`pnpm dev --port <port>`) and the URL to open, and
-ask them to view the screen in light and in dark, at a mobile width, with reduced motion
-on, and by keyboard alone with the focus ring visible on every control — each compared
-against the lock. Asking ends your turn, and a server of yours is stopped before it
-does, so the owner starts this one. **REQUIRED:** `running-the-app` for the procedure.
+ask them to view the screen in light and in dark, in both languages (they wrap at
+different places), at 320px and on a desktop, with reduced motion on, and by keyboard
+alone with the focus ring visible on every control — each compared against the lock.
+Asking ends your turn, and a server of yours is stopped before it does, so the owner
+starts this one. **REQUIRED:** `running-the-app` for the procedure.
 
 The pull request carries what they saw, item by item, and "not reviewed" for any item
 nobody looked at — a green run never stands in for it.
