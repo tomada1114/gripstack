@@ -64,6 +64,13 @@ Add one with the code that fills it, never as an empty folder.
 Lint, the type check, the tests and the coverage floor find it by its path, so no config
 changes.
 
+**Node runs a package's TypeScript as it is** when a command such as the content build
+or the recorder starts: it takes the types away and does nothing else. So in
+`packages/`, and in an application that Node starts, a relative import carries its
+extension (`./lesson.ts`), and no syntax that needs compiling is used: no parameter
+properties, no namespaces. Without the extension the type check, the tests and the site
+still pass, and only the command fails, with `ERR_MODULE_NOT_FOUND`.
+
 ## Three domains, treated differently
 
 | Domain              | What it is                    | How it is modelled                                                                                                                                          |
