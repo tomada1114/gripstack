@@ -186,6 +186,11 @@ With no index at all, every query reads all rows and takes about 3 s. The test i
 number of rows read, because time differs on every run. Nothing sits between 400 and
 100,000 rows, so a limit of 1,000 separates pass from fail with room on both sides.
 
+The item search has no `ORDER BY`. With `ORDER BY created_at DESC LIMIT 20`, picking
+`(created_at)` for the history lets the planner walk that index in place of a full scan,
+and the reason shown for the B-tree on `(item)` would be wrong. Without it, all six
+combinations give the scans above.
+
 ### 4.2 Measured for later themes
 
 PostgreSQL 14.24, 2026-12-30. Two runs of the same script gave identical recordings.

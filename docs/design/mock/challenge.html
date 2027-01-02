@@ -315,7 +315,7 @@
                   : all,
             },
             {
-              t: "型番の部分一致検索がすぐ表示される",
+              t: "型番の部分一致検索の結果がすぐ表示される",
               ok: r.i === "ig",
               w:
                 r.i === "ib"
@@ -343,7 +343,7 @@
             )
             .join("");
           $("act").innerHTML = win
-            ? `<div class="clear"><b>クリア</b><p class="n">${S.n} 回目の実行で合格</p><p>インデックスは検索条件と並び順に合わせて選びます。(user_id, created_at) は会員ごとに日時順でソートされているため、その会員の最新の注文だけをすぐ取り出せます。注文が少なくても多くても読む量は変わりません。</p><p>型番の部分一致検索には、文字列を 3 文字ずつ切り出して登録する GIN（pg_trgm）を使います。</p></div><button class="re" id="re">もう一度解く</button>`
+            ? `<div class="clear"><b>クリア</b><p class="n">${S.n} 回目の実行で合格</p><p>インデックスは検索条件と並び順に合わせて選びます。(user_id, created_at) は会員ごとに日時順でソートされているため、その会員の最新の注文だけをすぐ取り出せます。注文が少なくても多くても読む量は変わりません。</p><p>型番の部分一致検索には、文字列の中の連続する 3 文字をすべて登録する GIN（pg_trgm）を使います。</p></div><button class="re" id="re">もう一度解く</button>`
             : `${done && S.n === 1 ? '<p class="hint">落ちた理由は次の実行から出ます。まず自分で考えてみてください。</p>' : ""}${Q.map(([t, g, o]) => `<h2 id="t-${g}">${t}</h2><div class="opts" role="radiogroup" aria-labelledby="t-${g}">${o.map(([k, c, y], n) => `<button role="radio" id="${k}" data-g="${g}" aria-checked="${S.sel[g] === k}" tabindex="${S.sel[g] === k || (!S.sel[g] && !n) ? 0 : -1}" ${busy ? "disabled" : ""}><code>${c}</code><span>${y}</span></button>`).join("")}</div>`).join("")}<button class="go" id="go" ${busy || !S.sel.h || !S.sel.i ? "disabled" : ""}>テストを実行</button>`;
         };
         const pick = (b) => {
