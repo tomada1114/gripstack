@@ -1,11 +1,13 @@
 import postgres, { type Sql } from "postgres";
 
-import { judgeRowsRead, type TestResult } from "../entities/test-result.ts";
+import { type TestResult } from "@gripstack/content";
+
+import { RecorderError } from "../entities/recorder-error.ts";
+import { judgeRowsRead } from "../entities/rows-read-verdict.ts";
 import {
   type PickedOption,
   type SystemUnderTest,
 } from "../use-cases/system-under-test.ts";
-import { RecorderError } from "./recorder-error.ts";
 import { rowsReadIn } from "./rows-read.ts";
 
 /** A test that runs one query and passes when it reads few enough rows. */

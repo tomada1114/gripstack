@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { judgeRowsRead } from "../src/entities/test-result.ts";
-import { RecorderError } from "../src/gateways/recorder-error.ts";
+import { judgeRowsRead } from "../src/entities/rows-read-verdict.ts";
+import { RecorderError } from "../src/entities/recorder-error.ts";
 import { rowsReadIn } from "../src/gateways/rows-read.ts";
 
 /** A plan as PostgreSQL 16.16 answers it, cut down to the keys that say what ran. */
