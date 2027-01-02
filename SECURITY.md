@@ -32,9 +32,9 @@ fixed on `main` and disclosed through a GitHub security advisory, crediting the 
 unless they ask not to be named.
 
 This policy covers Gripstack: this repository, and the site and API built from it once
-they are published. The scenes under `scenes/` contain vulnerable code on purpose,
-because that is what they teach. A scene's own flaw is not a vulnerability; a way for it
-to reach the real site, the API or another reader is.
+they are published. The lessons under `lessons/` contain flawed designs on purpose,
+because that is what they teach. A lesson's own flaw is not a vulnerability; a way for
+it to reach the real site, the API or another reader is.
 
 ## Supported versions
 

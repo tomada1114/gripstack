@@ -135,7 +135,7 @@ shows at start-up may hold names only.
 | Skill                   | Load it when you are working on                                                         |
 | ----------------------- | --------------------------------------------------------------------------------------- |
 | `structuring-packages`  | a package, a layer, a use case, an import between them                                  |
-| `authoring-scenes`      | a scene or theme under `scenes/`, its code, text or figure                              |
+| `authoring-lessons`     | a lesson under `lessons/`: its slides, questions, challenge, text or figure             |
 | `recording-runs`        | `record.json`, `apps/recorder`                                                          |
 | `storing-progress`      | a table, a migration, a write to D1, a backup                                           |
 | `designing-the-api`     | `/api/v1`, its client, the content JSON                                                 |

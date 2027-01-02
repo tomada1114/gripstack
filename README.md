@@ -2,15 +2,15 @@
 
 [![CI](https://github.com/tomada1114/gripstack/actions/workflows/ci.yml/badge.svg)](https://github.com/tomada1114/gripstack/actions/workflows/ci.yml)
 
-Break it. Fix it. Get a grip. A learning site, in Japanese and English, for engineering
-fundamentals: databases, security, APIs, system design and architecture.
+Designs that withstand change, decided by you. A learning site, in Japanese and English,
+for engineers who have to choose: when data grows, requirements change, someone attacks,
+data leaks, an outside service stops, or a person makes a mistake.
 
 ## What this is
 
-Every lesson is a small system with one symptom, such as one seat sold to two people.
-The reader causes the symptom, finds the line that allows it, picks a fix, and then
-learns its name. What the screen shows was recorded from real runs, on a real
-PostgreSQL, HTTP server or browser.
+Every lesson has a short lecture, a quiz, and a challenge: a system that one change has
+broken, and a list of failing tests. The reader decides on a design, runs the tests, and
+clears the challenge when all of them pass. The results were recorded from real runs.
 
 The site is not public yet. What it has to do is in
 [docs/product/requirements.md](docs/product/requirements.md), and the look in

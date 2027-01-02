@@ -63,7 +63,7 @@ to wait too long for their progress.
 
 ```text
 pull request
-  ├─ checks: types, import direction, scene rules, tests, main paths
+  ├─ checks: types, import direction, lesson rules, tests, main paths
   └─ a preview URL, which the owner opens
 merge
   └─ the checks again → migrations → the new program; if it goes wrong, the previous version
@@ -93,7 +93,7 @@ merge
 
 ## Before the first public release
 
-- All themes are ready, and the restore was rehearsed (`storing-progress`).
+- The first six themes are ready, and the restore was rehearsed (`storing-progress`).
 - A real login was measured on a preview against the CPU time limit.
 - The privacy page states what is stored and how long copies remain.
 - The dependency cooldown is back on. **REQUIRED:** `starting-an-app`.

@@ -15,17 +15,17 @@ description: >
 **Owns:** the contract between the server and any client, the content JSON included, and
 how that contract may change. **Does not own:** tables and SQL (`storing-progress`); who
 the user is (`authenticating-users`); the layers behind a route
-(`structuring-packages`); the names of error codes (`designing-errors`); what a scene
-says (`authoring-scenes`).
+(`structuring-packages`); the names of error codes (`designing-errors`); what a lesson
+says (`authoring-lessons`).
 
 ## Routes
 
 | Operation            | Route                                      |
 | -------------------- | ------------------------------------------ |
 | Read all my progress | `GET /api/v1/progress`                     |
-| A scene is solved    | `PUT /api/v1/solved-scenes/{sceneId}`      |
-| Put into review      | `PUT /api/v1/review-items/{sceneId}`       |
-| Take out of review   | `DELETE /api/v1/review-items/{sceneId}`    |
+| An item is solved    | `PUT /api/v1/solved-items/{itemId}`        |
+| Put into review      | `PUT /api/v1/review-items/{itemId}`        |
+| Take out of review   | `DELETE /api/v1/review-items/{itemId}`     |
 | Delete my account    | `DELETE /api/v1/account`                   |
 | Log in, log out      | `/api/auth/*`, owned by the library        |
 | Is it alive          | `GET /api/v1/health`, reaches the database |
@@ -42,7 +42,7 @@ says (`authoring-scenes`).
   and see someone else's data" cannot be written.
 - **Shapes are defined once**, in `packages/contract`, and used by the server and every
   client. The server validates everything it receives against them.
-- An unknown or unpublished `sceneId` is refused.
+- An unknown or unpublished `itemId` is refused.
 - **A write checks `Origin`**: the site's own, or the app's own. The authentication
   library protects only its own routes.
 - **Personal answers carry `Cache-Control: private, no-store`**, and no layer in front
@@ -55,12 +55,12 @@ says (`authoring-scenes`).
 
 ## What the client does when a save fails
 
-| Answer                   | Client                                                            |
-| ------------------------ | ----------------------------------------------------------------- |
-| No answer, or 5xx        | Up to 3 retries, further apart each time                          |
-| 429                      | Wait for the stated time, then retry                              |
-| 401, and every other 4xx | No retry: sending it again changes nothing                        |
-| Still failing            | One line under the scene with a button. The next scene stays open |
+| Answer                   | Client                                                         |
+| ------------------------ | -------------------------------------------------------------- |
+| No answer, or 5xx        | Up to 3 retries, further apart each time                       |
+| 429                      | Wait for the stated time, then retry                           |
+| 401, and every other 4xx | No retry: sending it again changes nothing                     |
+| Still failing            | One line under the item with a button. The next one stays open |
 
 Nothing is kept on the device, so closing the page then loses that one result. That is
 accepted.
@@ -82,8 +82,8 @@ accepted.
 
 ## The content JSON
 
-- Built from the scene files into static files, one tree per display language.
-- It says what a scene is, not how it looks: no HTML fragment, no CSS class, no colour.
+- Built from the lesson files into static files, one tree per display language.
+- It says what a lesson is, not how it looks: no HTML fragment, no CSS class, no colour.
 - The web renders from the same shape, which keeps it honest while no app exists.
 
 ## If something should be cached later
