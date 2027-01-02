@@ -131,7 +131,7 @@ compile-time assertions with `expectTypeOf` (`writing-tests`); the `.mjs` files 
 - Between packages and between the layers inside one, **REQUIRED:**
   `structuring-packages`.
 - A zone that hides modules publishes through one file, and that file names every symbol
-  it re-exports. `export *` is banned under `apps/web/src/` (`no-restricted-syntax`), so
+  it re-exports. `export *` is banned under every `src/` (`no-restricted-syntax`), so
   what a zone above may reach is exactly what a reviewer can read in that file's diff.
   Adding a symbol there is a decision about the zone's surface, not a re-export detail —
   and reaching past it into a private tree is what the boundary rules exist to stop.

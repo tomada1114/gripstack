@@ -554,10 +554,19 @@ describe("imports point inwards through the four layers", () => {
     ["gateways/a.ts", "../use-cases/b"],
     ["controllers/a.ts", "../presenters/b"],
     ["index.ts", "./gateways/b"],
+    ["use-cases/a.ts", "../entities"],
   ])("lets %s import %s", async (file, specifier) => {
     await expect(
       boundaryMessages(`packages/learning/src/${file}`, `import "${specifier}";`),
     ).resolves.toStrictEqual([]);
+  });
+
+  // An inner layer may import `../entities`, and that is this file when no folder has
+  // the name. Were it outside the layers, it could hand the outer ones on.
+  it("holds for a layer that is one file", async () => {
+    await expect(
+      boundaryMessages("packages/learning/src/entities.ts", 'import "./gateways/b";'),
+    ).resolves.toStrictEqual(["outwards"]);
   });
 
   it("holds in an application too", async () => {
@@ -574,6 +583,7 @@ describe("every spelling of an import is seen", () => {
     'export { b } from "../gateways/b";',
     'export * from "../gateways/b";',
     'export const b = import("../gateways/b");',
+    "export const b = import(`../gateways/b`);",
     'export type B = import("../gateways/b").B;',
     'export const b = require("../gateways/b");',
   ])("refuses %s", async (code) => {

@@ -130,7 +130,7 @@ export default defineConfig({
           // asynchronous Server Component is out of scope for both — see
           // `writing-tests`.
           environment: "jsdom",
-          include: ["tests/**/*.test.tsx", "apps/*/tests/**/*.test.tsx"],
+          include: ["tests/**/*.test.tsx", "{apps,packages}/*/tests/**/*.test.tsx"],
           exclude: [fixtures],
           setupFiles: ["./apps/web/tests/dom-setup.ts"],
           // No I/O here either: rendering a component and querying the

@@ -82,7 +82,8 @@ Run the narrowest check that can fail while you work, then `pnpm check:quick`, a
 | -------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | A module under `apps/` or `packages/`, or a component with a rendered test | `pnpm exec vitest run <project>/tests/<name>.test.ts` (`.tsx`) |
 | A catalog under `apps/web/messages/`                                       | `pnpm exec vitest run apps/web/tests/messages.test.ts`         |
-| An import that crosses a zone, a layer or a package                        | `pnpm exec vitest run tests/boundaries.test.ts`                |
+| An import that crosses a zone of the site                                  | `pnpm exec vitest run tests/boundaries.test.ts`                |
+| An import that crosses a layer or a package                                | `pnpm exec eslint <file>`                                      |
 | A page, layout or route under `apps/web/src/app/`, or any style            | `pnpm build && pnpm test:smoke`                                |
 | A script under `scripts/`                                                  | `pnpm exec vitest run tests/<script>.test.ts`                  |
 | A workflow under `.github/workflows/`                                      | `pnpm exec vitest run tests/workflows.test.ts`                 |

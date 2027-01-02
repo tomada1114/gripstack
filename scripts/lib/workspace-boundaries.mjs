@@ -13,7 +13,8 @@ import { repoRoot } from "./node-tools.mjs";
 const SCOPE = "@gripstack/";
 
 /**
- * The folders under a project's `src/` that are layers, from the innermost out.
+ * The folders under a project's `src/` that are layers, from the innermost out. A
+ * file of the same name is the layer too, because `../entities` names either one.
  * Anything else there, the entry file above all, is outside all of them.
  *
  * @type {readonly (readonly string[])[]}
@@ -47,7 +48,7 @@ function placeOf(relative) {
  * @returns {number} The index in {@link LAYERS}, and its length outside every layer.
  */
 function layerOf(inside) {
-  const folder = /^src\/([^/]+)/.exec(inside)?.[1] ?? "";
+  const folder = /^src\/([^/.]+)/.exec(inside)?.[1] ?? "";
   const index = LAYERS.findIndex((folders) => folders.includes(folder));
   return index === -1 ? LAYERS.length : index;
 }
@@ -110,6 +111,19 @@ function crossedBorder(file, specifier) {
   return specifier.startsWith(SCOPE) && to.inside === "" ? undefined : "private";
 }
 
+/**
+ * @param {import("eslint").Rule.Node | null | undefined} node
+ * @returns {string | undefined} The string a literal or a plain template spells.
+ */
+function textOf(node) {
+  if (node?.type === "Literal") {
+    return typeof node.value === "string" ? node.value : undefined;
+  }
+  return node?.type === "TemplateLiteral" && node.expressions.length === 0
+    ? (node.quasis[0]?.value.cooked ?? undefined)
+    : undefined;
+}
+
 /** @type {import("eslint").Rule.RuleModule} */
 export const workspaceBoundaries = {
   meta: {
@@ -134,10 +148,10 @@ export const workspaceBoundaries = {
       const node = /** @type {import("eslint").Rule.Node | null | undefined} */ (
         source
       );
-      if (node?.type !== "Literal" || typeof node.value !== "string") {
+      const specifier = textOf(node);
+      if (node == null || specifier === undefined) {
         return;
       }
-      const specifier = node.value;
       const messageId = crossedBorder(file, specifier);
       if (messageId !== undefined) {
         context.report({ node, messageId, data: { specifier } });
