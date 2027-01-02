@@ -191,7 +191,8 @@ to the right of the rest.
   Changing a pick keeps the last result until the next run.
 - **Cleared** replaces the heading, the decisions and the main button with the
   explanation of why the design works. Under it, `ほかの選択肢の理由` opens the reasons
-  of the options that fail, for a reader who never saw them. The tests stay.
+  of the options that fail, for a reader who never saw them; opening it does not put the
+  challenge in the review. The tests stay.
 - Opening the challenge again starts from run 1.
 
 ### 3.3 Lesson `slow-database` in full

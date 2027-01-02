@@ -673,6 +673,9 @@
         font-weight: 400;
         line-height: 1.65;
         color: var(--muted);
+      }
+
+      .q-reason.fresh {
         animation: fadeReason 0.18s ease-out;
       }
 
@@ -2105,7 +2108,7 @@
           queries: [
             { btn: "'%402%'", gram: "402" },
             { btn: "'%108%'", gram: "108" },
-            { btn: "'%x40%'", gram: "x40" },
+            { btn: "'%X40%'", gram: "x40" },
           ],
         },
         writeCost: {
@@ -2482,6 +2485,7 @@
         const quizState = LESSON.quiz.map(() => ({
           picked: null,
           opened: new Set(),
+          drawn: new Set(),
           solved: false,
           showAll: false,
         }));
@@ -2651,6 +2655,8 @@
                 const isAnswer = idx === q.answer;
                 const showCorrect = isAnswer && (isPicked || st.solved);
                 const showReason = st.opened.has(idx) || st.showAll;
+                const fresh = showReason && !st.drawn.has(idx);
+                if (fresh) st.drawn.add(idx);
                 const tabIdx = isPicked || (st.picked === null && idx === 0) ? 0 : -1;
                 const labelHtml = opt.code
                   ? `<code>${escapeHtml(opt.text)}</code>`
@@ -2669,7 +2675,7 @@
                   >
                     <span class="q-mark" aria-hidden="true">${showCorrect ? checkSvg() : ""}</span>
                     <span class="q-label">${labelHtml}</span>
-                    ${showReason ? `<span class="q-reason">${escapeHtml(opt.reason)}</span>` : ""}
+                    ${showReason ? `<span class="q-reason${fresh ? " fresh" : ""}">${escapeHtml(opt.reason)}</span>` : ""}
                   </button>
                 `;
               })
@@ -3004,6 +3010,7 @@
           const myToken = ++runToken;
           const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+          liveEl.textContent = "";
           chalState.runs += 1;
           chalState.ran = { ...chalState.sel };
           const results = evaluateChallenge(chalState.ran);
@@ -3178,6 +3185,10 @@
           if (chalState.running) {
             chalState.running = false;
             chalState.upto = LESSON.challenge.tests.length;
+          }
+          // A run left half way has its result; without this a passing one stays locked.
+          if (chalState.ran && evaluateChallenge(chalState.ran).every((r) => r.ok)) {
+            chalState.cleared = true;
           }
 
           updateProgress(route.step);

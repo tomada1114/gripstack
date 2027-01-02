@@ -51,7 +51,8 @@ by its ID.
   - Check: every recording has a source and its element is not empty; no component
     hard-codes an outcome; no test's text contains a time or a row count.
 - **FB-4**: After `テストを実行` every test's name is in view. Where the picks and the
-  tests do not fit together, the page scrolls the tests up as the run starts.
+  tests do not fit together, the page scrolls the tests up as the run starts, and once
+  more when the reasons push a name out of view.
   - Check: at `390x844` and at `320x640`, after a run with reasons, every test's name is
     in the viewport.
 
