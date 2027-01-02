@@ -38,8 +38,8 @@ Text that **explains** is a sentence in です・ます with a full stop. Text t
 | Reason of an option | です・ます             | What the system does in that case                            | `name のインデックスがないため、全行を読みます。`                         |
 | Challenge heading   | Plain past, no stop    | What changed and what trouble it causes; no solution         | `注文が増えて検索が遅くなった`                                            |
 | What to do          | `〜してください。`     | The goal, and what is picked                                 | `すべてのテストに合格するように、インデックスを 1 つずつ選んでください。` |
-| Test                | Plain present, no stop | The state, in the words of the user or operator              | `注文が多い会員の履歴もすぐ表示される`                                    |
-| Decision            | Noun phrase            | Which part, and what about it                                | `注文履歴のインデックス`                                                  |
+| Test                | Plain present, no stop | The state, in the words of the user or operator              | `注文が多い会員の最新の注文もすぐ表示される`                              |
+| Decision            | Noun phrase            | Which part, and what about it                                | `注文履歴（新しい順）のインデックス`                                      |
 | Reason of a failure | です・ます             | What goes wrong with this pick; not which pick is right      | `会員の注文を全件読んでからソートするため、注文が多いほど遅くなります。`  |
 | Explanation         | です・ます             | The principle first, then why this design passes; no praise  | `インデックスは検索条件と並び順に合わせて選びます。`                      |
 | Button              | Verb or noun, no stop  | What happens on the press; never `はい` or `OK`              | `テストを実行`                                                            |
