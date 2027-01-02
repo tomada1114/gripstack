@@ -3,7 +3,6 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
-  rmSync,
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
@@ -19,7 +18,13 @@ import {
 import { describe, expect, it } from "vitest";
 
 import { main } from "../src/cli.ts";
-import { edit, SAMPLE, sampleCopy, temporaryFolder } from "./sample-folder.ts";
+import {
+  edit,
+  practiceCopy,
+  SAMPLE,
+  sampleCopy,
+  temporaryFolder,
+} from "./sample-folder.ts";
 
 const SLUG = "slow-database";
 
@@ -42,39 +47,6 @@ function filesIn(folder: string): readonly string[] {
       (entry) => `/${path.relative(folder, path.join(entry.parentPath, entry.name))}`,
     )
     .sort();
-}
-
-/** Turn the finish of the sample into practice questions, which need no recording. */
-function practiceCopy(): string {
-  const lessons = sampleCopy();
-  const folder = path.join(lessons, SLUG);
-  for (const file of ["text/ja.md", "text/en.md"]) {
-    const text = readFileSync(path.join(folder, file), "utf8");
-    const question = text.slice(
-      text.indexOf("## question: third"),
-      text.indexOf("## challenge:"),
-    );
-    writeFileSync(
-      path.join(folder, file),
-      text.slice(0, text.indexOf("## challenge:")) +
-        question.replace("third", "fourth") +
-        question.replace("third", "fifth"),
-    );
-  }
-  const definition = readFileSync(path.join(folder, "lesson.yaml"), "utf8");
-  const question = definition.slice(
-    definition.indexOf("  - id: third"),
-    definition.indexOf("challenge:"),
-  );
-  writeFileSync(
-    path.join(folder, "lesson.yaml"),
-    `${definition.slice(0, definition.indexOf("challenge:"))}practice:\n` +
-      question.replace("third", "fourth") +
-      question.replace("third", "fifth"),
-  );
-  rmSync(path.join(folder, "code"), { recursive: true });
-  rmSync(path.join(folder, "record.json"));
-  return lessons;
 }
 
 describe("the content of a valid lesson", () => {

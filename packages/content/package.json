@@ -6,6 +6,7 @@
   "type": "module",
   "exports": "./src/index.ts",
   "devDependencies": {
+    "@gripstack/player": "workspace:*",
     "yaml": "^2.9.1"
   },
   "dependencies": {

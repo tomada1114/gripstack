@@ -24,6 +24,7 @@ const automationTests = [
   "apps/recorder/tests/run-command.test.ts",
   "packages/content/tests/content-build.test.ts",
   "packages/content/tests/lesson-files.test.ts",
+  "packages/content/tests/play-through.test.ts",
   "tests/apply-ruleset.test.ts",
   "tests/boundaries.test.ts",
   "tests/check-agents.test.ts",
