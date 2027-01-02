@@ -89,18 +89,30 @@ Time-based designs, such as a limit per day, take the clock as an input.
 ## The recorder on PostgreSQL
 
 What a challenge starts from (tables, seeded data, the query and the limit of each test)
-is one file under `apps/recorder/src/setups/`. The code of an option is not in it.
+is one file under `apps/recorder/src/setups/`, named for its theme in `SETUPS` of
+`run-command.ts`. The code of an option is not in it.
 
-`pnpm test:database` runs the recorder's tests. They need a disposable server of the
-pinned version, which `RECORDER_TEST_SERVER` names for the tests alone:
+Every command needs a disposable server of the pinned version:
 
 ```sh
 docker run -d --rm --name recorder-postgres -e POSTGRES_HOST_AUTH_METHOD=trust \
   -p 127.0.0.1:54316:5432 postgres:16.16
 until docker exec recorder-postgres pg_isready -h 127.0.0.1; do sleep 1; done
-RECORDER_TEST_SERVER=postgres://postgres@127.0.0.1:54316/postgres pnpm test:database
+
+server=postgres://postgres@127.0.0.1:54316/postgres
+pnpm record --server "$server" slow-database   # writes lessons/slow-database/record.json
+pnpm record:check --server "$server"           # records every lesson that has one again, and compares
+RECORDER_TEST_SERVER="$server" pnpm test:database   # the recorder's own tests
+
 docker stop recorder-postgres
 ```
+
+- `pnpm record` writes nothing when the results break a rule of the content build, such
+  as an `answer` that fails a test. It prints the results and the rule.
+- `pnpm record:check` ignores `recordedAt` alone. It fails on any other difference, and
+  CI runs it in the `database` job.
+- The server is named on the command line and is read from nowhere else.
+  `RECORDER_TEST_SERVER` is for the tests alone.
 
 The same numbers on every machine rest on five things. Keep them when changing
 `postgres-system.ts`:

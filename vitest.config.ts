@@ -20,6 +20,7 @@ const fixtures = "tests/fixtures/**";
 // their cost scales with the repository rather than with what they import, which
 // is exactly the case the short unit budget is not meant to cover.
 const automationTests = [
+  "apps/recorder/tests/run-command.test.ts",
   "packages/content/tests/content-build.test.ts",
   "packages/content/tests/lesson-files.test.ts",
   "tests/apply-ruleset.test.ts",
@@ -62,7 +63,10 @@ const smokeTests = ["apps/web/tests/server-smoke.test.ts"];
 // The suites that need a PostgreSQL server of the pinned version, which most checkouts
 // do not have. `pnpm run test:database` runs them, in a CI job of its own, and no
 // script a contributor owes does.
-const databaseTests = ["apps/recorder/tests/postgres-system.test.ts"];
+const databaseTests = [
+  "apps/recorder/tests/postgres-system.test.ts",
+  "apps/recorder/tests/slow-database-recording.test.ts",
+];
 
 // `apps/web/tsconfig.json` declares `paths: { "@/*": ["./src/*"] }`, and Vite reads
 // none of it — `paths` is a type-checker instruction, not a resolver one. A
@@ -176,9 +180,10 @@ export default defineConfig({
         test: {
           name: "database",
           include: databaseTests,
-          // Filling 2 million rows took 12 seconds and one run up to 10, measured on
-          // 4 cores on 2027-01-02. A CI runner is slower, and still well inside this.
-          testTimeout: 120_000,
+          // One test records a whole challenge twice, which took 104 seconds on 4 cores
+          // on 2027-01-02, 12 of each half to fill 2 million rows. A CI runner can be
+          // slower, and is still well inside this.
+          testTimeout: 360_000,
           hookTimeout: 120_000,
           // They share one server, and each drops the database it finds there.
           fileParallelism: false,

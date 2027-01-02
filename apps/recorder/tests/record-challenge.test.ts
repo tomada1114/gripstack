@@ -1,4 +1,5 @@
 import { type ChallengeDefinition, type TestResult } from "@gripstack/content";
+import { check } from "prettier";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -124,6 +125,14 @@ describe("recordChallenge", () => {
       message: "The lesson gives no code to run for item-search/wrong.",
     });
     expect(system.applied).toStrictEqual([]);
+  });
+});
+
+describe("recordingText", () => {
+  it("is formatted as the format check wants it", async () => {
+    const { measured } = await record(fakeSystem(needs));
+
+    expect(await check(recordingText(measured), { parser: "json" })).toBe(true);
   });
 });
 

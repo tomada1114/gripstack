@@ -13,29 +13,19 @@ import { type PickedOption } from "../src/use-cases/system-under-test.ts";
 // argument on to a test, so this one variable names a server for the tests.
 const address = process.env["RECORDER_TEST_SERVER"];
 
-const history = (option: string, columns: string): PickedOption => ({
+const userCreated: PickedOption = {
   decision: "history",
-  option,
-  code: `CREATE INDEX ON orders (${columns});`,
-});
-const user = history("user", "user_id");
-const created = history("created", "created_at");
-const userCreated = history("user-created", "user_id, created_at");
-const btree: PickedOption = {
-  decision: "item-search",
-  option: "btree",
-  code: "CREATE INDEX ON orders (item);",
-};
-const trigram: PickedOption = {
-  decision: "item-search",
-  option: "trigram",
-  code: "CREATE INDEX ON orders USING gin (item gin_trgm_ops);",
+  option: "user-created",
+  code: "CREATE INDEX ON orders (user_id, created_at);",
 };
 
-const passes = (rowsRead: number): object => ({ pass: true, measured: { rowsRead } });
-const fails = (rowsRead: number): object => ({ pass: false, measured: { rowsRead } });
+function itemSearch(option: string, code: string): PickedOption {
+  return { decision: "item-search", option, code };
+}
 
-describe("the slow-database challenge on PostgreSQL", () => {
+const withoutAnyIndex = { pass: false, measured: { rowsRead: 2_000_000 } };
+
+describe("a system on PostgreSQL", () => {
   let system: PostgresSystem;
 
   beforeAll(async () => {
@@ -48,81 +38,27 @@ describe("the slow-database challenge on PostgreSQL", () => {
     return () => system.close();
   });
 
-  // The expected rows are the table in the requirements document.
-  it("reads every order in every test before an index is picked", async () => {
-    expect(await system.run([])).toStrictEqual({
-      "few-orders": fails(2_000_000),
-      "many-orders": fails(2_000_000),
-      "partial-item": fails(2_000_000),
+  it("takes the picks of a run out again", async () => {
+    expect(await system.run([userCreated])).toMatchObject({
+      "few-orders": { pass: true },
     });
+    expect(await system.run([])).toMatchObject({ "few-orders": withoutAnyIndex });
   });
 
-  it.each([
-    {
-      picks: [user, btree],
-      few: passes(52),
-      many: fails(100_000),
-      partial: fails(2_000_000),
-    },
-    {
-      picks: [user, trigram],
-      few: passes(52),
-      many: fails(100_000),
-      partial: passes(17),
-    },
-    {
-      picks: [created, btree],
-      few: fails(934_992),
-      many: passes(381),
-      partial: fails(2_000_000),
-    },
-    {
-      picks: [created, trigram],
-      few: fails(934_992),
-      many: passes(381),
-      partial: passes(17),
-    },
-    {
-      picks: [userCreated, btree],
-      few: passes(20),
-      many: passes(20),
-      partial: fails(2_000_000),
-    },
-    {
-      picks: [userCreated, trigram],
-      few: passes(20),
-      many: passes(20),
-      partial: passes(17),
-    },
-  ])(
-    "measures $picks.0.option with $picks.1.option",
-    async ({ picks, few, many, partial }) => {
-      expect(await system.run(picks)).toStrictEqual({
-        "few-orders": few,
-        "many-orders": many,
-        "partial-item": partial,
-      });
-    },
-  );
-
   it("stops at an option that does not run, names it, and leaves nothing of the run", async () => {
-    const broken = {
-      ...btree,
-      option: "broken",
-      code: "CREATE INDEX ON missing (item);",
-    };
+    const broken = itemSearch("broken", "CREATE INDEX ON missing (item);");
 
     await expect(system.run([userCreated, broken])).rejects.toMatchObject({
       code: "ERR_RECORDER_OPTION",
       message: "The code of item-search/broken failed to run.",
     });
-    expect(await system.run([])).toMatchObject({ "few-orders": fails(2_000_000) });
+    expect(await system.run([])).toMatchObject({ "few-orders": withoutAnyIndex });
   });
 
   it("stops at an option that ends the transaction, which would outlive its run", async () => {
-    const committing = { ...btree, option: "committing", code: "COMMIT;" };
-
-    await expect(system.run([committing])).rejects.toMatchObject({
+    await expect(
+      system.run([itemSearch("committing", "COMMIT;")]),
+    ).rejects.toMatchObject({
       code: "ERR_RECORDER_OPTION",
       message: "The code of item-search/committing failed to run.",
     });
