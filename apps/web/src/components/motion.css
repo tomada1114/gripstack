@@ -62,6 +62,34 @@
   .step-in {
     animation: step-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
+
+  .appear {
+    animation: appear 0.18s ease-out;
+  }
+
+  .mark-lands {
+    animation: mark-lands 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .cleared-rises {
+    animation: step-in 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .burst {
+    position: absolute;
+    top: 3.5rem;
+    left: 6rem;
+    z-index: 30;
+    pointer-events: none;
+  }
+
+  .burst > i {
+    position: absolute;
+    width: 0.6875rem;
+    height: 0.6875rem;
+    opacity: 0;
+    animation: burst 0.95s cubic-bezier(0.15, 0.85, 0.3, 1);
+  }
 }
 
 @keyframes backdrop-drift {
@@ -91,12 +119,42 @@
   }
 }
 
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mark-lands {
+  0% {
+    transform: scale(0.35);
+  }
+
+  65% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes burst {
+  from,
+  60% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(var(--burst-x), var(--burst-y)) rotate(var(--burst-turn))
+      scale(0.3);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .backdrop-drift {
     animation: none;
   }
 
-  .backdrop-pulse {
+  .backdrop-pulse,
+  .burst {
     display: none;
   }
 }

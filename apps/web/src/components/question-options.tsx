@@ -1,0 +1,96 @@
+import type { ReactElement } from "react";
+
+import { cn } from "@/components/lib/utils";
+import { CheckMark } from "@/components/marks";
+import { RadioGroup, tabIndexOf } from "@/components/radio-group";
+
+export interface QuestionOption {
+  readonly id: string;
+  readonly text: string;
+  /** The text is code, and is set as code. */
+  readonly code?: boolean;
+  /** Present once the option's reason is open. */
+  readonly reason?: string | undefined;
+}
+
+interface QuestionOptionsProps {
+  readonly labelledBy: string;
+  readonly options: readonly QuestionOption[];
+  readonly picked: string | undefined;
+  /** The answer, once it was picked; until then the screen does not know it. */
+  readonly answer: string | undefined;
+  readonly onPick: (id: string) => void;
+}
+
+/**
+ * The options of one question. A picked one opens its reason inside its own frame.
+ *
+ * @remarks
+ * An option that is not the answer looks picked and nothing more: its reason is the
+ * reply, and the others stay open to be picked.
+ */
+export function QuestionOptions({
+  labelledBy,
+  options,
+  picked,
+  answer,
+  onPick,
+}: QuestionOptionsProps): ReactElement {
+  const pickedIndex = options.findIndex(({ id }) => id === picked);
+
+  return (
+    <RadioGroup labelledBy={labelledBy} arrows="focus" className="gap-2.5">
+      {options.map(({ id, text, code = false, reason }, index) => {
+        const isPicked = id === picked;
+        const isAnswer = id === answer;
+        const reasonId = `${labelledBy}-${id}-reason`;
+        return (
+          <div
+            key={id}
+            className={cn(
+              "relative rounded-control border-2 bg-card transition-colors has-[button:hover]:border-border-strong",
+              isPicked && "border-link bg-picked has-[button:hover]:border-link",
+              isAnswer &&
+                "border-recording-success bg-success-soft has-[button:hover]:border-recording-success",
+            )}
+          >
+            <button
+              type="button"
+              role="radio"
+              aria-checked={isPicked}
+              aria-describedby={reason === undefined ? undefined : reasonId}
+              tabIndex={tabIndexOf(index, pickedIndex)}
+              onClick={() => {
+                onPick(id);
+              }}
+              className="grid min-h-13 w-full grid-cols-[auto_1fr] items-center gap-3 rounded-control px-4 py-3 text-left text-control font-bold"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "grid size-6 place-items-center rounded-full border-2 border-border-strong",
+                  isPicked && "border-7 border-link",
+                  isAnswer && "border-0 bg-recording-success text-background",
+                )}
+              >
+                {isAnswer ? <CheckMark className="size-3.5" /> : null}
+              </span>
+              {code ? <code className="text-snippet font-semibold">{text}</code> : text}
+            </button>
+            {reason === undefined ? null : (
+              <p
+                id={reasonId}
+                className={cn(
+                  "appear mr-4 mb-3 ml-13 border-t pt-2 text-body text-pretty",
+                  isAnswer ? "text-foreground" : "text-muted-foreground",
+                )}
+              >
+                {reason}
+              </p>
+            )}
+          </div>
+        );
+      })}
+    </RadioGroup>
+  );
+}
