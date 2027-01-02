@@ -44,8 +44,8 @@ checkout, CI installs no hook, and the verifier skips under `CI`. `CI_ONLY_EXCEP
 holds `test`. That one is ci.yml's `Run tests without coverage` step, the
 `matrix.os != 'ubuntu-latest'` branch that keeps coverage collected exactly once should
 a second OS join the matrix; `check:source` runs `test:coverage`, the same suite plus
-the coverage floors, so a local run is not missing a gate. It also holds
-`test:database`, which needs a PostgreSQL server that a checkout does not come with.
+the coverage floors, so a local run is not missing a gate. It also holds `test:database`
+and `record:check`, which need a PostgreSQL server that a checkout does not come with.
 Adding an entry to either map is a claim to argue in the PR, and a stale one fails the
 suite — each key has to still name a real step on its own side.
 

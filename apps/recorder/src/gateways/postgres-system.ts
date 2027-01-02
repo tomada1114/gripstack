@@ -4,10 +4,8 @@ import { type TestResult } from "@gripstack/content";
 
 import { RecorderError } from "../use-cases/recorder-error.ts";
 import { judgeRowsRead } from "../entities/rows-read-verdict.ts";
-import {
-  type PickedOption,
-  type SystemUnderTest,
-} from "../use-cases/system-under-test.ts";
+import { type DisposableSystem } from "../use-cases/record-lesson.ts";
+import { type PickedOption } from "../use-cases/system-under-test.ts";
 import { rowsReadIn } from "./rows-read.ts";
 
 /** A test that runs one query and passes when it reads few enough rows. */
@@ -23,11 +21,6 @@ export interface PostgresSetup {
   /** Creates the tables and fills them, the same on every run. */
   readonly schemaAndData: string;
   readonly tests: Readonly<Record<string, RowsReadTest>>;
-}
-
-export interface PostgresSystem extends SystemUnderTest {
-  /** Drop the database this system made, and disconnect. */
-  close(): Promise<void>;
 }
 
 /** Made and dropped here, so that nothing else on the server is ever touched. */
@@ -95,7 +88,7 @@ async function measure(sql: Sql, test: RowsReadTest): Promise<TestResult> {
 export async function openPostgresSystem(
   address: string,
   setup: PostgresSetup,
-): Promise<PostgresSystem> {
+): Promise<DisposableSystem> {
   const server = connect(address);
   const dropDatabase = (): Promise<unknown> =>
     server.unsafe(`DROP DATABASE IF EXISTS ${DATABASE} WITH (FORCE)`);

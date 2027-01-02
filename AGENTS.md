@@ -43,6 +43,8 @@ pnpm content:build # checks every lesson and writes its JSON to apps/web/public/
 pnpm build         # exports the site to apps/web/out/; also type-checks the App Router entry points
 pnpm test:smoke    # serves apps/web/out/ from the last `pnpm build` and asserts over HTTP
 pnpm test:database # the recorder on a disposable PostgreSQL; CI runs it, no other script does
+pnpm record        # runs a challenge on that PostgreSQL and writes its record.json: `recording-runs`
+pnpm record:check  # records again and compares with what is committed; CI runs it too
 pnpm agents:check  # skill links, skill contents, AGENTS.md size, document links, MCP pins
 pnpm hooks:verify  # is the pre-commit hook really installed; `pnpm hooks:install` repairs it
 pnpm clean         # remove build and tool caches; `pnpm clean:deep` also removes node_modules

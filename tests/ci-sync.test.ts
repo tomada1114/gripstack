@@ -40,6 +40,10 @@ const CI_ONLY_EXCEPTIONS = new Map<string, string>([
     "test:database",
     "It needs a PostgreSQL server of the pinned version, which a checkout does not come with. ci.yml starts one as a service; locally it is run by whoever changes the recorder.",
   ],
+  [
+    "record:check",
+    "It needs the same PostgreSQL server as test:database, and runs beside it in ci.yml.",
+  ],
 ]);
 
 /** Read a named package script, rejecting an absent or non-string command. */
