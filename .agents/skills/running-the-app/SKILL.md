@@ -19,9 +19,8 @@ AGENTS.md's "Running a server without taking over the developer's" states and th
 follows; writing a page (`building-app-routes`); a smoke assertion's body and file
 (`writing-tests`); the visual review of a screen (`designing-ui`).
 
-No browser and no E2E harness, deliberately — `apps/web/tests/server-smoke.test.ts`
-records the decision. Nothing here adds one, and proposing one is a dependency and a
-gate change, not a step of a check.
+Two suites look at the exported site for you: the smoke test over HTTP, and the browser
+tests in a real Chromium. Observe by hand only what neither asserts.
 
 ## Evidence, cheapest first
 
@@ -31,16 +30,39 @@ Stop at the first tier that shows what the change does.
    on a port the OS picks, refuses a stale export, and stops the server itself. When it
    covers the behavior, it is the whole answer; when a lasting assertion would, add one
    there instead of observing by hand.
-2. **A server of your own, then `curl`.** For what the suite does not ask: a page's
+2. **`pnpm build && pnpm test:browser`.** Layout, focus, history, contrast: see "The
+   browser tests" below. Here too, a lasting assertion is better than a look.
+3. **A server of your own, then `curl`.** For what the suite does not ask: a page's
    HTML, a status code, a header. See "Starting and stopping your own server" below.
-3. **The next-devtools MCP server.** This repository registers it in `.mcp.json` for
+4. **The next-devtools MCP server.** This repository registers it in `.mcp.json` for
    Claude Code and in `.codex/config.toml` for Codex, which loads that file only for a
    project you trust. It answers only for a `next dev` server: errors with source-mapped
    stacks, the route list, compilation issues across every route, and the project path
    the server runs from.
-4. **A browser tool the host provides**, for what only a client shows: behavior after
+5. **A browser tool the host provides**, for what only a client shows: behavior after
    hydration, a console error, a focus move. Use it only when it neither opens a window
    on the developer's screen nor takes focus; otherwise this tier is the human's.
+
+## The browser tests
+
+`apps/web/tests/browser/*.spec.ts`, run by Playwright and not by Vitest. Each worker
+serves `apps/web/out/` on a free port and stops it, and a stale export is refused, so
+`pnpm build` comes first. CI runs them in a job of their own; `check:source` does not,
+because they need a browser.
+
+- **On a developer's machine**, once per Playwright version:
+  `pnpm --filter @gripstack/web exec playwright install --only-shell chromium`. It goes
+  to a cache in the home directory. CI's `pnpm test:browser:setup` also installs system
+  packages with `sudo`.
+- **In a cloud session** the download may be blocked and a Chromium is usually there
+  already, of another version than Playwright asks for. Name it:
+  `BROWSER_TEST_EXECUTABLE=/opt/pw-browsers/chromium pnpm test:browser`. CI decides when
+  the two differ.
+- **One test**: `pnpm test:browser -g "fits 320px"`, and `--last-failed` after a red
+  run. `--trace on` keeps a trace of each test in `apps/web/test-results/`, which Git
+  ignores.
+- It is headless and takes no focus. Do not pass `--headed` or `--ui` on a developer's
+  screen.
 
 ## Starting and stopping your own server
 

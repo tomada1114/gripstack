@@ -81,6 +81,13 @@ subject:
   `apps/recorder` leaves out the gateways. Logic that can be tested without a server
   goes into a function of its own with a `unit` test.
 
+A test that needs a real browser joins none of the five. It is a `.spec.ts` under
+`apps/web/tests/browser/`, which Playwright runs: `pnpm build && pnpm test:browser`, and
+ci.yml's `browser` job. It imports `it` from `site.ts`, which serves the export, and
+takes the texts it expects from the published lesson and the catalogs. jsdom has no
+layout, so a width, a coordinate, a contrast or the browser's own back button is tested
+there, and everything else stays in `component`, which is faster and needs no build.
+
 The two directions fail differently, which is why `automation` is a list rather than a
 glob. Forgetting to register a test that does I/O leaves it in `unit`, where the short
 budget makes it time out loudly rather than pass on a budget nobody chose. Listing a

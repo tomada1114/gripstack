@@ -41,7 +41,8 @@ pnpm test          # tests only; one file: pnpm exec vitest run apps/web/tests/<
 pnpm test:coverage # tests with the coverage floors enforced
 pnpm content:build # checks every lesson and writes its JSON to apps/web/public/; `pnpm build` and `pnpm dev` start with it
 pnpm build         # exports the site to apps/web/out/; also type-checks the App Router entry points
-pnpm test:smoke    # serves apps/web/out/ from the last `pnpm build` and asserts over HTTP
+pnpm test:smoke    # serves the last `pnpm build` and asserts over HTTP
+pnpm test:browser  # drives the last build in a real browser: `running-the-app`
 pnpm test:database # the recorder on a disposable PostgreSQL; CI runs it, no other script does
 pnpm record        # runs a challenge on that PostgreSQL and writes its record.json: `recording-runs`
 pnpm record:check  # records again and compares with what is committed; CI runs it too
@@ -89,6 +90,7 @@ Run the narrowest check that can fail while you work, then `pnpm check:quick`, a
 | An import that crosses a zone of the site                                  | `pnpm exec vitest run tests/boundaries.test.ts`                |
 | An import that crosses a layer or a package                                | `pnpm exec eslint <file>`                                      |
 | A page, layout or route under `apps/web/src/app/`, or any style            | `pnpm build && pnpm test:smoke`                                |
+| Layout, focus or history of a screen, or its contrast                      | `pnpm build && pnpm test:browser`                              |
 | A gateway or a setup under `apps/recorder/src/`                            | `pnpm test:database`, with the server `recording-runs` names   |
 | A lesson or the theme list under `lessons/`                                | `pnpm content:build`                                           |
 | A script under `scripts/`                                                  | `pnpm exec vitest run tests/<script>.test.ts`                  |
