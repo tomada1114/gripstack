@@ -113,7 +113,8 @@ apps/web/         # the site: Next.js, exported as static files
 apps/recorder/    # runs a challenge on the real product; never deployed
 packages/         # what programs share; each publishes src/index.ts and has its tests/
 ├── content/        # the rules of a lesson, and the build that turns lessons into JSON
-└── contract/       # the shapes of the published JSON, and the parser of each
+├── contract/       # the shapes of the published JSON, and the parser of each
+└── player/         # how a lesson advances: one state machine, for every client
 lessons/          # the material: themes.yaml, and a folder per lesson
 scripts/          # repository automation in .mjs; runs on plain Node
 tests/            # the tests of the repository itself: its scripts, gates and boundaries

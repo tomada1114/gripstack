@@ -480,6 +480,29 @@ describe("packages/ knows no screen, no host and no application", () => {
   });
 });
 
+describe("the state machine of a lesson needs nothing but the published JSON", () => {
+  it.each([
+    ["another package", "@gripstack/content"],
+    ["a library", "yaml"],
+    ["a library under a scope", "@gripstack-tools/x"],
+    ["a module of Node", "node:fs"],
+  ])("refuses %s", async (_label, specifier) => {
+    await expect(
+      boundaryMessages("packages/player/src/x.ts", `import "${specifier}";`),
+    ).resolves.toStrictEqual(["dependency"]);
+  });
+
+  it.each([
+    ["the contract", "packages/player/src/x.ts", "@gripstack/contract"],
+    ["a file of its own", "packages/player/src/x.ts", "./question.ts"],
+    ["the test runner in a test", "packages/player/tests/x.test.ts", "vitest"],
+  ])("allows %s", async (_label, file, specifier) => {
+    await expect(
+      boundaryMessages(file, `import "${specifier}";`),
+    ).resolves.toStrictEqual([]);
+  });
+});
+
 describe("a package is reached through its published entry", () => {
   it.each([
     ["an application", "apps/web/src/components/x.tsx"],

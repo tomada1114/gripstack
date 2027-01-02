@@ -249,7 +249,8 @@ Traps that have cost time here:
   `scripts/lib/workspace-boundaries.mjs`, because the text of a specifier cannot tell
   the edges between packages and layers apart: `../../player` is a folder of the same
   package from one depth and another package from the next. A new layer folder or a new
-  host library is an entry in its `LAYERS` or `HOST`.
+  host library is an entry in its `LAYERS` or `HOST`, and what a package that may import
+  almost nothing is left with is its entry in `ONLY`.
 - `tests/boundaries.test.ts` drives that rule through the real configuration, with files
   that are not on disk. For the site it asserts the zone edges from the module graph,
   and it pins zones rather than files. An exhaustive list of the modules under

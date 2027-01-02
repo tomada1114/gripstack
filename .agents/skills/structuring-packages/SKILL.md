@@ -40,6 +40,8 @@ lessons/      the teaching material itself: data, not code of the site
 
 - `player`, `learning`, `content` and `contract` know no screen, no HTTP server, no
   database and no Cloudflare API. `apps/mobile` will import them as they are.
+- `player` imports `contract` and nothing else, no library either. Enforced by: `ONLY`
+  in `scripts/lib/workspace-boundaries.mjs`.
 - A package is reached through its published entry only: `@gripstack/<package>`, which
   its `package.json` maps to `src/index.ts`. Nothing imports an application.
 - The package names and borders are a proposal that the first six themes test. Moving a

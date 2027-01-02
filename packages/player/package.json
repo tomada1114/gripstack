@@ -1,0 +1,11 @@
+{
+  "name": "@gripstack/player",
+  "version": "0.0.0",
+  "description": "How a lesson advances, for every client.",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@gripstack/contract": "workspace:*"
+  }
+}
