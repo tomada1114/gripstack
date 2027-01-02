@@ -144,6 +144,7 @@ shows at start-up may hold names only.
 | `building-screens`      | the states a screen renders and its accessibility                           |
 | `designing-ui`          | the design system: a token, a component, a lecture figure, any styling      |
 | `localizing-ui`         | a UI string, a catalog under `messages/`, a module under `src/i18n/`        |
+| `writing-japanese-copy` | Japanese a reader sees, in a lesson or the UI                               |
 | `designing-errors`      | an error type or an `ERR_*` code                                            |
 | `running-the-app`       | evidence from a running server that no test asserts                         |
 | `writing-repo-scripts`  | a `.mjs` under `scripts/`                                                   |

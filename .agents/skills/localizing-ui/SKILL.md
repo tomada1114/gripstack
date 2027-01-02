@@ -17,7 +17,7 @@ renders it — `messages/*.json`, the typed key union in `src/i18n/messages.ts`,
 locale-aware modules under `src/i18n/`. **Does not own:** the shape of a page or layout,
 or the static export (`building-app-routes`); how a rendered test is written and which
 vitest project it joins (`writing-tests`); TypeScript idiom inside a module
-(`writing-typescript`).
+(`writing-typescript`); how a Japanese string is worded (`writing-japanese-copy`).
 
 ## A tree full of Japanese is not a violation
 
