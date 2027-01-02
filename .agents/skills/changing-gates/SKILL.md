@@ -7,7 +7,7 @@ description: >
   workflow is proposed, a step is added to check:source or ci.yml, a lefthook stage or
   glob changes, an ESLint rule or a vitest project is added or loosened, or the question
   is which gate would have caught a change - including what none of them sees, such as
-  anything needing a browser.
+  the host the site is deployed to.
 ---
 
 # Changing Gates
@@ -45,9 +45,10 @@ holds `test`. That one is ci.yml's `Run tests without coverage` step, the
 `matrix.os != 'ubuntu-latest'` branch that keeps coverage collected exactly once should
 a second OS join the matrix; `check:source` runs `test:coverage`, the same suite plus
 the coverage floors, so a local run is not missing a gate. It also holds `test:database`
-and `record:check`, which need a PostgreSQL server that a checkout does not come with.
-Adding an entry to either map is a claim to argue in the PR, and a stale one fails the
-suite — each key has to still name a real step on its own side.
+and `record:check`, which need a PostgreSQL server that a checkout does not come with,
+and `test:browser` with its `test:browser:setup`, which need a browser. Adding an entry
+to either map is a claim to argue in the PR, and a stale one fails the suite — each key
+has to still name a real step on its own side.
 
 A gate without a documented source-only exception is therefore three edits: the package
 script, the `check:source` composition, and the matching `ci.yml` step. The suite fails
@@ -67,7 +68,8 @@ in a script the hook and CI both call, never in a mechanism only one agent has.
 
 ## What no gate here sees
 
-No check here boots a browser, and only one boots a server: `pnpm run test:smoke` serves
+One check boots a browser, `pnpm run test:browser`, in a CI job of its own. It sees the
+screens it walks through in Chromium and no other engine. `pnpm run test:smoke` serves
 the `apps/web/out/` of the last `pnpm build` with `scripts/serve-export.mjs` and asserts
 over `fetch` that `/` answers 200 with both languages whatever the `Accept-Language`,
 that `/ja/` and `/en/` carry the right `<html lang>`, metadata and visible text, that a

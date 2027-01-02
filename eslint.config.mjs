@@ -126,6 +126,7 @@ export default defineConfig([
     "**/out/",
     "**/next-env.d.ts",
     "**/coverage/",
+    "**/test-results/",
     ".claude/skills/",
     ".claude/worktrees/",
     "tests/fixtures/",

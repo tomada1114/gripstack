@@ -19,8 +19,8 @@
     }
   },
   "scripts": {
-    "clean": "node scripts/clean.mjs apps/web/.next apps/web/out apps/web/public/content apps/web/tsconfig.tsbuildinfo apps/recorder/tsconfig.tsbuildinfo coverage .eslintcache tsconfig.tsbuildinfo",
-    "clean:deep": "node scripts/clean.mjs apps/web/.next apps/web/out apps/web/public/content apps/web/tsconfig.tsbuildinfo apps/recorder/tsconfig.tsbuildinfo coverage .eslintcache tsconfig.tsbuildinfo dist apps/web/node_modules apps/recorder/node_modules node_modules",
+    "clean": "node scripts/clean.mjs apps/web/.next apps/web/out apps/web/test-results apps/web/public/content apps/web/tsconfig.tsbuildinfo apps/recorder/tsconfig.tsbuildinfo coverage .eslintcache tsconfig.tsbuildinfo",
+    "clean:deep": "node scripts/clean.mjs apps/web/.next apps/web/out apps/web/test-results apps/web/public/content apps/web/tsconfig.tsbuildinfo apps/recorder/tsconfig.tsbuildinfo coverage .eslintcache tsconfig.tsbuildinfo dist apps/web/node_modules apps/recorder/node_modules node_modules",
     "dev": "pnpm run content:build && pnpm --filter @gripstack/web run dev",
     "content:build": "node packages/content/src/cli.ts --lessons lessons --out apps/web/public",
     "record": "node apps/recorder/src/main.ts",
@@ -35,6 +35,8 @@
     "test:watch": "vitest --project=unit --project=component --project=automation",
     "test:coverage": "vitest run --coverage --project=unit --project=component --project=automation",
     "test:smoke": "vitest run --project=smoke",
+    "test:browser": "pnpm --filter @gripstack/web exec playwright test",
+    "test:browser:setup": "pnpm --filter @gripstack/web exec playwright install --with-deps --only-shell chromium",
     "test:database": "vitest run --project=database",
     "test:related": "vitest related --run --project=unit --project=component --project=automation",
     "agents:check": "node scripts/check-agents.mjs",

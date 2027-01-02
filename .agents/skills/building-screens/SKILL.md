@@ -158,9 +158,12 @@ fallback is the bug this skill exists for, not a placeholder. **REQUIRED:**
   `pnpm build && pnpm test:smoke`, and by opening it.
 - jsdom computes no layout, focus ring or contrast. Those are `designing-ui`'s
   "Reviewing a screen", the agent part and the human part.
-- No axe, no browser and no E2E harness, deliberately — the same decision
-  `apps/web/tests/server-smoke.test.ts` records. Proposing one is a dependency and a
-  gate change, not part of a screen.
+- What needs a real browser has a test under `apps/web/tests/browser/`: axe on every
+  step in both languages and schemes, no horizontal scrolling from 320px on, controls of
+  44px, focus and history, and a button that keeps its place. `walk` in `lesson-page.ts`
+  goes through a lesson and calls back on every step, so a new kind of step joins the
+  existing checks by being walked. Run them with `pnpm build && pnpm test:browser`.
+  **REQUIRED:** `running-the-app` › The browser tests, for the browser they need.
 
 ## Checklist
 

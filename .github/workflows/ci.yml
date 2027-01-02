@@ -153,3 +153,36 @@ jobs:
       # edited by hand or left behind by a change of its options.
       - name: Compare the committed recordings with new ones
         run: pnpm run record:check --server postgres://postgres@127.0.0.1:5432/postgres
+
+  # What only a real browser shows: layout, focus, history, contrast. A job of its own,
+  # because the browser is a download that no other check needs.
+  browser:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install the browser
+        run: pnpm run test:browser:setup
+
+      # The `static` job builds the same site. Handing its export over would make this
+      # job wait for that whole one, and the build takes seconds.
+      - name: Build
+        run: pnpm run build
+
+      - name: Run the browser tests
+        run: pnpm run test:browser
