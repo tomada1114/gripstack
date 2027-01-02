@@ -1,6 +1,29 @@
 unfinished: true
-lecture: []
-quiz: []
+lecture:
+  - id: full-scan
+  - id: btree
+  - id: column-order
+  - id: trigram
+  - id: write-cost
+quiz:
+  - id: reads-all-rows
+    options:
+      - id: where-email
+      - id: where-name
+      - id: order-by-email
+    answer: where-name
+  - id: phone-book
+    options:
+      - id: surname
+      - id: full-name
+      - id: first-name
+    answer: first-name
+  - id: read-the-plan
+    options:
+      - id: every-row
+      - id: index
+      - id: waiting
+    answer: every-row
 challenge:
   id: orders-slow
   tests:
