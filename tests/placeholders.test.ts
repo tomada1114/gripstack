@@ -18,8 +18,7 @@ import { readText, repoRoot, walk } from "./repo-tree";
 // works through. A new app replaces each site the inventory names below and
 // deletes that row from EXPECTED_INVENTORY; it is finished when the list is
 // empty and this suite is green — an empty list then means no identity string
-// or open product/design decision of this template survived. `starting-an-app`
-// owns the order and the values to write in; this file owns the list.
+// or open product/design decision of this template survived.
 
 /**
  * Every template identity string or marker for a decision a new app must settle.
@@ -59,8 +58,7 @@ import { readText, repoRoot, walk } from "./repo-tree";
  * project rewrites or deletes on day one, and `localizing-ui` quotes
  * `ja.json`'s `localeCount` as its worked example of plural categories, so a
  * needle for it would put inventory rows on a skill whose subject is ICU
- * plurals rather than this template's identity. `starting-an-app` sends a
- * renaming project to that copy by hand instead.
+ * plurals rather than this template's identity.
  *
  * The last two entries are decisions the template leaves open on purpose:
  * the design direction and the product. `src/app/globals.css` ships stock
@@ -108,8 +106,7 @@ const PLACEHOLDERS = [
  *
  * The product and design-direction rows sit outside that count:
  * a template's product description carries the product marker; the stylesheet and
- * `docs/design.md` carry the other until a new app settles its direction,
- * which `starting-an-app` sequences after the rename.
+ * `docs/design.md` carry the other until a new app settles its direction.
  */
 const EXPECTED_INVENTORY = ["src/app/globals.css: DESIGN DIRECTION: UNSETTLED"];
 
@@ -167,8 +164,8 @@ describe("the badge and advisory URLs", () => {
   // it would pass on a badge URL missing its workflow filename. This pins each
   // URL by its shape instead — path segments and filename — with owner and
   // repository left open on purpose: a renamed project writes its own slug in,
-  // and pinning this template's would make the rename `starting-an-app`
-  // documents impossible to finish with a green suite. The slug itself is the
+  // and pinning this template's would make the rename impossible to finish
+  // with a green suite. The slug itself is the
   // inventory's job, one row per file.
   it.each([
     [

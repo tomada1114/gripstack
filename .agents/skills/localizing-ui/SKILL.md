@@ -17,8 +17,7 @@ renders it — `messages/*.json`, the typed key union in `src/i18n/messages.ts`,
 locale-aware modules under `src/i18n/`. **Does not own:** the shape of a page, layout,
 Route Handler or `src/proxy.ts` (`building-app-routes`); how a rendered test is written
 and which vitest project it joins (`writing-tests`); TypeScript idiom inside a module
-(`writing-typescript`); dropping a locale when turning this template into an app
-(`starting-an-app`).
+(`writing-typescript`).
 
 ## A tree full of Japanese is not a violation
 
@@ -160,9 +159,6 @@ in `src/proxy.ts` changes; neither names a locale.
 Locale negotiation is `next-intl`'s middleware reading the request's `Accept-Language`
 header and its locale cookie, and nothing more — no domain routing, no geolocation, no
 stored per-user preference. Do not describe one that is not there.
-
-**REQUIRED:** `starting-an-app` for _dropping_ a locale; that is a different list and it
-owns it.
 
 ## What to run
 

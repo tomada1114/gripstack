@@ -114,7 +114,7 @@ with something else belongs in AGENTS.md, which every agent reads.
   needs into `references/<topic>.md`, linked with a relative path one level deep.
 - When an example uses code that an app may delete, state the rule in one sentence and
   give the example in the next. Whoever removes that code can then delete the example
-  and keep a rule that still reads. **BACKGROUND:** `starting-an-app`.
+  and keep a rule that still reads.
 
 ## A script inside a skill
 
