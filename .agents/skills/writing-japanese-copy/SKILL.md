@@ -6,8 +6,9 @@ description: >
   explanation, button, error, empty state), developer terms kept as developers say them,
   the habits that make a short technical sentence read as machine-written and how to
   rewrite them, and the notation of numbers, spaces, commas and code. Use when writing,
-  translating or reviewing Japanese in a lesson's text/ja.md or in messages/ja.json, or
-  when a text is called unnatural, stiff, hard to follow or AI-like.
+  translating or reviewing Japanese in a lesson's text/ja.md or in
+  apps/web/messages/ja.json, or when a text is called unnatural, stiff, hard to follow
+  or AI-like.
 ---
 
 # Writing Japanese Copy

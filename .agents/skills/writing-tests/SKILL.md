@@ -15,8 +15,8 @@ description: >
 what it covers, its name, the interface it asserts through, how it fakes the world, and
 compile-time assertions. **Does not own:** the shape of the error classes a test asserts
 against (`designing-errors`); where the code under test belongs (`building-app-routes`);
-the order of work on a `src/` change, failing test first (`developing-test-first`); what
-a gate file may contain (`changing-gates`).
+the order of work on an `apps/web/src/` change, failing test first
+(`developing-test-first`); what a gate file may contain (`changing-gates`).
 
 ## Read first, when it applies
 
@@ -44,12 +44,13 @@ surface, and that surface is the seam:
   wrapper around it asserts what the handler passed on without counting calls.
 - **A synchronous Server Component**, rendered under jsdom through Testing Library, with
   the context a Server Component tree would have supplied passed explicitly:
-  `NextIntlClientProvider` with a `locale` and the real `messages/en.json`.
-  `tests/home-page.test.tsx` is the model, and it queries by role and accessible name
-  rather than by class or test id. The page under test carries no `"use client"` —
-  `building-app-routes` explains why hooks alone would not make it one — so what makes
-  it renderable here is that it is synchronous, not that it runs on the client. An
-  asynchronous Server Component is deliberately out of scope — no gate here renders one.
+  `NextIntlClientProvider` with a `locale` and the real `apps/web/messages/en.json`.
+  `apps/web/tests/home-page.test.tsx` is the model, and it queries by role and
+  accessible name rather than by class or test id. The page under test carries no
+  `"use client"` — `building-app-routes` explains why hooks alone would not make it one
+  — so what makes it renderable here is that it is synchronous, not that it runs on the
+  client. An asynchronous Server Component is deliberately out of scope — no gate here
+  renders one.
 - **A port with more than one implementation**, through one contract suite: the behavior
   every implementation owes, written once and called once per implementation with a
   harness that builds what each case needs. A new implementation adds a call, never a
@@ -72,11 +73,12 @@ expect(error.code).toBe("ERR_SCHEMA_MISMATCH");
 
 **BACKGROUND:** `designing-errors` explains why `message` is not a contract.
 
-Code under `src/` reports an expected failure as a `Result`'s error branch rather than
-by throwing, so assert on the returned value — `rejects.toThrow` on a call that is
-supposed to resolve to a failure passes only when the contract is already broken. Check
-that an error propagates through the whole call chain (a `code` reaching the HTTP status
-a caller sees), and that cleanup runs on the failure path too, not only on success.
+Code under `apps/web/src/` reports an expected failure as a `Result`'s error branch
+rather than by throwing, so assert on the returned value — `rejects.toThrow` on a call
+that is supposed to resolve to a failure passes only when the contract is already
+broken. Check that an error propagates through the whole call chain (a `code` reaching
+the HTTP status a caller sees), and that cleanup runs on the failure path too, not only
+on success.
 
 ## Expected values come from outside the code
 
@@ -85,8 +87,9 @@ example, the spec — never recomputed the way the implementation computes it.
 `expect(add(a, b)).toBe(a + b)` passes by construction: it restates the implementation
 and can never disagree with it, even when the implementation is wrong. Write the number,
 string, or object you expect by hand, or take it from a source outside the function
-under test. A message catalog read from disk is the same idea: `tests/messages.test.ts`
-asserts against `messages/*.json` rather than against what a bundler resolved.
+under test. A message catalog read from disk is the same idea:
+`apps/web/tests/messages.test.ts` asserts against `apps/web/messages/*.json` rather than
+against what a bundler resolved.
 
 ## Edge cases to sweep every time
 
@@ -100,8 +103,8 @@ value outside the closed set the app ships.
 Use `it.each([...])` for input/output variations, labelled through the `%s`/`%p`
 placeholders in the title rather than a bare index. When the table is a mapping the
 source states too, close it with `as const satisfies` so a new union member fails to
-compile until the table covers it — `MESSAGE_KEYS` in `tests/messages.test.ts` is the
-model.
+compile until the table covers it — `MESSAGE_KEYS` in `apps/web/tests/messages.test.ts`
+is the model.
 
 ## Fixtures and isolation
 
@@ -119,8 +122,8 @@ model.
   `afterEach` whose only body is `vi.restoreAllMocks()` is noise that hides the cleanup
   a test actually needs. Anything the runner does not know about — a timer, a listener,
   a temp directory, a child process, a rendered DOM tree — is still cleaned up
-  explicitly, including after a failure. `tests/dom-setup.ts` is where the jsdom
-  project's own `cleanup` is wired, once, rather than per file.
+  explicitly, including after a failure. `apps/web/tests/dom-setup.ts` is where the
+  jsdom project's own `cleanup` is wired, once, rather than per file.
 
 ## Independence
 
@@ -129,7 +132,7 @@ dependence on timezone, locale, CPU count, or wall-clock time.
 
 Nothing is left as `it.skip`/`it.todo` on `main`, and a flaky test is fixed rather than
 retried. Enforced by: the `vitest/*` rules in `eslint.config.mjs`'s `tests/vitest-rules`
-block, which covers `tests/**/*.ts` and `tests/**/*.tsx` alike.
+block, which covers the tests of the repository and of each application alike.
 
 ## Fakes over mocks
 

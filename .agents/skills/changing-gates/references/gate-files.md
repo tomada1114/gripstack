@@ -215,13 +215,13 @@ Traps that have cost time here:
   resolves to the same module. Every `ZONE` entry therefore carries a `./../**` twin of
   each `../**` pattern; a bare specifier still cannot start with `./..`, so the twin is
   exactly as safe as the pattern it doubles.
-- The `@/*` alias `tsconfig.json` declares is a third spelling of the same module, and
-  it needs no anchor: no bare package name can start with `@/`, since an empty scope is
-  not legal. It still needs its own entry — a zone left without an `@/` twin is a
-  boundary the alias walks straight through — which is why `zonePatterns()` generates
-  all six forms per zone. A resolver added later (a bundler, a test runner) reads
-  neither `paths` nor this config, and has to be told about the alias separately, the
-  way `vitest.config.ts`'s `resolve.alias` is.
+- The `@/*` alias `apps/web/tsconfig.json` declares is a third spelling of the same
+  module, and it needs no anchor: no bare package name can start with `@/`, since an
+  empty scope is not legal. It still needs its own entry — a zone left without an `@/`
+  twin is a boundary the alias walks straight through — which is why `zonePatterns()`
+  generates all six forms per zone. A resolver added later (a bundler, a test runner)
+  reads neither `paths` nor this config, and has to be told about the alias separately,
+  the way `vitest.config.ts`'s `resolve.alias` is.
 - A `group` accepts `!` negations, and the **last matching entry wins**. That is how to
   state a zone's surface as an allow-list — every module of the zone, then a negation
   for the one it publishes — rather than a deny-list naming each private module, which
@@ -232,9 +232,9 @@ Traps that have cost time here:
   it stops turning off the stylistic rules that would fight Prettier, and the two gates
   then disagree about the same file.
 - `eslint-config-next` states its rule blocks against `**/*`; this config re-scopes each
-  to the `src/` tree on the way in. Spreading a new shared config in unscoped puts
-  framework rules on `scripts/**` and `tests/**`.
-- The named blocks are the map: `src/shared-syntax`, `src/size-budget`,
+  to the `apps/web/src/` tree on the way in. Spreading a new shared config in unscoped
+  puts framework rules on `scripts/**` and `tests/**`.
+- The named blocks are the map: `source/shared-syntax`, `source/size-budget`,
   `public-api/explicit-surface`,
   `boundaries/core-is-framework-free-and-imports-no-zone`, `boundaries/i18n-is-a-leaf`,
   `boundaries/components-import-only-core-and-i18n`,
@@ -245,10 +245,10 @@ Traps that have cost time here:
   way — the name is what a reader, and ESLint's own config inspector, has to identify it
   by.
 - `tests/boundaries.test.ts` asserts those same edges from the module graph, and it pins
-  zones rather than files. An exhaustive list of the modules under `src/` failed on
-  every legal new file, which teaches its reader to edit the meta-test until the day
-  that edit hides something real; a table of zones fails only on a change that needs a
-  boundary decision — a new zone, or a module at the root of `src/`.
+  zones rather than files. An exhaustive list of the modules under `apps/web/src/`
+  failed on every legal new file, which teaches its reader to edit the meta-test until
+  the day that edit hides something real; a table of zones fails only on a change that
+  needs a boundary decision — a new zone, or a module at the root of `apps/web/src/`.
 - `vitest.config.ts` runs four projects — `unit`, `component` (jsdom), `automation`,
   `smoke` — and coverage is collected once for the whole run, never per project. `smoke`
   is omitted from the positive `unit`, `component`, `automation` lists in `test`,
@@ -257,7 +257,8 @@ Traps that have cost time here:
   value of any threshold, are `writing-tests`. What belongs here is that `extends: true`
   is what carries the shared `allowOnly`/restore/unstub settings into a project: a
   hand-written project object without it drops them silently.
-- `next.config.ts` is a gate as well as a build config: `agentRules: false` is what
-  stops `next dev` appending to AGENTS.md behind the author. Removing it makes a
-  hand-written source of truth a tool rewrites. `output: "export"` is what makes the
-  build refuse a page that needs the request.
+- `apps/web/next.config.ts` is a gate as well as a build config: `agentRules: false` and
+  `experimental.agentUpgrade: false` are what stop `next dev` writing an
+  `apps/web/AGENTS.md` behind the author, and each holds back a block of its own.
+  Removing either adds instructions nobody here wrote. `output: "export"` is what makes
+  the build refuse a page that needs the request.

@@ -1,22 +1,22 @@
 ---
 name: developing-test-first
 description: >
-  Use when changing behavior under src/ - adding a function or a component state, or
-  fixing a bug - to settle the order of work: which zone the code goes in, the failing
-  test before the implementation, proving with pnpm exec vitest run that it fails for
-  the right reason, the smallest change that turns it green, refactoring with the gates
-  on, the regression test a bug fix starts from, and landing test and code in one
-  commit. Also when a test written after the code only restates what the code does.
+  Use when changing behavior under apps/web/src/ - adding a function or a component
+  state, or fixing a bug - to settle the order of work: which zone the code goes in, the
+  failing test before the implementation, proving with pnpm exec vitest run that it
+  fails for the right reason, the smallest change that turns it green, refactoring with
+  the gates on, the regression test a bug fix starts from, and landing test and code in
+  one commit. Also when a test written after the code only restates what the code does.
 ---
 
 # Developing Test First
 
-**Owns:** the order of work on a behavior change under `src/` — where the code goes, the
-failing test before it, the proof that the test fails, the smallest change that passes,
-the refactor, and the commit. **Does not own:** how a test is written, which file and
-vitest project it joins, and compile-time assertions (`writing-tests`); which file a
-page or layout is (`building-app-routes`); what `src/core/` may not read
-(`writing-typescript`); the map from a changed path to its check (AGENTS.md's
+**Owns:** the order of work on a behavior change under `apps/web/src/` — where the code
+goes, the failing test before it, the proof that the test fails, the smallest change
+that passes, the refactor, and the commit. **Does not own:** how a test is written,
+which file and vitest project it joins, and compile-time assertions (`writing-tests`);
+which file a page or layout is (`building-app-routes`); what `apps/web/src/core/` may
+not read (`writing-typescript`); the map from a changed path to its check (AGENTS.md's
 "Validating a change").
 
 A test written after the code asserts whatever the code happens to do. It passes on its
@@ -33,21 +33,22 @@ Decide this before the test: the zone decides which interface the test drives. T
 and the direction imports run in are AGENTS.md's "Architecture"; this is only what each
 means for the order of work.
 
-- **A decision** — a rule, a calculation, a state transition — goes in `src/core/`. It
-  is framework-free, tested by calling it, and counted against the `src/` coverage
-  floor. **REQUIRED:** `writing-typescript`'s "Core logic" for what core is handed
-  rather than reads.
+- **A decision** — a rule, a calculation, a state transition — goes in
+  `apps/web/src/core/`. It is framework-free, tested by calling it, and counted against
+  the `apps/web/src/` coverage floor. **REQUIRED:** `writing-typescript`'s "Core logic"
+  for what core is handed rather than reads.
 - **A component** renders what it is handed. Logic that chooses what to show is a value
   core computes and the component receives as a prop.
-- **A page or layout** under `src/app/` — **REQUIRED:** `building-app-routes` for which
-  file it is and what moves out of it.
+- **A page or layout** under `apps/web/src/app/` — **REQUIRED:** `building-app-routes`
+  for which file it is and what moves out of it.
 
 The test follows the zone: call the core function, render the component under jsdom.
 
 ## Red: the test first
 
 - Write the test for the behavior a caller observes, through the zone's surface, before
-  touching `src/`. **REQUIRED:** `writing-tests` for the body, the file and its project.
+  touching `apps/web/src/`. **REQUIRED:** `writing-tests` for the body, the file and its
+  project.
 - Write the edge cases now, as `it.each` rows. A case added after green is written
   against what the code returns, which is the failure this order exists to prevent.
 - One behavior per cycle. A batch of tests followed by a batch of code leaves no single
@@ -58,8 +59,8 @@ The test follows the zone: call the core function, render the component under js
 
 ## Prove it fails, for the right reason
 
-Run the one file — `pnpm exec vitest run tests/<name>.test.ts`, or `.test.tsx` for a
-component — and read the failure. Red alone is not the proof; the reason is.
+Run the one file — `pnpm exec vitest run apps/web/tests/<name>.test.ts`, or `.test.tsx`
+for a component — and read the failure. Red alone is not the proof; the reason is.
 
 | The run reports                                                          | Counts as red                                                  |
 | ------------------------------------------------------------------------ | -------------------------------------------------------------- |
@@ -95,13 +96,13 @@ Then widen the check from the one file to the narrowest one for what changed. Th
 for an exact path is in AGENTS.md's "Validating a change", which wins wherever this
 summary disagrees with it:
 
-| What changed                                                       | Run                                                     |
-| ------------------------------------------------------------------ | ------------------------------------------------------- |
-| A module with an in-process test — core, server, i18n, a component | `pnpm exec vitest run tests/<name>.test.ts` (or `.tsx`) |
-| An import that crosses a zone boundary                             | `pnpm exec vitest run tests/boundaries.test.ts`         |
-| Anything only a running server shows — a page, a layout, styles    | `pnpm build`, then `pnpm test:smoke`                    |
-| Any of the above, before the commit                                | `pnpm check:quick`                                      |
-| A new file under a coverage floor, or before the pull request      | `pnpm test:coverage`, then `pnpm check:source`          |
+| What changed                                                       | Run                                                              |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| A module with an in-process test — core, server, i18n, a component | `pnpm exec vitest run apps/web/tests/<name>.test.ts` (or `.tsx`) |
+| An import that crosses a zone boundary                             | `pnpm exec vitest run tests/boundaries.test.ts`                  |
+| Anything only a running server shows — a page, a layout, styles    | `pnpm build`, then `pnpm test:smoke`                             |
+| Any of the above, before the commit                                | `pnpm check:quick`                                               |
+| A new file under a coverage floor, or before the pull request      | `pnpm test:coverage`, then `pnpm check:source`                   |
 
 ## Fixing a bug
 

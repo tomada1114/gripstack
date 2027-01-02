@@ -2,17 +2,17 @@
 name: designing-errors
 description: >
   Covers the shape of an error type and the vocabulary of its `code` string, in both
-  src/** and scripts/**, where a stage prefix such as ERR_AGENTS_* or ERR_LABELS_* is
-  reported on stderr. Use when adding or changing an Error subclass, choosing or
-  renaming an ERR_* code, deciding what an error may carry and what it must never carry
-  (a credential, request content), wiring an AbortSignal rejection reason, or writing
-  the PR line that a changed code needs.
+  apps/web/src/** and scripts/**, where a stage prefix such as ERR_AGENTS_* or
+  ERR_LABELS_* is reported on stderr. Use when adding or changing an Error subclass,
+  choosing or renaming an ERR_* code, deciding what an error may carry and what it must
+  never carry (a credential, request content), wiring an AbortSignal rejection reason,
+  or writing the PR line that a changed code needs.
 ---
 
 # Designing Errors
 
 **Owns:** the shape of an error type and the vocabulary of `code` strings, in both
-`src/**` and `scripts/**`. **Does not own:** general type-system judgment
+`apps/web/src/**` and `scripts/**`. **Does not own:** general type-system judgment
 (`writing-typescript`); how an error is asserted in a test (`writing-tests`); the HTTP
 status and response body a code is answered with (`building-app-routes`); the full
 stderr message shape for repository automation (`writing-repo-scripts` — the `ERR_`
@@ -94,11 +94,11 @@ what happened, and a copy breaks that.
 
 - `ERR_` prefix, `SCREAMING_SNAKE_CASE`, describing the failure rather than the function
   that raised it (`ERR_UPSTREAM_TIMEOUT`, not `ERR_FETCH_FAILED`).
-- Under `src/**`, the prefix after `ERR_` names the layer the code belongs to, and the
-  layer owns its union in one file. Group its members by what a caller can _do_ about
-  each, which is the axis the vocabulary is built on, not by which provider produced it.
-  Add a member there, once, rather than per implementation: a new member changes what
-  every implementation promises.
+- Under `apps/web/src/**`, the prefix after `ERR_` names the layer the code belongs to,
+  and the layer owns its union in one file. Group its members by what a caller can _do_
+  about each, which is the axis the vocabulary is built on, not by which provider
+  produced it. Add a member there, once, rather than per implementation: a new member
+  changes what every implementation promises.
 - Under `scripts/**`, the code carries the stage prefix of the check that raised it
   (`ERR_AGENTS_*` in `scripts/check-agents.mjs`, `ERR_LABELS_*` in
   `scripts/lib/labels-manifest.mjs`, `ERR_GIT_*`, `ERR_GH_*`), so the code alone —

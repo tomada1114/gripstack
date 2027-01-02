@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Serve the exported site in out/ on the loopback address, the way a static host
-// does. `pnpm start` runs it, and tests/server-smoke.test.ts imports it. It follows
-// the configuration the site is deployed with where the two can be compared: a page
-// answers at its trailing slash, the same path without one redirects, and a missing
-// path is the exported 404 page with status 404.
+// Serve the exported site in apps/web/out/ on the loopback address, the way a
+// static host does. `pnpm start` runs it, and apps/web/tests/server-smoke.test.ts
+// imports it. It follows the configuration the site is deployed with where the two can
+// be compared: a page answers at its trailing slash, the same path without one
+// redirects, and a missing path is the exported 404 page with status 404.
 //
 // Run it as `pnpm start --port <port>`; it does not end. It needs no git work tree.
 import console from "node:console";
@@ -127,17 +127,21 @@ export function portFrom(args) {
 }
 
 if (import.meta.main) {
-  const out = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "out");
+  const out = path.join(
+    path.dirname(fileURLToPath(import.meta.url)),
+    "..",
+    "apps/web/out",
+  );
   if (existsSync(path.join(out, "index.html"))) {
     const server = createExportServer(out);
     server.listen(portFrom(process.argv.slice(2)), HOST, () => {
       const address = server.address();
       const port = typeof address === "object" ? address?.port : undefined;
-      console.log(`Serving out/ on http://${HOST}:${String(port)}`);
+      console.log(`Serving apps/web/out/ on http://${HOST}:${String(port)}`);
     });
   } else {
     console.error(
-      "ERR_SERVE_NO_EXPORT: there is no exported site to serve.\nExpected: out/index.html\nActual: missing\nNext: pnpm build",
+      "ERR_SERVE_NO_EXPORT: there is no exported site to serve.\nExpected: apps/web/out/index.html\nActual: missing\nNext: pnpm build",
     );
     process.exitCode = 1;
   }

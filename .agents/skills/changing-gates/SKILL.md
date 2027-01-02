@@ -67,9 +67,9 @@ in a script the hook and CI both call, never in a mechanism only one agent has.
 ## What no gate here sees
 
 No check here boots a browser, and only one boots a server: `pnpm run test:smoke` serves
-the `out/` of the last `pnpm build` with `scripts/serve-export.mjs` and asserts over
-`fetch` that `/` answers 200 with both languages whatever the `Accept-Language`, that
-`/ja/` and `/en/` carry the right `<html lang>`, metadata and visible text, that a
+the `apps/web/out/` of the last `pnpm build` with `scripts/serve-export.mjs` and asserts
+over `fetch` that `/` answers 200 with both languages whatever the `Accept-Language`,
+that `/ja/` and `/en/` carry the right `<html lang>`, metadata and visible text, that a
 missing path is a 404 with the exported page, and that the page links a stylesheet
 carrying a Tailwind utility it uses. The stylesheet case is the only check that sees
 PostCSS run at all: a component test renders a `className` into the DOM whether or not
@@ -80,10 +80,10 @@ so the suite says nothing about the host the site is deployed to.
 It runs from `check:source` and from ci.yml's `static` job, both times immediately after
 `Build`, and from neither `pnpm test` nor `pnpm check:quick`: the build is what it
 serves, so a run without one would either fail or pay for a second build. It never
-builds for itself — it compares `out/index.html` against `src/`, `messages/`,
-`next.config.ts` and `postcss.config.mjs` and refuses a missing or stale build, which is
-how the caller stays the only one paying for a build. A green `check:quick` therefore
-still says nothing about anything only a running server shows.
+builds for itself — it compares `apps/web/out/index.html` against the application's
+`src/`, `messages/`, `next.config.ts` and `postcss.config.mjs` and refuses a missing or
+stale build, which is how the caller stays the only one paying for a build. A green
+`check:quick` therefore still says nothing about anything only a running server shows.
 
 Everything outside those assertions is still a place a change can be wrong while every
 gate passes. A gate proposed to close such a gap is a real gate, not a lint rule, and

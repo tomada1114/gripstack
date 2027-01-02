@@ -2,7 +2,7 @@
 
 Two procedures `designing-ui` points at: how to research a surface that no recipe comes
 close to, and how to compute the contrast ratio of a token pair from
-`src/app/globals.css`.
+`apps/web/src/app/globals.css`.
 
 ## Research
 

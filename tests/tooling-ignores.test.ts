@@ -52,7 +52,7 @@ function readKey(value: unknown, key: string): unknown {
 
 it("pins the effective React lint version to the declared runtime version", async () => {
   const manifest: unknown = JSON.parse(
-    readFileSync(path.join(repoRoot, "package.json"), "utf8"),
+    readFileSync(path.join(repoRoot, "apps/web/package.json"), "utf8"),
   );
   const declared = readKey(readKey(manifest, "dependencies"), "react");
   if (typeof declared !== "string") {
@@ -61,7 +61,7 @@ it("pins the effective React lint version to the declared runtime version", asyn
   const majorMinor = /^\D*(\d+\.\d+)/.exec(declared)?.[1];
   expect(majorMinor).toBeDefined();
   const config: unknown = await eslint.calculateConfigForFile(
-    path.join(repoRoot, "src/app/[locale]/page.tsx"),
+    path.join(repoRoot, "apps/web/src/app/[locale]/page.tsx"),
   );
   expect(readKey(readKey(readKey(config, "settings"), "react"), "version")).toBe(
     majorMinor,
@@ -141,8 +141,8 @@ describe("the automation-only no-console boundary in eslint.config.mjs", () => {
   it.each([
     ["a repository automation script", "scripts/clean.mjs", 0],
     ["an automation script inside a skill", `${source}/scripts/example.mjs`, 0],
-    ["an App Router page", "src/app/[locale]/page.tsx", 2],
-    ["an App Router layout", "src/app/[locale]/layout.tsx", 2],
+    ["an App Router page", "apps/web/src/app/[locale]/page.tsx", 2],
+    ["an App Router layout", "apps/web/src/app/[locale]/layout.tsx", 2],
   ])("sets no-console to %s for %s", async (_label, relative, expected) => {
     const config = (await eslint.calculateConfigForFile(
       path.join(repoRoot, relative),
@@ -209,8 +209,11 @@ describe("the generated/ignored tree stays consistent across tooling", () => {
     "%s is ignored by git, ESLint, Prettier, and typos alike",
     async (entry) => {
       expect(gitignoreLines).toContain(entry);
-      expect(await ignoredByEslint(`${entry}probe.mjs`)).toBe(true);
-      expect(await ignoredByPrettier(`${entry}probe.mjs`)).toBe(true);
+      // Each application writes its own, so the root's entry has to reach it there.
+      for (const directory of [entry, `apps/web/${entry}`]) {
+        expect(await ignoredByEslint(`${directory}probe.mjs`)).toBe(true);
+        expect(await ignoredByPrettier(`${directory}probe.mjs`)).toBe(true);
+      }
       expect(typosExclude).toContain(entry);
     },
   );

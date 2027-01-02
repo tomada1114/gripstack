@@ -49,7 +49,7 @@ import { readText, repoRoot, walk } from "./repo-tree";
  * `messages/*.json` added later with its own translated title contributes no
  * row until that value is added to this list. The Japanese title and
  * description are needles AGENTS.md's Conventions allows a test to quote
- * verbatim: deriving them from `messages/ja.json` at runtime would make their
+ * verbatim: deriving them from `apps/web/messages/ja.json` at runtime would make their
  * inventory rows self-fulfilling — they would still appear after a correct
  * rename, so the list could never empty.
  *
@@ -61,7 +61,7 @@ import { readText, repoRoot, walk } from "./repo-tree";
  * plurals rather than this template's identity.
  *
  * The last two entries are decisions the template leaves open on purpose:
- * the design direction and the product. `src/app/globals.css` ships stock
+ * the design direction and the product. `apps/web/src/app/globals.css` ships stock
  * shadcn/ui tokens and `docs/design.md` an empty lock, both carrying this
  * marker, so a project that renamed everything still reports that its screens
  * are being built against a direction nobody chose. It is listed here rather
@@ -108,7 +108,9 @@ const PLACEHOLDERS = [
  * a template's product description carries the product marker; the stylesheet and
  * `docs/design.md` carry the other until a new app settles its direction.
  */
-const EXPECTED_INVENTORY = ["src/app/globals.css: DESIGN DIRECTION: UNSETTLED"];
+const EXPECTED_INVENTORY = [
+  "apps/web/src/app/globals.css: DESIGN DIRECTION: UNSETTLED",
+];
 
 /**
  * This file, which necessarily spells out every placeholder it looks for.
@@ -140,8 +142,8 @@ describe("the template's own identity strings", () => {
     "README.md",
     "package.json",
     "AGENTS.md",
-    "src/app/[locale]/page.tsx",
-    "src/core/result.ts",
+    "apps/web/src/app/[locale]/page.tsx",
+    "apps/web/src/core/result.ts",
     "scripts/check-staged.mjs",
     ".github/workflows/ci.yml",
     ".agents/skills/changing-gates/SKILL.md",

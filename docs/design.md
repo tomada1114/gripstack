@@ -12,8 +12,8 @@ document disagree, this document wins. Behaviour is in
 [design/ux-guidelines.md](design/ux-guidelines.md), content in
 [product/ux-flows.md](product/ux-flows.md).
 
-`src/app/globals.css` still carries the stock tokens; the values below replace them
-before the first real screen is built.
+`apps/web/src/app/globals.css` still carries the stock tokens; the values below replace
+them before the first real screen is built.
 
 ## The lock
 
@@ -154,8 +154,9 @@ site serves them itself.
 
 ## How it is built
 
-- Colours, radii, shadows and type sizes are tokens in `src/app/globals.css` and nowhere
-  else. A component carries no raw colour and no arbitrary value such as `[13px]`.
+- Colours, radii, shadows and type sizes are tokens in `apps/web/src/app/globals.css`
+  and nowhere else. A component carries no raw colour and no arbitrary value such as
+  `[13px]`.
 - What moves (the background, the test marks, the cleared panel) is plain CSS
   `@keyframes`, with no motion library, starting from the mock's stylesheet.
 - Tokens read only from plain CSS go in `@theme static`, so that Tailwind does not drop
