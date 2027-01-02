@@ -39,6 +39,7 @@ pnpm check:source  # everything CI runs on the source: the above, the build, the
 pnpm fix           # ESLint autofix, then Prettier
 pnpm test          # tests only; one file: pnpm exec vitest run apps/web/tests/<name>.test.ts
 pnpm test:coverage # tests with the coverage floors enforced
+pnpm content:build # checks every lesson and writes its JSON to apps/web/public/; `pnpm build` starts with it
 pnpm build         # exports the site to apps/web/out/; also type-checks the App Router entry points
 pnpm test:smoke    # serves apps/web/out/ from the last `pnpm build` and asserts over HTTP
 pnpm test:database # the recorder on a disposable PostgreSQL; CI runs it, no other script does
@@ -87,6 +88,7 @@ Run the narrowest check that can fail while you work, then `pnpm check:quick`, a
 | An import that crosses a layer or a package                                | `pnpm exec eslint <file>`                                      |
 | A page, layout or route under `apps/web/src/app/`, or any style            | `pnpm build && pnpm test:smoke`                                |
 | A gateway or a setup under `apps/recorder/src/`                            | `pnpm test:database`, with the server `recording-runs` names   |
+| A lesson or the theme list under `lessons/`                                | `pnpm content:build`                                           |
 | A script under `scripts/`                                                  | `pnpm exec vitest run tests/<script>.test.ts`                  |
 | A workflow under `.github/workflows/`                                      | `pnpm exec vitest run tests/workflows.test.ts`                 |
 | A skill, this file, `docs/`, or an MCP server entry                        | `pnpm agents:check && pnpm test`                               |
@@ -110,8 +112,9 @@ apps/web/         # the site: Next.js, exported as static files
 └── tests/          # the site's tests; none sits beside the source
 apps/recorder/    # runs a challenge on the real product; never deployed
 packages/         # what programs share; each publishes src/index.ts and has its tests/
-├── content/        # the rules of a lesson: what a valid one is
+├── content/        # the rules of a lesson, and the build that turns lessons into JSON
 └── contract/       # the shapes of the published JSON, and the parser of each
+lessons/          # the material: themes.yaml, and a folder per lesson
 scripts/          # repository automation in .mjs; runs on plain Node
 tests/            # the tests of the repository itself: its scripts, gates and boundaries
 ```
@@ -207,9 +210,9 @@ both. Those rules hold as instructions, here. `changing-gates` has the details.
 ## Conventions
 
 - Committed code, comments, configuration, documents and skills are in English. The
-  exceptions are the string values in `apps/web/messages/*.json`, the templates named in
-  the next rule, and a literal whose exact bytes are what a test or an example
-  exercises; the prose around it stays English.
+  exceptions are the string values in `apps/web/messages/*.json`, the Japanese texts
+  under `lessons/`, the templates named in the next rule, and a literal whose exact
+  bytes are what a test or an example exercises; the prose around it stays English.
 - Issues and pull requests are in Japanese, and so are their templates under `.github/`.
   A pull request title keeps its English Conventional Commit prefix, which CI checks:
   `fix: 席が2回売れる不具合を直す`.

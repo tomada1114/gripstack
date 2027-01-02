@@ -70,8 +70,8 @@ subject:
   runs it, from `check:source` and from ci.yml's `static` job, both times straight after
   `Build`. A test here checks the build it was handed rather than making one:
   `apps/web/tests/server-smoke.test.ts` fails with an instruction when
-  `apps/web/out/index.html` is missing, and again when it is older than `apps/web/src/`,
-  `apps/web/messages/`, `next.config.ts` or `postcss.config.mjs`, because a run against
+  `apps/web/out/index.html` is missing, and again when it is older than what the build
+  reads (its `BUILD_INPUTS`: the site, `lessons/`, the packages), because a run against
   last commit's build passes every assertion while proving nothing about the change.
   Adding a file here is a claim that no in-process test could have asserted the same
   thing; prefer `automation` whenever one could.

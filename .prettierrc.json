@@ -9,6 +9,12 @@
       }
     },
     {
+      "files": ["**/lessons/*/text/*.md"],
+      "options": {
+        "proseWrap": "preserve"
+      }
+    },
+    {
       "files": ["*.yml", "*.yaml"],
       "options": {
         "singleQuote": false

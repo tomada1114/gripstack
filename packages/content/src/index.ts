@@ -14,3 +14,5 @@ export {
   type Run,
   type TestResult,
 } from "./entities/recording.ts";
+export { readChallenge } from "./gateways/lesson-folder.ts";
+export { type SourceViolation } from "./use-cases/build-content.ts";

@@ -1,0 +1,9 @@
+changes:
+  - slug: growth
+    themes:
+      - slug: slow-database
+        ja: DB が重いとき、何から手を付けるか
+        en: Where to start when the database is slow
+      - slug: cost-control
+        ja: 費用をどこで抑えるか
+        en: Where to hold costs down

@@ -19,10 +19,11 @@
     }
   },
   "scripts": {
-    "clean": "node scripts/clean.mjs apps/web/.next apps/web/out apps/web/tsconfig.tsbuildinfo apps/recorder/tsconfig.tsbuildinfo coverage .eslintcache tsconfig.tsbuildinfo",
-    "clean:deep": "node scripts/clean.mjs apps/web/.next apps/web/out apps/web/tsconfig.tsbuildinfo apps/recorder/tsconfig.tsbuildinfo coverage .eslintcache tsconfig.tsbuildinfo dist apps/web/node_modules apps/recorder/node_modules node_modules",
+    "clean": "node scripts/clean.mjs apps/web/.next apps/web/out apps/web/public/content apps/web/tsconfig.tsbuildinfo apps/recorder/tsconfig.tsbuildinfo coverage .eslintcache tsconfig.tsbuildinfo",
+    "clean:deep": "node scripts/clean.mjs apps/web/.next apps/web/out apps/web/public/content apps/web/tsconfig.tsbuildinfo apps/recorder/tsconfig.tsbuildinfo coverage .eslintcache tsconfig.tsbuildinfo dist apps/web/node_modules apps/recorder/node_modules node_modules",
     "dev": "pnpm --filter @gripstack/web run dev",
-    "build": "pnpm --filter @gripstack/web run build",
+    "content:build": "node packages/content/src/cli.ts --lessons lessons --out apps/web/public",
+    "build": "pnpm run content:build && pnpm --filter @gripstack/web run build",
     "start": "node scripts/serve-export.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

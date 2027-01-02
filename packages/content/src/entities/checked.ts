@@ -25,6 +25,7 @@ export type Rule =
   | "test-count"
   | "test-never-fails"
   | "text-banned-word"
+  | "text-markup"
   | "text-missing"
   | "text-too-long"
   | "theme-unlisted";
@@ -39,9 +40,9 @@ export interface Violation {
 }
 
 /** A value that keeps every rule, or every rule that it breaks. */
-export type Checked<T> =
+export type Checked<T, Broken = Violation> =
   | { readonly ok: true; readonly value: T }
-  | { readonly ok: false; readonly violations: readonly Violation[] };
+  | { readonly ok: false; readonly violations: readonly Broken[] };
 
 declare const brand: unique symbol;
 
@@ -60,7 +61,9 @@ export function checked<T>(value: T, violations: readonly Violation[]): Checked<
 }
 
 /** The violations of a check, none when it passed. */
-export function violationsOf(result: Checked<unknown>): readonly Violation[] {
+export function violationsOf<Broken>(
+  result: Checked<unknown, Broken>,
+): readonly Broken[] {
   return result.ok ? [] : result.violations;
 }
 

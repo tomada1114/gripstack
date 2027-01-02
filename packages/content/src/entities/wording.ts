@@ -49,6 +49,35 @@ const BANNED = [
 /** Counts an emoji of several code points as the one character a reader sees. */
 const CHARACTERS = new Intl.Segmenter("ja", { granularity: "grapheme" });
 
+/** Markup outside code: no client would know what to do with it. */
+const MARKUP = /<\/?[a-z][^>]*>|\*\*|\]\(/i;
+
+/** A run of prose or of code inside a text. */
+export interface Span {
+  readonly kind: "text" | "code";
+  readonly value: string;
+}
+
+/** Split a text at its backticks. */
+export function spansOf(text: string): readonly Span[] {
+  return text
+    .split("`")
+    .map(
+      (value, index) => ({ kind: index % 2 === 0 ? "text" : "code", value }) as const,
+    )
+    .filter(({ value }) => value !== "");
+}
+
+function markupIn(text: string): string | undefined {
+  if (text.split("`").length % 2 === 0) {
+    return "a backtick without its partner";
+  }
+  return spansOf(text)
+    .filter(({ kind }) => kind === "text")
+    .map(({ value }) => MARKUP.exec(value)?.[0])
+    .find((found) => found !== undefined);
+}
+
 function lengthOf(text: string, language: DisplayLanguage): number {
   const shown = text.replaceAll("`", "");
   return language === "ja"
@@ -75,19 +104,25 @@ function tooLong(
       ];
 }
 
-function missingOrBanned(draft: WordingDraft, at: string): readonly Violation[] {
+function contentViolations(draft: WordingDraft, at: string): readonly Violation[] {
   return DISPLAY_LANGUAGES.flatMap((language): readonly Violation[] => {
     const text = draft[language]?.trim() ?? "";
     const where = `${at} (${language})`;
     if (text === "") {
       return [{ rule: "text-missing", at: where, found: "no text" }];
     }
+    const markup = markupIn(text);
     const lower = text.toLowerCase();
-    return BANNED.filter((word) => lower.includes(word)).map((found) => ({
-      rule: "text-banned-word",
-      at: where,
-      found,
-    }));
+    return [
+      ...(markup === undefined
+        ? []
+        : [{ rule: "text-markup" as const, at: where, found: markup }]),
+      ...BANNED.filter((word) => lower.includes(word)).map((found) => ({
+        rule: "text-banned-word" as const,
+        at: where,
+        found,
+      })),
+    ];
   });
 }
 
@@ -98,7 +133,7 @@ export function createWording(
   at: string,
 ): Checked<Wording> {
   return checked(draft as Wording, [
-    ...missingOrBanned(draft, at),
+    ...contentViolations(draft, at),
     ...DISPLAY_LANGUAGES.flatMap((language) =>
       tooLong([draft[language] ?? ""], language, kind, at),
     ),
@@ -114,7 +149,7 @@ export function createParagraphs(
   const paragraphs = checkedList(
     // An empty list still owes the text itself.
     (drafts.length === 0 ? [{}] : drafts).map((draft) =>
-      checked(draft as Wording, missingOrBanned(draft, at)),
+      checked(draft as Wording, contentViolations(draft, at)),
     ),
   );
   return alsoCheck(
