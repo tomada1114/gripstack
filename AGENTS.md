@@ -139,7 +139,6 @@ shows at start-up may hold names only.
 | `designing-the-api`     | `/api/v1`, its client, the content JSON                                                 |
 | `authenticating-users`  | login, sessions, who may read what                                                      |
 | `deploying-the-site`    | Cloudflare, environments, previews, secrets, releases                                   |
-| `starting-an-app`       | turning this template into an app: rename, locales, design, GitHub settings             |
 | `developing-test-first` | the order of work on a behavior change or a bug fix under `src/`                        |
 | `writing-typescript`    | a `.ts` module or a `.tsx` component under `src/`                                       |
 | `writing-tests`         | a test: its body, its file and project, a coverage floor, an `expectTypeOf`             |

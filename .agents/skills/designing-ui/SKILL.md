@@ -19,8 +19,7 @@ design document (AGENTS.md's "Where to write what" says where); which zone a com
 may import from (`building-app-routes` and AGENTS.md's Architecture); the TypeScript
 inside a component (`writing-typescript`); the text a component renders
 (`localizing-ui`); the states a screen renders and its accessible names
-(`building-screens`); settling the direction for a new app the first time
-(`starting-an-app`).
+(`building-screens`).
 
 Nothing here is enforced by a config or a test. A drifted screen passes every gate, so
 the lock is the check: read it before styling, and compare the rendered screen against
@@ -35,8 +34,8 @@ not renegotiate it.
 
 While that document says the direction is unsettled, style only with the existing tokens
 and the registry's own classes. Do not pick a palette, a typeface or a layout by taste
-to get a screen done. Say that the direction is unsettled, and settle it through
-`starting-an-app` before the first real screen.
+to get a screen done. Say that the direction is unsettled, and settle it before the
+first real screen.
 
 Settling it means researching the lock, not inventing it:
 [references/design-lock.md](references/design-lock.md) has the procedure, which needs no

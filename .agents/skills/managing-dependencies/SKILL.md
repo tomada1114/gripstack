@@ -95,8 +95,9 @@ family raised to match — or held, never landed half-way.
 
 `minimumReleaseAge` in `pnpm-workspace.yaml` is a cooldown in minutes: a version
 published more recently will not resolve, for any install. It is 0 (off) until the app's
-first release, and `starting-an-app` ("Before the first release") restores it. While it
-is 0, nothing below applies except checking how long a target version has been out.
+first release; [the first-release procedure](references/first-release.md) restores it.
+While it is 0, nothing below applies except checking how long a target version has been
+out.
 
 Once it is on, treat it as behavior to design around, not an obstacle to route past:
 

@@ -4,8 +4,8 @@
  * DESIGN DIRECTION: UNSETTLED. These are shadcn/ui's stock `neutral` tokens,
  * shipped so a component copied in from the registry renders correctly on day
  * one — not a design anyone chose. A project built from this template replaces
- * them when it settles its direction; `starting-an-app` owns that step and
- * `designing-ui` holds the rules for editing this file.
+ * them when it settles its direction; `designing-ui` holds the rules for
+ * editing this file.
  *
  * The shape is shadcn/ui's: every color is a plain custom property on `:root`,
  * and `@theme inline` maps each one onto a Tailwind utility (`bg-background`,
