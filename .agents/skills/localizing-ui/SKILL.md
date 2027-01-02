@@ -17,8 +17,7 @@ renders it — `messages/*.json`, the typed key union in `src/i18n/messages.ts`,
 locale-aware modules under `src/i18n/`. **Does not own:** the shape of a page or layout,
 or the static export (`building-app-routes`); how a rendered test is written and which
 vitest project it joins (`writing-tests`); TypeScript idiom inside a module
-(`writing-typescript`); dropping a locale when turning this template into an app
-(`starting-an-app`).
+(`writing-typescript`).
 
 ## A tree full of Japanese is not a violation
 
@@ -164,7 +163,7 @@ module rather than hard-coding `/`.
 
 ## Adding a locale
 
-The template ships `en` and `ja`. A third is one list read four times: `LOCALES` in
+The site ships `ja` and `en`. A third is one list read four times: `LOCALES` in
 `src/i18n/locales.ts`; a new `messages/<locale>.json` translating every key `en.json`
 holds; a static import and a `MESSAGES` entry in `src/i18n/messages.ts`; and a
 `LocaleSwitcher.<locale>` entry in **every** catalog — that one is a new key, so
@@ -173,9 +172,6 @@ changes; it names no locale. The order of `LOCALES` is the order a reader sees.
 
 There is no locale negotiation: no `Accept-Language`, no geolocation, no cookie. The
 reader picks a language at `/`, and the URL carries it from there.
-
-**REQUIRED:** `starting-an-app` for _dropping_ a locale; that is a different list and it
-owns it.
 
 ## What to run
 

@@ -123,4 +123,4 @@ merge
 - The first six themes are ready, and the restore was rehearsed (`storing-progress`).
 - A real login was measured on a preview against the CPU time limit.
 - The privacy page states what is stored and how long copies remain.
-- The dependency cooldown is back on. **REQUIRED:** `starting-an-app`.
+- The dependency cooldown is back on. **REQUIRED:** `managing-dependencies`.

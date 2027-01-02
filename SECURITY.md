@@ -56,7 +56,7 @@ What this repository does today, and nothing more:
 - **No release-age cooldown before the first release.** `minimumReleaseAge` in
   `pnpm-workspace.yaml` and the `cooldown` entries in `.github/dependabot.yml` are 0, so
   a version published today can be installed. The first release
-  [restores 7 days](.agents/skills/starting-an-app/SKILL.md#before-the-first-release) in
+  [restores 7 days](.agents/skills/managing-dependencies/references/first-release.md) in
   both files.
 - **An install policy.** The same `pnpm-workspace.yaml` refuses a dependency whose
   provenance regressed against an earlier version, refuses transitive dependencies
@@ -81,8 +81,6 @@ Some protections are repository settings rather than files, and "Use this templa
 not copy them. They apply only when enabled: secret scanning and push protection,
 Dependabot alerts and security updates, private vulnerability reporting itself, and the
 `main` ruleset that `pnpm repo:ruleset` applies from `.github/rulesets/main.json`.
-[GitHub settings](.agents/skills/starting-an-app/references/github-settings.md) lists
-them and why each matters.
 
 ## Responsible disclosure
 

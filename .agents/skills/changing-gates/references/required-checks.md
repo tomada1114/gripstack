@@ -6,7 +6,6 @@ name — `name:` when the job sets one, its id otherwise, with a matrix value ex
 matched as a plain string. The live ruleset on GitHub is a copy of that file, applied by
 hand with `pnpm repo:ruleset`. It has no bypass actor on purpose: an agent's `gh` runs
 with the owner's token, so any bypass the owner holds, every agent holds.
-**BACKGROUND:** `starting-an-app` for the rest of what it protects.
 
 Three CI edits therefore move `main.json` in the same pull request:
 
