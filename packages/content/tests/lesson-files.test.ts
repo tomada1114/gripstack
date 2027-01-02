@@ -229,6 +229,13 @@ describe("a source that no part of the lesson uses", () => {
       { rule: "source-unused", at: "lesson.yaml", found: "code/left-over.sql" },
     ]);
   });
+
+  it("is not reported for a hidden file, which an operating system leaves behind", () => {
+    const folder = path.join(sampleCopy(), SLUG);
+    writeFileSync(path.join(folder, "code/.DS_Store"), "");
+
+    expect(openLesson(folder).read()).toMatchObject({ ok: true });
+  });
 });
 
 describe("readChallenge", () => {

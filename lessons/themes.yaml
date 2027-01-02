@@ -65,7 +65,7 @@ changes:
         en: Where to keep files, and who can see them
       - slug: production-data
         ja: 本番のデータを、開発やログにどこまで渡すか
-        en: How much production data development and logs may have
+        en: How much production data to let into development and logs
   - slug: outside
     themes:
       - slug: slow-dependencies

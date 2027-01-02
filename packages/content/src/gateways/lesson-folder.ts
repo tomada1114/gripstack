@@ -45,7 +45,7 @@ function createCodeReader(folder: string) {
     unused: (): readonly SourceViolation[] => {
       const code = path.join(folder, "code");
       return (existsSync(code) ? readdirSync(code).sort() : [])
-        .filter((name) => !read.has(name))
+        .filter((name) => !name.startsWith(".") && !read.has(name))
         .map((name) => ({
           rule: "source-unused",
           at: DEFINITION,
