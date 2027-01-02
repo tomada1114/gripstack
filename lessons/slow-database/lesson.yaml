@@ -1,0 +1,26 @@
+unfinished: true
+lecture: []
+quiz: []
+challenge:
+  id: orders-slow
+  tests:
+    - few-orders
+    - many-orders
+    - partial-item
+  decisions:
+    - id: history
+      options:
+        - id: user
+          run: user.sql
+        - id: created
+          run: created.sql
+        - id: user-created
+          run: user-created.sql
+      answer: user-created
+    - id: item-search
+      options:
+        - id: btree
+          run: btree.sql
+        - id: trigram
+          run: trigram.sql
+      answer: trigram
