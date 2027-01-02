@@ -18,7 +18,6 @@ the repository, so a fresh clone or a cloud environment works the same way.
 | A rule every task needs, whatever it is                  | This file                                  |
 | How one kind of change is made, and the design behind it | A skill under `.agents/skills/`            |
 | What the site does: its features, its screens and copy   | `docs/product/`                            |
-| The template scaffold that is still to be removed        | `docs/architecture.md`                     |
 | The visual direction, and the UX rules                   | `docs/design.md`, `docs/design/`           |
 | Set-up, and the first ten minutes with a checkout        | `README.md`                                |
 
@@ -100,8 +99,7 @@ This is the template's scaffold. The structure it is being moved to, a monorepo,
 ```text
 src/
 ├── core/       # framework-free vocabulary and decisions: pure functions, a Result type
-├── ai/         # the language-model port and the adapters behind it
-├── server/     # the environment read, the composition root, the request handlers
+├── server/     # the environment read, the helpers a request handler uses
 ├── i18n/       # the locale list, its routing, the typed message catalogs
 ├── components/ # UI: shadcn/ui copies under ui/, this app's own beside them
 ├── app/        # the Next.js App Router tree
@@ -111,10 +109,10 @@ scripts/        # repository automation in .mjs; runs on plain Node
 tests/          # every test; none sits beside the source
 ```
 
-Imports run one way: `app` → `server` → `ai` → `core`, and `app` → `components` →
-`core`. `i18n` is a leaf that `app`, `components` and `server` read. `core` names no
-framework and no vendor. Only `src/server/env.ts` reads `process.env`. A zone is reached
-through what it publishes, never through a private module behind it.
+Imports run one way: `app` → `server` → `core`, and `app` → `components` → `core`.
+`i18n` is a leaf that `app`, `components` and `server` read. `core` names no framework
+and no vendor. Only `src/server/env.ts` reads `process.env`. A zone is reached through
+what it publishes, never through a private module behind it.
 
 `eslint.config.mjs` holds these edges and the per-file size limit, and
 `tests/boundaries.test.ts` asserts the same edges from the module graph.
@@ -141,7 +139,7 @@ shows at start-up may hold names only.
 | `designing-the-api`     | `/api/v1`, its client, the content JSON                                                 |
 | `authenticating-users`  | login, sessions, who may read what                                                      |
 | `deploying-the-site`    | Cloudflare, environments, previews, secrets, releases                                   |
-| `starting-an-app`       | turning this template into an app: rename, AI layer, locales, design, GitHub settings   |
+| `starting-an-app`       | turning this template into an app: rename, locales, design, GitHub settings             |
 | `developing-test-first` | the order of work on a behavior change or a bug fix under `src/`                        |
 | `writing-typescript`    | a `.ts` module or a `.tsx` component under `src/`                                       |
 | `writing-tests`         | a test: its body, its file and project, a coverage floor, an `expectTypeOf`             |
@@ -149,7 +147,6 @@ shows at start-up may hold names only.
 | `building-screens`      | the states a screen renders and its accessibility                                       |
 | `designing-ui`          | styling, theme tokens, a shadcn/ui component, the design direction                      |
 | `localizing-ui`         | a UI string, a catalog under `messages/`, a module under `src/i18n/`                    |
-| `integrating-llm`       | the port, an adapter or a recorded fixture of the AI layer under `src/ai/`              |
 | `designing-errors`      | an error type or an `ERR_*` code                                                        |
 | `running-the-app`       | evidence from a running server that no test asserts                                     |
 | `writing-repo-scripts`  | a `.mjs` under `scripts/`                                                               |

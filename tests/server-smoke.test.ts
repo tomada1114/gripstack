@@ -33,24 +33,6 @@ const prerenderManifestPath = path.join(repoRoot, ".next", "prerender-manifest.j
 /** The `next` CLI, run through this process's own Node rather than a shell. */
 const nextCli = createRequire(import.meta.url).resolve("next/dist/bin/next");
 
-/**
- * The credential the spawned server is given, and the only one it accepts.
- *
- * @remarks
- * Set on the child's environment rather than read from the ambient one, which
- * decides whether `POST /api/ask` answers 401 or 200: a developer who exports
- * `API_ACCESS_KEY`, or a `.env` Next.js loads at start-up, would otherwise
- * flip this suite's expectation without touching a line of it. Next.js does
- * not overwrite a variable already present in the environment it is spawned
- * with, so this value wins over either.
- *
- * It is a throwaway string, not a secret: the server is started with
- * `LLM_ADAPTER=fake`, so what stands behind the port is the fake adapter, an
- * answer here reaches no provider and costs nobody anything, and CI needs no
- * provider credential to run this suite.
- */
-const ACCESS_KEY = "smoke-test-throwaway-access-key";
-
 /** How long `next start` gets to accept its first connection. */
 const READY_TIMEOUT_MS = 60_000;
 
@@ -262,21 +244,6 @@ let server: ChildProcess | undefined;
 let stopWatchingForInterrupts: (() => void) | undefined;
 let baseUrl = "";
 
-/** A real process must close within the startup budget, including its pipes. */
-async function exitsDuringStartup(child: ChildProcess): Promise<boolean> {
-  try {
-    await once(child, "close", {
-      signal: AbortSignal.timeout(READY_TIMEOUT_MS),
-    });
-    return true;
-  } catch (error) {
-    if (error instanceof Error && error.name === "AbortError") {
-      return false;
-    }
-    throw error;
-  }
-}
-
 /**
  * Wait until the spawned server — and not merely something on that port — is
  * answering.
@@ -352,15 +319,8 @@ beforeAll(async () => {
       // production build would otherwise be served under `test` and every
       // `process.env.NODE_ENV === "production"` branch would take a path no
       // deployment takes.
-      // `LLM_ADAPTER` is pinned for the same reason as `API_ACCESS_KEY`: an
-      // ambient value -- or an `OPENROUTER_API_KEY` alone -- must not decide
-      // whether this suite reaches, and pays, a real provider.
-      env: {
-        ...process.env,
-        NODE_ENV: "production",
-        API_ACCESS_KEY: ACCESS_KEY,
-        LLM_ADAPTER: "fake",
-      },
+      // Nothing else is set: the application starts with no configuration.
+      env: { ...process.env, NODE_ENV: "production" },
       stdio: ["ignore", "pipe", "pipe"],
       detached: true,
     },
@@ -403,49 +363,6 @@ afterAll(async () => {
 });
 
 describe("the built application, served by `next start`", () => {
-  it("exits at startup with the missing billed credentials named", async () => {
-    const port = await reserveEphemeralPort();
-    const child = spawn(
-      process.execPath,
-      [nextCli, "start", "--hostname", "127.0.0.1", "--port", String(port)],
-      {
-        cwd: repoRoot,
-        env: {
-          ...process.env,
-          NODE_ENV: "production",
-          OPENROUTER_API_KEY: "",
-          API_ACCESS_KEY: "",
-          LLM_ADAPTER: "",
-          LLM_MODEL: "",
-          NEXT_PHASE: "",
-        },
-        stdio: ["ignore", "pipe", "pipe"],
-        detached: true,
-      },
-    );
-    const removeInterruptHandlers = killServerGroupWhenInterrupted(child);
-    let output = "";
-    const collect = (chunk: Buffer): void => {
-      output += chunk.toString("utf8");
-    };
-    child.stdout.on("data", collect);
-    child.stderr.on("data", collect);
-    try {
-      expect(await exitsDuringStartup(child)).toBe(true);
-      expect(child.signalCode).toBeNull();
-      expect(child.exitCode).not.toBe(0);
-      expect(output).toContain("OPENROUTER_API_KEY");
-      expect(output).toContain("API_ACCESS_KEY");
-    } catch (error) {
-      throw new Error(`Unexpected keyless startup outcome:\n${output}`, {
-        cause: error,
-      });
-    } finally {
-      removeInterruptHandlers();
-      await stopServer(child);
-    }
-  });
-
   it("prerenders every shipped locale", () => {
     const routes = readPrerenderedRoutes();
 
@@ -569,41 +486,4 @@ describe("the built application, served by `next start`", () => {
       expect(document).not.toContain(MESSAGES[otherLocale].NotFound.title);
     },
   );
-
-  it("refuses POST /api/ask without the access key", async () => {
-    const response = await fetch(`${baseUrl}/api/ask`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ prompt: "Hello", locale: "en" }),
-    });
-
-    expect(response.status).toBe(401);
-    await expect(response.json()).resolves.toMatchObject({
-      error: { code: "ERR_UNAUTHORIZED" },
-    });
-  });
-
-  it("answers POST /api/ask with the access key", async () => {
-    const response = await fetch(`${baseUrl}/api/ask`, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${ACCESS_KEY}`,
-      },
-      body: JSON.stringify({ prompt: "Hello", locale: "en" }),
-    });
-
-    expect(response.status).toBe(200);
-    const body: unknown = await response.json();
-    if (typeof body !== "object" || body === null || !("answer" in body)) {
-      throw new TypeError(
-        `POST /api/ask must answer with an \`answer\` field; it answered ${JSON.stringify(body)}`,
-      );
-    }
-    // The shape, never the wording: which adapter answers is
-    // `src/server/composition.ts`'s to change without editing this suite.
-    expect(Object.keys(body)).toStrictEqual(["answer"]);
-    expect(typeof body.answer).toBe("string");
-    expect(body.answer).not.toBe("");
-  });
 });

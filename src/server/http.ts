@@ -7,10 +7,9 @@ import { err, ok, type Result } from "../core/result";
  * A Route Handler has nothing in front of it — `src/proxy.ts` matches no `api`
  * path — and a self-hosted `next start` enforces no payload limit of its own.
  * This bounds memory per request; deployments still need their own shared
- * throughput policy. It leaves headroom above the largest accepted body: a
- * maximum-length prompt reaches at most about 48 KiB of JSON, since the
- * longest escape a character can take is six bytes. Lowering it under that
- * headroom would make a request the schema calls legal unreachable.
+ * throughput policy. Keep it above the largest body a request schema accepts,
+ * counting six bytes for each character, the longest escape JSON has: a ceiling
+ * under that makes a request the schema calls legal unreachable.
  */
 export const MAX_REQUEST_BODY_BYTES = 65_536;
 

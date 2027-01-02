@@ -11,4 +11,3 @@ the skills under `.agents/skills/`; AGENTS.md's Skills table says which skill ow
 | [design/ux-guidelines.md](design/ux-guidelines.md)       | the rules every screen follows, each with its check                                     | building a screen, or a check on screens or text |
 | [design/mock/challenge.html](design/mock/challenge.html) | a working mock of the first challenge                                                   | building the challenge                           |
 | [design/mock/final.html](design/mock/final.html)         | the visual source of the background, the type and the shadows; its content is not built | building the background or a token               |
-| [architecture.md](architecture.md)                       | the template scaffold still in the tree, under `src/ai/` and others                     | touching that scaffold before it is removed      |

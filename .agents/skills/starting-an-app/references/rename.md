@@ -77,10 +77,9 @@ rename unchanged and is most of what starting from this template buys:
   and the commit history. It is language-agnostic; keep it whatever the app becomes.
 - **AGENTS.md and the skills** under `.agents/skills/`, with their symlinks. They hold
   what is true of any app on this stack; what is true of yours goes in the app's own
-  documents. Drop a skill only when the subject it owns leaves the repository — removing
-  the AI layer removes `integrating-llm`, and `tests/ai-layer-removal.test.ts` names it
-  rather than leaving the call to memory. **REQUIRED:** `authoring-skills` for the
-  symlink and the AGENTS.md table row that leave with it.
+  documents. Drop a skill only when the subject it owns leaves the repository.
+  **REQUIRED:** `authoring-skills` for the symlink and the AGENTS.md table row that
+  leave with it.
 - **The label workflow** — `.github/labels.yml`, `scripts/sync-labels.mjs` behind
   `pnpm repo:labels`, and `.github/workflows/pr-label.yml`. Run `pnpm repo:labels`
   against the new repository early: the workflow only ever _applies_ a label, and when

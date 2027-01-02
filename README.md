@@ -24,9 +24,8 @@ design decisions behind it, and [`docs/`](docs/README.md) what the site does.
 ## State of the tree
 
 The repository was cut from a Next.js template and still contains that template's
-scaffold: one demo page, and one language-model endpoint, `POST /api/ask`. Neither is
-part of Gripstack. The open issues remove them and rebuild the tree as a monorepo with a
-static site, an API and a recorder.
+scaffold around one demo page, which is not part of Gripstack. The open issues remove it
+and rebuild the tree as a monorepo with a static site, an API and a recorder.
 
 ## Quick start
 
@@ -35,12 +34,10 @@ No account, key or credential file is needed:
 
 ```sh
 scripts/setup.sh
-LLM_ADAPTER=fake pnpm dev
+pnpm dev
 ```
 
-Then open <http://localhost:3000>. `LLM_ADAPTER=fake` makes the leftover endpoint answer
-with a fixed sentence, where it would otherwise ask for `OPENROUTER_API_KEY`; the pages
-render with or without it.
+Then open <http://localhost:3000>.
 
 ## Development
 
