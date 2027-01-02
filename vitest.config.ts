@@ -57,6 +57,11 @@ const automationTests = [
 // collect it on a 5-second budget.
 const smokeTests = ["apps/web/tests/server-smoke.test.ts"];
 
+// The suites that need a PostgreSQL server of the pinned version, which most checkouts
+// do not have. `pnpm run test:database` runs them, in a CI job of its own, and no
+// script a contributor owes does.
+const databaseTests = ["apps/recorder/tests/postgres-system.test.ts"];
+
 // `apps/web/tsconfig.json` declares `paths: { "@/*": ["./src/*"] }`, and Vite reads
 // none of it — `paths` is a type-checker instruction, not a resolver one. A
 // test importing `@/components/ui/button` would fail to resolve without this,
@@ -96,11 +101,12 @@ export default defineConfig({
     // everywhere — not only under CI, which is the default — means the author
     // finds it before the commit rather than the pipeline finding it after.
     allowOnly: false,
-    // Four projects, split by what a test actually touches rather than by
+    // Five projects, split by what a test actually touches rather than by
     // where it lives: a new `.test.ts` file is unit by default, a `.test.tsx`
     // file needs a DOM and joins `component` instead, the explicit automation
-    // list receives the long budget only after its I/O needs are known, and
-    // `smoke` is the one suite that cannot run without a build to serve. A
+    // list receives the long budget only after its I/O needs are known,
+    // `smoke` is the one suite that cannot run without a build to serve, and
+    // `database` the one that cannot run without a PostgreSQL server. A
     // hung unit or component test (no I/O, so it can only be looping or
     // awaiting forever) is a bug that should be visible in seconds.
     // `coverage` below is unaffected by this split — Vitest collects and
@@ -115,7 +121,7 @@ export default defineConfig({
         test: {
           name: "unit",
           include: ["tests/**/*.test.ts", "{apps,packages}/*/tests/**/*.test.ts"],
-          exclude: [...automationTests, ...smokeTests, fixtures],
+          exclude: [...automationTests, ...smokeTests, ...databaseTests, fixtures],
           testTimeout: 5_000,
           hookTimeout: 5_000,
         },
@@ -163,6 +169,19 @@ export default defineConfig({
           hookTimeout: 120_000,
         },
       },
+      {
+        extends: true,
+        test: {
+          name: "database",
+          include: databaseTests,
+          // Filling 2 million rows took 12 seconds and one run up to 10, measured on
+          // 4 cores on 2027-01-02. A CI runner is slower, and still well inside this.
+          testTimeout: 120_000,
+          hookTimeout: 120_000,
+          // They share one server, and each drops the database it finds there.
+          fileParallelism: false,
+        },
+      },
     ],
     coverage: {
       provider: "v8",
@@ -200,6 +219,14 @@ export default defineConfig({
         },
         // A package renders nothing, so all of it is held to the same floor.
         "packages/*/src/**": {
+          lines: 80,
+          functions: 80,
+          statements: 80,
+          branches: 80,
+        },
+        // The recorder's gateways run against a real PostgreSQL only, in the
+        // `database` project, which no coverage run includes.
+        "apps/recorder/src/{entities,use-cases}/**": {
           lines: 80,
           functions: 80,
           statements: 80,

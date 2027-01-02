@@ -1,0 +1,10 @@
+{
+  "name": "@gripstack/recorder",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "devDependencies": {
+    "postgres": "^4.4.0"
+  }
+}

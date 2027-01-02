@@ -593,7 +593,7 @@ describe("every spelling of an import is seen", () => {
   });
 });
 
-describe("Node can run a package's source as it is", () => {
+describe("Node can run the source of a package and of the recorder as it is", () => {
   async function extensionErrors(file: string, specifier: string): Promise<number> {
     const results = await eslint.lintText(`import "${specifier}";\n`, {
       filePath: path.join(repoRoot, file),
@@ -612,6 +612,12 @@ describe("Node can run a package's source as it is", () => {
       ).resolves.toBe(1);
     },
   );
+
+  it("refuses it in the recorder too, which Node starts", async () => {
+    await expect(
+      extensionErrors("apps/recorder/src/setups/a.ts", "../gateways/b"),
+    ).resolves.toBe(1);
+  });
 
   it.each([
     ["a relative import with its extension", "packages/content/src/a.ts", "./b.ts"],
