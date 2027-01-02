@@ -243,10 +243,11 @@ describe("solving it again", () => {
     expect(challengeOf(state).runs).toBe(1);
   });
 
-  it("does not forget that the reasons were shown", () => {
+  it("is an attempt of its own, which can do without the reasons", () => {
     const state = play(cleared, again, ...choose("user-created", "trigram"), run);
 
-    expect(challengeOf(state)).toMatchObject({ cleared: true, reasonsShown: true });
+    expect(challengeOf(cleared).reasonsShown).toBe(true);
+    expect(challengeOf(state)).toMatchObject({ cleared: true, reasonsShown: false });
   });
 });
 
@@ -315,6 +316,16 @@ describe("a recording that is not there", () => {
     [
       "a test of the run",
       { ...recording, runs: recording.runs.map((old) => ({ ...old, tests: {} })) },
+    ],
+    [
+      "the combination as it has it, one decision short",
+      {
+        ...recording,
+        runs: recording.runs.map((old) => ({
+          ...old,
+          picks: { ...old.picks, cache: "none" },
+        })),
+      },
     ],
     ["a test before the first run", { ...recording, before: {} }],
   ])("counts as failed when it does not know %s", (_, old) => {

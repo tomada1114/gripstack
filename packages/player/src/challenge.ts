@@ -30,7 +30,10 @@ export interface ChallengeStep {
   readonly waiting: boolean;
   /** The last run passed every test. */
   readonly cleared: boolean;
-  /** A reason was shown at least once. Solving it again does not take it back. */
+  /**
+   * A reason was shown, which no later run takes back. Solving it again is another
+   * attempt and starts without.
+   */
   readonly reasonsShown: boolean;
 }
 
@@ -73,8 +76,12 @@ export function startChallenge(challenge: ChallengeJson): ChallengeStep {
  */
 function runWith(step: ChallengeStep, file: RecordingJson): ChallengeStep {
   const { challenge, picks } = step;
-  const recorded = file.runs.find((run) =>
-    challenge.decisions.every(({ id }) => run.picks[id] === picks[id]),
+  const { decisions } = challenge;
+  // A run with a decision more would fit by the others alone, with any result.
+  const recorded = file.runs.find(
+    (run) =>
+      Object.keys(run.picks).length === decisions.length &&
+      decisions.every(({ id }) => run.picks[id] === picks[id]),
   );
   const tests = outcomesOf(challenge, recorded?.tests);
   if (tests === undefined) {
@@ -146,10 +153,7 @@ export function changeChallenge(
         : { ...step, waiting: true };
     case "solve-again":
       return step.cleared && step.recording.status === "ready"
-        ? receive(
-            { ...startChallenge(step.challenge), reasonsShown: step.reasonsShown },
-            step.recording.file,
-          )
+        ? receive(startChallenge(step.challenge), step.recording.file)
         : step;
   }
 }
