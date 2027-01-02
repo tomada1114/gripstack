@@ -1,5 +1,5 @@
 import type { TextJson } from "@gripstack/contract";
-import type { ReactElement, ReactNode } from "react";
+import type { ReactElement, ReactNode, Ref } from "react";
 
 import { LessonText } from "@/components/lesson-text";
 import { cn } from "@/components/lib/utils";
@@ -18,6 +18,8 @@ export interface ListedTest {
 
 interface TestListProps {
   readonly title: string;
+  /** For a screen that moves the focus here when a control of the list goes away. */
+  readonly headingRef?: Ref<HTMLHeadingElement>;
   /** How many passed, or that the run is in progress. */
   readonly count: string;
   /**
@@ -34,6 +36,8 @@ interface TestListProps {
   };
   /** The results come from a run, so each mark moves once as it lands. */
   readonly landing: boolean;
+  /** A line inside the frame, below the tests: their results are not there. */
+  readonly notice?: ReactNode;
   /** What stands under the list: a hint, and where the results come from. */
   readonly children?: ReactNode;
 }
@@ -53,11 +57,13 @@ const WORD = {
 /** The tests of a challenge, as continuous integration lists them. */
 export function TestList({
   title,
+  headingRef,
   count,
   announcement,
   tests,
   words,
   landing,
+  notice,
   children,
 }: TestListProps): ReactElement {
   const allPassed = tests.every(({ outcome }) => outcome === "passed");
@@ -65,7 +71,9 @@ export function TestList({
   return (
     <section className="grid gap-2.5">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-control">{title}</h2>
+        <h2 ref={headingRef} tabIndex={-1} className="text-control">
+          {title}
+        </h2>
         <span
           className={cn(
             "text-support font-bold tabular-nums",
@@ -78,49 +86,56 @@ export function TestList({
       <p role="status" className="sr-only">
         {announcement}
       </p>
-      <ul className="divide-y overflow-hidden rounded-tests border bg-card shadow-raised">
-        {tests.map((test) => (
-          <li
-            key={test.id}
-            className={cn(
-              "grid grid-cols-[auto_1fr_auto] items-center gap-x-2.5 px-3.5 py-3",
-              test.outcome === "waiting" && "bg-muted",
-            )}
-          >
-            <span
-              key={test.outcome}
+      <div className="divide-y overflow-hidden rounded-tests border bg-card shadow-raised">
+        <ul className="divide-y">
+          {tests.map((test) => (
+            <li
+              key={test.id}
               className={cn(
-                "grid size-6 place-items-center",
-                MARK[test.outcome],
-                landing && test.outcome !== "waiting" && "mark-lands",
+                "grid grid-cols-[auto_1fr_auto] items-center gap-x-2.5 px-3.5 py-3",
+                test.outcome === "waiting" && "bg-muted",
               )}
             >
-              {test.outcome === "passed" ? <CheckMark className="size-3.5" /> : null}
-              {test.outcome === "failed" ? <CrossMark className="size-3.5" /> : null}
-            </span>
-            <span
-              className={cn(
-                "text-control",
-                test.outcome === "waiting" ? "text-muted-foreground" : "font-bold",
+              <span
+                key={test.outcome}
+                className={cn(
+                  "grid size-6 place-items-center",
+                  MARK[test.outcome],
+                  landing && test.outcome !== "waiting" && "mark-lands",
+                )}
+              >
+                {test.outcome === "passed" ? <CheckMark className="size-3.5" /> : null}
+                {test.outcome === "failed" ? <CrossMark className="size-3.5" /> : null}
+              </span>
+              <span
+                className={cn(
+                  "text-control",
+                  test.outcome === "waiting" ? "text-muted-foreground" : "font-bold",
+                )}
+              >
+                <LessonText text={test.name} />
+              </span>
+              <strong className={cn("text-support font-extrabold", WORD[test.outcome])}>
+                {test.outcome === "waiting" ? (
+                  words.waiting
+                ) : (
+                  <LessonText text={words[test.outcome]} />
+                )}
+              </strong>
+              {test.reason === undefined ? null : (
+                <p className="col-span-2 col-start-2 mt-1.5 text-support text-pretty text-recording-failure">
+                  <LessonText text={test.reason} />
+                </p>
               )}
-            >
-              <LessonText text={test.name} />
-            </span>
-            <strong className={cn("text-support font-extrabold", WORD[test.outcome])}>
-              {test.outcome === "waiting" ? (
-                words.waiting
-              ) : (
-                <LessonText text={words[test.outcome]} />
-              )}
-            </strong>
-            {test.reason === undefined ? null : (
-              <p className="col-span-2 col-start-2 mt-1.5 text-support text-pretty text-recording-failure">
-                <LessonText text={test.reason} />
-              </p>
-            )}
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ul>
+        {notice === undefined ? null : (
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3.5 py-3 text-support">
+            {notice}
+          </div>
+        )}
+      </div>
       {children}
     </section>
   );

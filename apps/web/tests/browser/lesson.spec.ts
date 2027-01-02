@@ -84,6 +84,9 @@ it.describe("a lesson, step by step", () => {
     }
 
     it(`has nothing smaller than a finger to press in ${locale}`, async ({ page }) => {
+      // A step moves in, and a box measured on its way is a rounding error off.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+
       await walk(page, locale, async ({ id }) => {
         const controls = page.locator("a:visible, button:visible");
         for (const control of await controls.all()) {

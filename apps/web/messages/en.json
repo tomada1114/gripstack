@@ -25,10 +25,24 @@
     "next": "Next",
     "nextTheme": "Next theme",
     "otherReasons": "Why not the other options",
-    "preparingStep": "The rest is not ready yet",
     "lectureText": "Full lecture text",
     "otherThemes": "More themes: {change}",
     "preparingTheme": "In preparation: {title}"
+  },
+  "Challenge": {
+    "tests": "Tests",
+    "passing": "{passed} / {total} passing",
+    "run": "Run the tests",
+    "running": "Running",
+    "reasonsNext": "The reasons appear from the next run. Think it through first.",
+    "cleared": "Cleared",
+    "passedOn": "Passed on run {run}",
+    "solveAgain": "Solve it again",
+    "recorded": "These results come from real runs on {product}.",
+    "reenacted": "These results come from a local re-enactment.",
+    "loading": "Loading the results",
+    "loadFailed": "Could not load the results.",
+    "retry": "Try again"
   },
   "NotFound": {
     "title": "Page not found",
