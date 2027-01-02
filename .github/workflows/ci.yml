@@ -148,3 +148,8 @@ jobs:
         run: pnpm run test:database
         env:
           RECORDER_TEST_SERVER: postgres://postgres@127.0.0.1:5432/postgres
+
+      # Records every lesson again and compares, so that no committed recording is
+      # edited by hand or left behind by a change of its options.
+      - name: Compare the committed recordings with new ones
+        run: pnpm run record:check --server postgres://postgres@127.0.0.1:5432/postgres

@@ -20,6 +20,8 @@ const fixtures = "tests/fixtures/**";
 // their cost scales with the repository rather than with what they import, which
 // is exactly the case the short unit budget is not meant to cover.
 const automationTests = [
+  "apps/recorder/tests/lesson-recordings.test.ts",
+  "apps/recorder/tests/run-command.test.ts",
   "packages/content/tests/content-build.test.ts",
   "packages/content/tests/lesson-files.test.ts",
   "tests/apply-ruleset.test.ts",
@@ -62,7 +64,10 @@ const smokeTests = ["apps/web/tests/server-smoke.test.ts"];
 // The suites that need a PostgreSQL server of the pinned version, which most checkouts
 // do not have. `pnpm run test:database` runs them, in a CI job of its own, and no
 // script a contributor owes does.
-const databaseTests = ["apps/recorder/tests/postgres-system.test.ts"];
+const databaseTests = [
+  "apps/recorder/tests/postgres-system.test.ts",
+  "apps/recorder/tests/slow-database-recording.test.ts",
+];
 
 // `apps/web/tsconfig.json` declares `paths: { "@/*": ["./src/*"] }`, and Vite reads
 // none of it — `paths` is a type-checker instruction, not a resolver one. A
