@@ -13,8 +13,8 @@ description: >
 # Structuring Packages
 
 **Owns:** the packages of the monorepo, the layers inside them, the direction of
-imports, and what must not know the web. **Does not own:** what a scene contains
-(`authoring-scenes`); how it is recorded (`recording-runs`); tables
+imports, and what must not know the web. **Does not own:** what a lesson contains
+(`authoring-lessons`); how it is recorded (`recording-runs`); tables
 (`storing-progress`); the HTTP contract (`designing-the-api`); login
 (`authenticating-users`); TypeScript idiom (`writing-typescript`).
 
@@ -30,18 +30,18 @@ apps/
   recorder/   runs real systems and writes recordings; on a developer's machine or in CI only
   mobile/     later
 packages/
-  content/    the rules of a scene, and building scenes into JSON
+  content/    the rules of a lesson, and building lessons into JSON
   learning/   the rules of progress and review, and their use cases
   identity/   wraps the authentication library
-  player/     how a scene advances: one state machine
+  player/     how a lesson advances: one state machine
   contract/   the shapes of the API and of the content JSON
-scenes/       the teaching material itself: data, not code of the site
+lessons/      the teaching material itself: data, not code of the site
 ```
 
 - `player`, `learning`, `content` and `contract` know no screen, no HTTP server, no
   database and no Cloudflare API. `apps/mobile` will import them as they are.
 - A package is reached through its published entry only.
-- The package names and borders are a proposal that the first five themes test. Moving a
+- The package names and borders are a proposal that the first six themes test. Moving a
   border is fine; blurring one is not.
 
 **Why a monorepo:** there are four programs already, and a package border is what stops
@@ -52,12 +52,12 @@ app would not stop it; several repositories would split one change over many.
 
 | Domain              | What it is                    | How it is modelled                                                                                                                                          |
 | ------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Content `content`   | The core: most rules are here | Full DDD. The aggregate is the scene; IDs, line names and outcomes are value objects. A broken rule stops the build                                         |
-| Learning `learning` | Supporting                    | Light DDD. "A scene whose first fix failed enters review", "a first pick that works takes it out". It knows the content only by scene ID                    |
+| Content `content`   | The core: most rules are here | Full DDD. The aggregate is the lesson; IDs, picks and test results are value objects. A broken rule stops the build                                         |
+| Learning `learning` | Supporting                    | Light DDD. "A question whose first pick missed enters review", "getting there without help takes it out". It knows the content only by item ID              |
 | Account `identity`  | The same in every service     | Not modelled: a proven library does it, wrapped so that nothing else imports the library. Writing one's own authentication puts readers at risk for no gain |
 
-Use the same words everywhere: scene, theme, field, fix, cause line, recording, run,
-review item.
+Use the same words everywhere: change, theme, lesson, slide, question, challenge, item,
+decision, option, test, reason, recording, run, review item.
 
 ## Four layers, imports point inwards
 
@@ -77,8 +77,8 @@ review item.
 
 ## Commands and queries
 
-- **A write is one command, one use case**, and goes through the entities:
-  `solve-scene`, `add-review-item`, `remove-review-item`, `delete-account`.
+- **A write is one command, one use case**, and goes through the entities: `solve-item`,
+  `add-review-item`, `remove-review-item`, `delete-account`.
 - **A read is a query**, such as `get-progress`. It is also a use case behind a gateway
   interface, and skips only the building of entities: SQL returns the shape the caller
   needs.
@@ -104,8 +104,8 @@ that takes the writes.
 | Entities               | Unit tests. No database, no screen                                                                             |
 | Use cases and gateways | Against a local D1, including: the same operation sent twice ends the same, and no user reaches another's rows |
 | API                    | Does each answer have the agreed shape? Once an app is out, calls in the old version's shape stay in the suite |
-| Scene player           | Unit tests of the state machine, and a sweep that takes every scene to its last step                           |
-| Screens                | Only the main paths end to end: solve a scene; log in and see it recorded; delete the account                  |
+| Lesson player          | Unit tests of the state machine, and a sweep that takes every lesson to its last step                          |
+| Screens                | Only the main paths end to end: finish a lesson; log in and see it recorded; delete the account                |
 
 **REQUIRED:** `writing-tests` for the test itself, `developing-test-first` for the
 order.

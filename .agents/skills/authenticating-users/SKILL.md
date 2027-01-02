@@ -75,7 +75,7 @@ would be a liability with no use.
 - On the web a cookie: `HttpOnly`, `Secure`, `SameSite=Lax`. In an app, the device's
   secure storage, with the same session.
 - **`cookieCache` stays off.** With it, a revoked session can live on until the cached
-  copy expires. "Logged out, still in" is one of the scenes this site teaches.
+  copy expires. "Logged out, still in" is one of the bugs this site teaches.
 - No JWT-only sessions: they cannot be revoked.
 
 ## Creating a user can stop half way

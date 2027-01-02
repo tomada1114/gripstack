@@ -1,7 +1,7 @@
 {
   "name": "gripstack",
   "version": "0.1.1",
-  "description": "A learning site for engineering fundamentals: break it, fix it, get a grip.",
+  "description": "A learning site for deciding on designs that withstand change.",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",

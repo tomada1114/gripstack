@@ -2,7 +2,7 @@
 name: storing-progress
 description: >
   Covers what the site stores about a person and how: Cloudflare D1 with Drizzle ORM,
-  the users, solved_scenes and review_items tables, idempotent writes with INSERT ... ON
+  the users, solved_items and review_items tables, idempotent writes with INSERT ... ON
   CONFLICT and batch(), immediate account deletion, migrations in the order add, move,
   drop, backups with Time Travel and a daily R2 export, and restoring without bringing
   deleted people back. Use when adding or changing a table, a column, an index, a
@@ -20,14 +20,14 @@ which layer a gateway is in (`structuring-packages`).
 
 ## What is stored, and where
 
-| Data                                     | Home                    | Written when                        |
-| ---------------------------------------- | ----------------------- | ----------------------------------- |
-| Scenes, code, texts, recordings          | Files in the repository | A developer merges                  |
-| Account, sessions                        | D1                      | Login and logout                    |
-| Solved scenes with time, the review list | D1                      | A logged-in reader finishes a scene |
+| Data                                     | Home                    | Written when                      |
+| ---------------------------------------- | ----------------------- | --------------------------------- |
+| Lessons, code, texts, recordings         | Files in the repository | A developer merges                |
+| Account, sessions                        | D1                      | Login and logout                  |
+| Solved items with time , the review list | D1                      | A logged-in reader solves an item |
 
-- **Only the present state.** At most one row per person and scene, never a history of
-  answers. Accepted cost: nobody can ask later which fix people got wrong.
+- **Only the present state.** At most one row per person and item, never a history of
+  answers. Accepted cost: nobody can ask later which option people picked.
 - **Nothing on the device.** No `localStorage`, no offline queue, no merging of two
   records. The shape of the data will change often, and a copy on a device would have to
   be migrated.
@@ -43,15 +43,15 @@ known; see `deploying-the-site`.
 
 ```text
 users ──┬── the library's account and session tables
-        ├── solved_scenes   PRIMARY KEY (user_id, scene_id), solved_at
-        └── review_items    PRIMARY KEY (user_id, scene_id), added_at
+        ├── solved_items   PRIMARY KEY (user_id, item_id), solved_at
+        └── review_items    PRIMARY KEY (user_id, item_id), added_at
 ```
 
-- **Two tables, not one with a flag.** A scene can be in review before it is solved, and
+- **Two tables, not one with a flag.** An item can be in review before it is solved, and
   review may later need its own columns.
-- `scene_id` is the scene's immutable ID, never its URL. There is no scenes table and no
+- `item_id` is the item's immutable ID, never its URL. There is no items table and no
   foreign key to one. The API refuses an ID that is not published; rows of a retired
-  scene stay and are not counted. **BACKGROUND:** `authoring-scenes`.
+  item stay and are not counted. **BACKGROUND:** `authoring-lessons`.
 - Both reference `users` with `ON DELETE CASCADE`. D1 always enforces foreign keys
   (<https://developers.cloudflare.com/d1/sql-api/foreign-keys/>, checked 2026-12-31).
 
@@ -62,9 +62,9 @@ users ──┬── the library's account and session tables
   the first answer may have been lost on the way.
 - `solved_at` keeps its first value. For review the last operation to arrive wins.
 - Time is the server's, in UTC. The device's clock is never used.
-- **Enter review** the moment the first fix picked does not work, not at the end of the
-  scene, so that someone who leaves half way still has it. **Leave** when a later
-  attempt gets the first pick right.
+- **Enter review** the moment the first pick of a question misses, or the reasons of a
+  challenge are shown, not at the end of the lesson, so that someone who leaves half way
+  still has it. **Leave** when a later attempt gets there without that.
 - Changes that belong together (solved, and out of review) go in one
   [`batch()`](https://developers.cloudflare.com/d1/worker-api/d1-database/#batch), which
   succeeds or fails as a whole (checked 2026-12-31).

@@ -17,7 +17,7 @@ with tests; it is kept here because its logic is easy to get subtly wrong.
   place where A was picked and B was possible. Every order is visited exactly once, in a
   fixed sequence.
 - **The branch of the program is part of the run.** After reading "sold", an actor skips
-  its writes (`ifFree`), as the scene's code does.
+  its writes (`ifFree`), as the recorded code does.
 - **An error ends that actor**, is logged with its SQLSTATE, and rolls back.
 
 ## The script
@@ -194,7 +194,7 @@ Expected output: `before 20 18`, `transaction 182 170`, `for_update 36 0`,
 ## When rewriting it
 
 - Substituting `$1` into the SQL text is acceptable only because the values are the
-  fixed names `A` and `B`. The scene shows bound parameters.
+  fixed names `A` and `B`. The code shown to a reader uses bound parameters.
 - Put a limit on the number of orders. Three actors or one more step each multiplies
   them quickly.
 - The poll every 2 ms is what makes the run slow, not the database. Run the fixes in

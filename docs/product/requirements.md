@@ -4,24 +4,34 @@ What Gripstack has to do. The screens are in [ux-flows.md](ux-flows.md), the rul
 screen follows in [../design/ux-guidelines.md](../design/ux-guidelines.md), and how each
 part is built in the skill that owns the subject.
 
-A lesson is a **scene**: a small system with one symptom. The reader causes the symptom
-by hand, finds the line that allows it, picks a fix, and then learns its name. What the
-screen shows after a fix is a recording of a real run, not an animation of what ought to
-happen.
+**The concept: the reader becomes able to decide on a design that withstands change.**
+Data and traffic grow, requirements change, someone attacks, data leaks without an
+attack, an outside service stops, a person makes a mistake. A reader who has never met
+the options cannot think of them, and cannot ask an AI agent for them either.
+
+The reader can already write code and has touched a server: a junior engineer and up,
+who builds with AI agents or reviews what they wrote.
 
 ## 1. Scope
 
-- Five fields, 26 themes, 159 scenes, in Japanese and English. An unfinished theme
-  appears only as one plain line of text (`準備中: …`).
-- **Programming languages and display languages can be added** without rewriting a
-  scene. TypeScript comes first; one theme is also written in Python to prove it.
+- Six kinds of change, 28 themes, in Japanese and English. One theme is one lesson.
+- **The site opens to the public when the first six themes are ready**, one for each
+  kind of change. Until it exists, a theme appears only as one plain line of text
+  (`準備中: …`).
+- A theme is chosen because an engineer has to decide it at work. How easily it turns
+  into an exercise never decides; section 2.3 has a form for those that do not.
+- **Display languages can be added** without rewriting a lesson. Code in a lesson is
+  TypeScript or SQL, kept in its own files, and is not offered in a second programming
+  language.
 - **A mobile app must stay possible.** Teaching material is also published as JSON, the
-  server is a plain REST API, and the rules of a scene and of learning progress know no
+  server is a plain REST API, and the rules of a lesson and of learning progress know no
   screen.
 
 Left out, so no screen, table or endpoint is built for it:
 
 - AI grading and free-text answers.
+- Judging a design as "too much". A lecture may mention the cost of a choice; no option
+  fails only because it prepares for more than is needed.
 - Points, streaks, rankings, lives, time limits and sound.
 - Advertising and third-party tracking.
 - Running a reader's own code or SQL, and a database inside the browser.
@@ -29,33 +39,60 @@ Left out, so no screen, table or endpoint is built for it:
 
 ## 2. Features
 
-### 2.1 Solving a scene
+### 2.1 A lesson
 
-- Every scene runs the same four steps: break it, find the line, fix it, learn the name.
-- No typing. Everything is a tap, a click or a key press.
-- A wrong pick never stops the reader. A line that is not the cause answers with a
-  one-line clue; a fix that does not work answers with the number of recorded runs that
-  still fail.
-- All scenes work without logging in.
+- Every lesson runs in the same order: **lecture, quiz, finish**. The finish is a
+  challenge (2.2) or, where a challenge does not fit, practice questions (2.3).
+- **Lecture:** 3 to 6 slides. One slide says one thing with one figure.
+- **Quiz:** 3 to 5 questions, each about one situation with 3 or 4 options and one
+  answer. Every option has a one-line reason. A wrong pick shows its reason and the
+  reader picks again.
+- No typing. Everything is a tap, a click or a key press, and one screen asks one thing.
+- All lessons work without logging in, and any part can be opened in any order.
 
-### 2.2 Themes and symptoms
+### 2.2 The challenge
 
-- A theme page opens directly on its first scene, with a short explanation and the list
-  of its scenes below.
-- "Solve from symptoms" shows scenes without naming the theme until the last step. With
-  the title of a theme in view, the answer to its scenes is given away.
+- A system has met one change and something no longer works. The reader sees 3 or 4
+  **tests**, most of them failing, and makes 2 or 3 **decisions**, each by picking one
+  of 2 or 3 options.
+- **Run the tests.** Each test passes or fails for that combination. When all pass, the
+  challenge is cleared, and the screen says on which run.
+- Exactly one combination passes every test. Each wrong option fails because something
+  really breaks, and looks like a design an AI agent could well propose.
+- **The first run that fails shows only which tests failed.** From the second failed run
+  on, each failed test also says why. The reader gets one chance to think first.
+- A test is worded as a state (`注文の多い会員の履歴もすぐ表示される`), never as a
+  measured number. Times and row counts stay in the recording.
+- Results come from running every combination for real, not from a guess. What cannot be
+  caused for real, such as the loss of a whole region or stolen credentials, is
+  re-enacted locally, and the screen says so.
 
-### 2.3 Progress (logged in only)
+### 2.3 Practice questions
 
-- Kept per person: which scenes are solved and when, and the review list. Nothing else.
+The finish of a theme whose result cannot be recorded, or whose answer depends on
+circumstances more than on behaviour. 2 or 3 questions in the quiz's form, one per
+screen, each with a longer situation. At least two of them show the same decision with
+one fact changed, so that the answer changes too.
+
+### 2.4 Solving without the theme's name
+
+Questions and challenges of every theme, mixed, with the theme's name hidden until each
+is solved. With the name in view, half the answer is given away.
+
+### 2.5 Progress (logged in only)
+
+- An **item** is a quiz question, a practice question or a challenge. Kept per person:
+  which items are solved and when, and the review list. Nothing else.
+- A theme is finished when every item of its finish is solved.
 - Progress lives on the server only. Nothing about learning is written to the device,
   and what was solved before logging in is not carried over.
-- A scene enters the review list when the first fix picked does not work, or when the
-  reader asks for it. It leaves when a later attempt gets the first pick right.
+- A question enters the review list when the first pick is not the answer; a challenge,
+  when its reasons had to be shown; either, when the reader asks for it. It leaves when
+  a later attempt gets there without that.
 - A failed save never blocks the reader: three automatic retries, then one line with a
   button.
 
-### 2.4 Account
+### 2.6 Account
 
 - Log in with GitHub or Google. No password, no email login.
 - One person can connect both, by hand, from the account window.
@@ -63,77 +100,95 @@ Left out, so no screen, table or endpoint is built for it:
 - No email address, name, picture, IP address, device information or provider token is
   stored. What is stored is the number the provider gave the user.
 
-### 2.5 Content delivery
+### 2.7 Content delivery
 
-- The same scene files produce the web pages and a JSON form that does not know the web.
-- Pages are static. When the API is down, every scene can still be read and solved.
+- The same lesson files produce the web pages and a JSON form that does not know the
+  web.
+- Pages are static. When the API is down, every lesson can still be read and solved.
 
 ## 3. Curriculum
 
-### 3.1 The six roles of a theme's scenes
+### 3.1 The 28 themes
 
-| Scene                       | Role                                                                              |
-| --------------------------- | --------------------------------------------------------------------------------- |
-| 1. The basic case           | Find and fix the cause of the most common symptom                                 |
-| 2. A different look         | The same cause, a different symptom on screen                                     |
-| 3. The fix that fails       | A plausible fix does not work, and the recording shows it                         |
-| 4. The side effect          | The fix works and makes something else slow, blocked or awkward; choose a balance |
-| 5. The confusing neighbour  | A similar symptom whose cause belongs to a neighbouring theme                     |
-| 6. The diagnosis at the end | No theme name and no hint, from cause to fix                                      |
+Bold marks the first six. A theme sits under the change it mainly prepares for; the URL
+does not contain the change, so a theme can move.
 
-### 3.2 The 26 themes
+| No. | Change                             | Theme (slug)                                                       | Finish    |
+| --- | ---------------------------------- | ------------------------------------------------------------------ | --------- |
+| 1   | Growth (`growth`)                  | **DB が重いとき、何から手を付けるか** (`slow-database`)            | Challenge |
+| 2   |                                    | キャッシュした値をいつ捨てるか (`cache-invalidation`)              | Challenge |
+| 3   |                                    | どこで動かし、どう増やすか (`hosting-and-scaling`)                 | Practice  |
+| 4   |                                    | 今すぐやるか、後でやるか (`background-jobs`)                       | Challenge |
+| 5   |                                    | 同じものを 2 人が同時に変えたら (`concurrent-updates`)             | Challenge |
+| 6   |                                    | 費用をどこで抑えるか (`cost-control`)                              | Practice  |
+| 7   | New requirements (`requirements`)  | どの種類の DB に置くか (`choosing-a-database`)                     | Practice  |
+| 8   |                                    | ほかのテーブルの値を、参照するかコピーするか (`reference-or-copy`) | Challenge |
+| 9   |                                    | 進み具合や状態をどう表すか (`modelling-state`)                     | Challenge |
+| 10  |                                    | **業務のルールをどこに書くか（DDD）** (`business-rules`)           | Challenge |
+| 11  |                                    | 1 つのアプリのままか、分けるか (`splitting-an-app`)                | Practice  |
+| 12  |                                    | 使われている API をどう変えるか (`changing-an-api`)                | Challenge |
+| 13  |                                    | 動いている DB のテーブルをどう変えるか (`changing-a-table`)        | Challenge |
+| 14  | Attacks (`attacks`)                | ログイン中であることを、どこで覚えるか (`sessions`)                | Challenge |
+| 15  |                                    | **外からの入口を、どこで絞るか** (`public-entrances`)              | Challenge |
+| 16  | Leaks without an attack (`leaks`)  | だれに何を許すか (`authorization`)                                 | Challenge |
+| 17  |                                    | **ログインを自分で持つか、任せるか** (`owning-login`)              | Practice  |
+| 18  |                                    | 画像やファイルをどこに置き、だれに見せるか (`file-storage`)        | Challenge |
+| 19  |                                    | 本番のデータを、開発やログにどこまで渡すか (`production-data`)     | Challenge |
+| 20  | Outside events (`outside`)         | 頼っている相手が遅い、落ちている (`slow-dependencies`)             | Challenge |
+| 21  |                                    | 外部サービスを直接呼ぶか、間に 1 枚はさむか (`wrapping-services`)  | Challenge |
+| 22  |                                    | **「消してほしい」にどう応えるか（退会）** (`account-deletion`)    | Challenge |
+| 23  | Failures and mistakes (`failures`) | どこまでを「全部成功か、全部なし」にするか (`transaction-scope`)   | Challenge |
+| 24  |                                    | 同じ依頼が 2 回届いたら (`duplicate-requests`)                     | Challenge |
+| 25  |                                    | 新しいバージョンをどう出すか (`releasing`)                         | Challenge |
+| 26  |                                    | 本番を、だれがどう触れるようにするか (`production-access`)         | Challenge |
+| 27  |                                    | 何が起きたら、だれに知らせるか（監視） (`monitoring`)              | Practice  |
+| 28  |                                    | **どこまで戻せるようにするか（バックアップ）** (`backups`)         | Challenge |
 
-Each theme has its own small system, partly built already, that contains only what the
-theme needs. XSS has nine scenes; every other theme has six. Section 3.3 lists the
-scenes of the themes in bold.
+Mistakes whose fix is always the same, such as SQL injection, XSS or a secret in the
+page source, leave nothing to decide and get no theme. A lecture names them where they
+belong.
 
-| Field (slug)                  | Theme                      | System                       | First symptom                                               | Evidence                           |
-| ----------------------------- | -------------------------- | ---------------------------- | ----------------------------------------------------------- | ---------------------------------- |
-| Databases (`db`)              | Transactions               | Sending points               | The sender's points drop, the receiver gets nothing         | Every stopping point               |
-|                               | **Locking**                | Seat booking                 | The same seat was sold to two people                        | Every interleaving                 |
-|                               | N+1 queries                | Company message board        | Only the list gets slow as posts grow                       | Number of SQL statements issued    |
-|                               | Indexes and query plans    | Parcel tracking              | Search is slow at production size                           | Pages read                         |
-|                               | Table design               | Class enrolment              | The address was corrected and the old one is still there    | Rows before and after an update    |
-| Security (`security`)         | Login and sessions         | Members' video site          | Logged out, still in                                        | Requests and responses             |
-|                               | **Authorization**          | Invoices                     | Changing the number in the URL shows someone else's invoice | Every user × every operation       |
-|                               | SQL injection              | Property search              | One search input returned every row                         | The SQL received and its result    |
-|                               | XSS (9 scenes)             | Recipe reviews               | Opening a review rewrites the reader's page                 | A real browser                     |
-|                               | CSRF and cookies           | Member settings              | Visiting another site changed the settings                  | A real browser                     |
-|                               | Secrets and public config  | A diary app                  | The key is in the page source and the database is readable  | Requests and responses             |
-| APIs and the web (`web`)      | Methods and status codes   | Stock registration API       | It failed and the screen says it worked                     | Requests and responses             |
-|                               | **CORS**                   | Admin screen on another host | It works locally and is blocked once published              | A real browser                     |
-|                               | Pagination                 | Job listings                 | The same job appears on the next page                       | Every result with inserts, deletes |
-|                               | Compatibility              | An API used by an app        | Changing the API crashed the old app                        | Old and new × old and new          |
-|                               | Webhooks                   | Payment notifications        | A forged notification confirmed the order                   | Requests and responses             |
-| System design (`system`)      | Caching                    | Product page                 | The price changed and the old one is shown                  | Every interleaving                 |
-|                               | Idempotency                | Donation payment             | Two presses, two charges                                    | Interleavings and stopping points  |
-|                               | Timeouts and retries       | Shipping quotes              | One slow external API stops the whole site                  | Simulation                         |
-|                               | **Queues**                 | Order confirmation mail      | The order exists and the mail never came                    | Every stopping point               |
-|                               | Adding servers             | Booking site                 | With two servers the login sometimes drops                  | Every routing                      |
-| Architecture (`architecture`) | **Duplicated rules**       | Quote and invoice            | The screen and the invoice differ by one yen                | Every screen after a change        |
-|                               | Splitting responsibilities | Timesheets                   | Fixing the screen broke the totals                          | Behaviour and places changed       |
-|                               | Direction of dependencies  | Sending notifications        | Replacing the mail service means editing everything         | Behaviour and places changed       |
-|                               | Module boundaries          | Orders and stock             | Every stock change breaks orders                            | Behaviour and places changed       |
-|                               | Representing state         | Delivery status              | "Cancelled" and "out for delivery" at once                  | Every combination of states        |
+### 3.2 The first six themes
 
-### 3.3 The scenes of the first five themes
+`slow-database` is written in full in [ux-flows.md](ux-flows.md). Each of the others is
+written there when its theme is built; its decisions, options and tests are in its
+issue.
 
-Drafts. The symptom in the `Locking` column's first row is written in full in
-[ux-flows.md](ux-flows.md); the others are written when their theme is built.
-
-| Scene | Locking                                                    | Authorization                                                              | CORS                                                                | Queues                                           | Duplicated rules                                                |
-| ----- | ---------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------ | --------------------------------------------------------------- |
-| 1     | The same seat was sold to two people                       | Changing the number in the URL shows someone else's invoice                | The admin screen cannot reach the API once published                | The order exists and the mail never came         | The screen and the invoice differ by one yen                    |
-| 2     | Stock goes to −1                                           | The list is right, and the CSV export contains another company's rows      | GET works and only saving fails                                     | The mail came and there is no order              | The discount rule differs between the screen and the admin side |
-| 3     | Wrapped in a transaction, and it still sells twice         | IDs were made hard to guess; anyone who has the URL still sees the invoice | Only the screen's request settings were changed, not the server     | Sending was moved before saving                  | Only the tax rate became a shared constant                      |
-| 4     | Locking the whole table makes bookings of other seats wait | Restricted to the owner, and now accounting cannot see it either           | Every origin is allowed, and requests with credentials now fail     | With resending, the same mail arrives twice      | Shared, and a request to change only one side cannot be met     |
-| 5     | Sold twice, and the cause is a resend (idempotency)        | Someone else's data is visible, and the cause is a cache                   | It looks like a network error, and the cause is a 500 on the server | The mail never comes, and the cause is a timeout | The amounts differ, and the cause is a stale cache              |
-| 6     | Overselling in a live sale                                 | Grades at a tutoring school                                                | An embedded booking page                                            | The welcome mail after signing up                | Calculating shipping                                            |
+| Theme              | What has changed                                                       | What the reader decides                                                                |
+| ------------------ | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `slow-database`    | Orders grew, and searches are slow                                     | The index for the order history; the index for the item search                         |
+| `business-rules`   | The way a cancellation fee is calculated keeps changing                | Where the calculation lives; where "already cancelled" is checked                      |
+| `public-entrances` | An image generator that costs money per call is opened to the internet | From where the database is reachable; what a limit counts by; what caps the total cost |
+| `owning-login`     | Invoices go out by mail, or no mail is ever sent                       | Practice: what to keep about a person                                                  |
+| `account-deletion` | A member asks to be deleted, and the orders have to stay               | What happens to the member's row; how the photos are deleted                           |
+| `backups`          | Someone deletes rows by mistake, or a production credential is stolen  | What is kept; where it is kept; how a restore is proven                                |
 
 ## 4. Evidence behind the recordings
 
-Measured on PostgreSQL 14.24, 2026-12-30. Two runs of the same script gave identical
-recordings.
+### 4.1 `slow-database`
+
+PostgreSQL 16.16, 2027-01-02. 2,000,000 orders, 40,000 members, one of whom has 5% of
+the orders; "rows read" is from `EXPLAIN ANALYZE`, and the time is the average of 50
+clients at once.
+
+| Query                           | Index                   | Rows read     | Time     | Test |
+| ------------------------------- | ----------------------- | ------------- | -------- | ---- |
+| Latest 20 of a member with few  | `(user_id)`             | 53            | 2.6 ms   | Pass |
+|                                 | `(created_at)`          | about 1.47 M  | 1,044 ms | Fail |
+|                                 | `(user_id, created_at)` | 20            | 1.4 ms   | Pass |
+| Latest 20 of a member with many | `(user_id)`             | about 100,000 | 1,434 ms | Fail |
+|                                 | `(created_at)`          | 381           | 1.4 ms   | Pass |
+|                                 | `(user_id, created_at)` | 20            | 0.8 ms   | Pass |
+| `item LIKE '%…%'`               | `(item)` B-tree         | 2,000,000     | 2,566 ms | Fail |
+|                                 | `(item)` GIN, `pg_trgm` | 17            | 9 ms     | Pass |
+
+With no index at all, every query reads all rows and takes about 3 s. The test is the
+number of rows read, because time differs on every run. Nothing sits between 400 and
+100,000 rows, so a limit of 1,000 separates pass from fail with room on both sides.
+
+### 4.2 Measured for later themes
+
+PostgreSQL 14.24, 2026-12-30. Two runs of the same script gave identical recordings.
 
 | Case                      | Fix                      | Possible orders | Orders that go wrong    |
 | ------------------------- | ------------------------ | --------------- | ----------------------- |
@@ -155,18 +210,6 @@ recordings.
   the mail at one point; sending before saving mails without an order at one point;
   saving the send request in the same transaction loses nothing and mails twice at one
   point.
-- **Duplicated rules**, arithmetic only: 3 items at 333 yen with 8% tax give 1,077 yen
-  when each line is rounded down and 1,078 yen when the total is. Sharing the tax rate
-  changes nothing; sharing the calculation makes them agree.
-
-How sure each kind of evidence is:
-
-| Strength | Themes                                           | Treatment                                                                                     |
-| -------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| Strong   | Interleavings and stopping points, authorization | Every possible case is executed                                                               |
-| Medium   | CORS, XSS, CSRF                                  | Needs a real browser and has not been tried yet; the screen names the browser version         |
-| Weak     | Timeouts and retries                             | Time and load differ on every run; a simulation with fixed conditions, labelled as one        |
-| Weakest  | Architecture                                     | Judge only "what breaks and how many places change for this request", never a matter of taste |
 
 ## 5. Limits
 
@@ -184,9 +227,9 @@ How sure each kind of evidence is:
 
 ## 7. Not tried yet
 
-- Recordings from a real browser (CORS, XSS, CSRF), the load simulation, and N+1 through
-  an ORM.
-- Python code against a real PostgreSQL. The SQL order matched on a fake database.
+- Recording the challenges of `business-rules`, `public-entrances`, `account-deletion`
+  and `backups`. Their tests are so far judged on paper; an option that does not fail
+  for real is replaced before the theme is written.
 - Better Auth with a placeholder email for every user and with the IP, user-agent and
   token columns empty.
 - An exported Next.js site and the API served by one Worker.
