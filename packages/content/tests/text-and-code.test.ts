@@ -160,6 +160,12 @@ describe("a file of code", () => {
     expect(codeViolations(name, source)).toStrictEqual([]);
   });
 
+  it.each(["", "\n", "  \n\n"])("is refused with nothing in it: %j", (source) => {
+    expect(codeViolations("a.sql", source)).toStrictEqual([
+      { rule: "code-empty", at: "code/a.sql", found: "no code" },
+    ]);
+  });
+
   it("is refused outside ASCII, and with a tab", () => {
     expect(codeViolations("a.sql", "SELECT '佐藤';")).toStrictEqual([
       { rule: "code-not-ascii", at: "code/a.sql:1", found: "SELECT '佐藤';" },

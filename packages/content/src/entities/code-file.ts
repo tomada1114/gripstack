@@ -39,6 +39,9 @@ export function createCodeFile(draft: CodeFileDraft): Checked<CodeFile> {
   const source = draft.source.trimEnd();
   const lines = source.split("\n");
   const violations: Violation[] = [];
+  if (source === "") {
+    violations.push({ rule: "code-empty", at, found: "no code" });
+  }
   if (lines.length > MAX_LINES) {
     violations.push({
       rule: "code-too-many-lines",

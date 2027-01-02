@@ -92,8 +92,9 @@ checks a whole lesson.
 - Every test fails in at least one combination.
 - Both display languages have every text. IDs are lower-case words joined by hyphens,
   and unique. An item ID is unique over all lessons, the retired ones included.
-- Code: `.sql` or `.ts`, at most 12 lines of at most 40 half-width characters, printable
-  ASCII without a tab or a comment. It holds for code that only the recorder runs too.
+- Code: `.sql` or `.ts`, not empty, at most 12 lines of at most 40 half-width
+  characters, printable ASCII without a tab or a comment. It holds for code that only
+  the recorder runs too.
 - Text, in Japanese characters or English words: a slide 80 or 40; a heading 24 or 12; a
   situation 80 or 40, and 160 or 80 in a practice question; a question 20 or 9; an
   option or a test 30 or 14; a reason 70 or 35; the explanation when cleared 260 or 110.

@@ -89,9 +89,9 @@ describe("the lessons of the curriculum", () => {
 
   it("are refused when a folder is no theme", () => {
     expect(
-      violationsOf(checkLessons(curriculum, [lesson({ slug: "slow-databse" })])),
+      violationsOf(checkLessons(curriculum, [lesson({ slug: "slow-tables" })])),
     ).toStrictEqual([
-      { rule: "theme-unlisted", at: "slow-databse", found: "no theme of this name" },
+      { rule: "theme-unlisted", at: "slow-tables", found: "no theme of this name" },
     ]);
   });
 

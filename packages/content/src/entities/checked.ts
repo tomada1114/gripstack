@@ -2,6 +2,7 @@
 export type Rule =
   | "answer-unknown"
   | "code-comment"
+  | "code-empty"
   | "code-language"
   | "code-not-ascii"
   | "code-too-many-lines"
