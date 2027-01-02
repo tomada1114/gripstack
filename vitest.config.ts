@@ -20,6 +20,7 @@ const fixtures = "tests/fixtures/**";
 // their cost scales with the repository rather than with what they import, which
 // is exactly the case the short unit budget is not meant to cover.
 const automationTests = [
+  "apps/recorder/tests/lesson-recordings.test.ts",
   "apps/recorder/tests/run-command.test.ts",
   "packages/content/tests/content-build.test.ts",
   "packages/content/tests/lesson-files.test.ts",
@@ -180,10 +181,9 @@ export default defineConfig({
         test: {
           name: "database",
           include: databaseTests,
-          // One test records a whole challenge twice, which took 104 seconds on 4 cores
-          // on 2027-01-02, 12 of each half to fill 2 million rows. A CI runner can be
-          // slower, and is still well inside this.
-          testTimeout: 360_000,
+          // Filling 2 million rows took 12 seconds and one run up to 10, measured on
+          // 4 cores on 2027-01-02. A CI runner is slower, and still well inside this.
+          testTimeout: 120_000,
           hookTimeout: 120_000,
           // They share one server, and each drops the database it finds there.
           fileParallelism: false,

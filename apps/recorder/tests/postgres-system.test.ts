@@ -2,11 +2,9 @@ import process from "node:process";
 
 import { beforeAll, describe, expect, it } from "vitest";
 
-import {
-  openPostgresSystem,
-  type PostgresSystem,
-} from "../src/gateways/postgres-system.ts";
+import { openPostgresSystem } from "../src/gateways/postgres-system.ts";
 import { slowDatabase } from "../src/setups/slow-database.ts";
+import { type DisposableSystem } from "../src/use-cases/record-lesson.ts";
 import { type PickedOption } from "../src/use-cases/system-under-test.ts";
 
 // The recorder itself takes the address on its command line only. Vitest passes no
@@ -26,7 +24,7 @@ function itemSearch(option: string, code: string): PickedOption {
 const withoutAnyIndex = { pass: false, measured: { rowsRead: 2_000_000 } };
 
 describe("a system on PostgreSQL", () => {
-  let system: PostgresSystem;
+  let system: DisposableSystem;
 
   beforeAll(async () => {
     if (address === undefined) {
