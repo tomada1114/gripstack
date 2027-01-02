@@ -43,8 +43,7 @@ lecture written before it then teaches the wrong thing.
    too much: narrow it and go back to step 1.
 5. **Write the quiz** from the same list, for the ideas that are easiest to get wrong. A
    question asks only what a slide has taught, in words a slide has used: `Seq Scan`
-   appears in a question only if a slide has shown it. Its situation is not the
-   finish's.
+   appears in a question only if a slide has shown it.
 6. **Word everything**, the finish included. **REQUIRED:** `writing-japanese-copy` for
    the Japanese. Write the English from the same facts, not from the Japanese sentence.
 7. **Draw the figures.** **REQUIRED:** `designing-ui`.
@@ -97,11 +96,18 @@ A violation stops the build. They live in the entities of `content`.
 ## Writing each part
 
 **Lecture.** The idea first, the smallest example that carries it, one figure per slide.
-Teach what the finish needs, with a different example: a reader who copies the slide
-must not clear the challenge without thinking. The cost of a design belongs here.
+The cost of a design belongs here.
 
 **Quiz.** Each question is one situation from work. The wrong options are what a junior
 would believe, and each reason says what would happen instead.
+
+**No example gives the finish away.** A slide, a figure and a quiz question teach the
+idea on another subject than the finish's, so that the reader has to apply it there. A
+composite index is drawn on room bookings, by room and date; drawn as
+`(user_id, created_at)`, it is the answer to the challenge. Naming a technique such as
+GIN is fine, because the lecture teaches it; showing it on the finish's own column is
+not. Check by searching the lecture, the quiz and the figure labels for the columns and
+the subject of each answer.
 
 **Challenge.** Start from the change, then write the tests, then the options.
 
