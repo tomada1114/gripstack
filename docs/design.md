@@ -12,9 +12,6 @@ lesson and are not built. Where a mock and this document disagree, this document
 Behaviour is in [design/ux-guidelines.md](design/ux-guidelines.md), content in
 [product/ux-flows.md](product/ux-flows.md).
 
-`apps/web/src/app/globals.css` still carries the stock tokens; the values below replace
-them before the first real screen is built.
-
 ## The lock
 
 A later screen adapts to these; it does not renegotiate them.
@@ -110,49 +107,65 @@ faint behind the heading and the figure, so they never cross text.
 | `strand` (`--strand`)                 | `#cbd5e3` | `#2a3a5a` | Background lines (1.5px)                              |
 | `code` (`--code-bg`)                  | `#0f172a` | `#0d1526` | The code frame                                        |
 | `code-row` (`--code-row`)             | `#18233b` | `#172238` | A row of code                                         |
+| `code-foreground` (`--code-fg`)       | `#e2e8f0` | `#e2e8f0` | Code                                                  |
+| `code-accent` (`--code-sql`)          | `#7dd3fc` | `#7dd3fc` | The first highlighted part of code                    |
+| `code-accent-2` (`--code-key`)        | `#c4b5fd` | `#c4b5fd` | The second highlighted part of code                   |
 
-The lights (`--glow-*`) and the syntax colours (`--code-*`) are at the top of the mock's
-stylesheet. Text on a soft ground is the foreground or the supporting colour: person A's
-blue on its own soft ground is 4.07 in light.
+The ordinary controls of shadcn/ui read its own names (`popover`, `secondary`, `accent`,
+`destructive`, `input`, `ring`), which point at the tokens above.
+
+Text on a soft ground is the foreground or the supporting colour: person A's blue on its
+own soft ground is 4.07 in light.
+
+### The lights behind
+
+| Token (name in the mock)          | Light                   | Dark                    | Meaning                    |
+| --------------------------------- | ----------------------- | ----------------------- | -------------------------- |
+| `glow-rest` (`--glow-a`)          | `rgb(6 182 212 / 30%)`  | `rgb(6 182 212 / 24%)`  | Sky blue, at rest          |
+| `glow-rest-2` (`--glow-b`)        | `rgb(99 102 241 / 28%)` | `rgb(124 92 246 / 28%)` | Indigo, at rest            |
+| `glow-failed` (`--glow-bad`)      | `rgb(244 63 94 / 30%)`  | `rgb(244 63 94 / 26%)`  | Red, after a failed run    |
+| `glow-failed-2` (`--glow-bad2`)   | `rgb(124 58 237 / 22%)` | `rgb(124 92 246 / 24%)` | Purple, after a failed run |
+| `glow-cleared` (`--glow-good`)    | `rgb(16 185 129 / 32%)` | `rgb(16 185 129 / 26%)` | Green, when cleared        |
+| `glow-cleared-2` (`--glow-good2`) | `rgb(14 165 233 / 26%)` | `rgb(14 165 233 / 22%)` | Sky blue, when cleared     |
 
 ### Measured contrast
 
-WCAG 2.x formula, on the values above.
+WCAG 2.x formula, on the values above. A pair is named by its tokens.
 
-| Pair                     | Needs | Light | Dark  |
-| ------------------------ | ----- | ----- | ----- |
-| `fg` / `bg`              | 4.5   | 17.85 | 17.30 |
-| `fg` / `card`            | 4.5   | 17.85 | 15.83 |
-| `muted` / `bg`           | 4.5   | 7.58  | 9.23  |
-| `muted` / `card`         | 4.5   | 7.58  | 8.45  |
-| `muted` / `soft`         | 4.5   | 6.92  | 7.63  |
-| `on-primary` / `primary` | 4.5   | 5.25  | 4.85  |
-| `link` / `bg`            | 4.5   | 5.25  | 9.07  |
-| `link` / `card`          | 4.5   | 5.25  | 8.30  |
-| `on-person` / `a`        | 4.5   | 4.86  | 8.85  |
-| `on-person` / `b`        | 4.5   | 5.70  | 8.17  |
-| `bad` / `bg`             | 3     | 5.20  | 7.04  |
-| `good` / `bg`            | 3     | 5.48  | 9.86  |
-| `bg` / `bad`             | 4.5   | 5.20  | 7.04  |
-| `vivid` / `bg`           | 3     | 5.25  | 5.33  |
-| `a` / `card`             | 4.5   | 4.86  | 8.09  |
-| `b` / `card`             | 4.5   | 5.70  | 7.47  |
-| `edge` / `card`          | 3     | 3.51  | 4.09  |
-| `bad` / `card`           | 4.5   | 5.20  | 6.44  |
-| `good` / `card`          | 4.5   | 5.48  | 9.02  |
-| `good` / `good-bg`       | 4.5   | 4.98  | 7.36  |
-| `bg` / `good`            | 4.5   | 5.48  | 9.86  |
-| `fg` / `tint`            | 4.5   | 15.91 | 13.68 |
-| `muted` / `tint`         | 4.5   | 6.75  | 7.30  |
-| `link` / `tint`          | 3     | 4.67  | 7.18  |
-| `link` / `good-bg`       | 4.5   | 4.77  | 6.78  |
-| `fg` / `good-bg`         | 4.5   | 16.22 | 12.92 |
-| `muted` / `good-bg`      | 4.5   | 6.88  | 6.90  |
-| `fg` / `a-tint`          | 4.5   | 14.92 | 11.71 |
-| `fg` / `b-tint`          | 4.5   | 15.37 | 12.35 |
-| `code-fg` / `code-row`   | 4.5   | 12.69 | 12.88 |
-| `code-sql` / `code-row`  | 4.5   | 9.38  | 9.52  |
-| `code-key` / `code-row`  | 4.5   | 8.47  | 8.60  |
+| Pair                                 | Needs | Light | Dark  |
+| ------------------------------------ | ----- | ----- | ----- |
+| `foreground` / `background`          | 4.5   | 17.85 | 17.30 |
+| `foreground` / `card`                | 4.5   | 17.85 | 15.83 |
+| `muted-foreground` / `background`    | 4.5   | 7.58  | 9.23  |
+| `muted-foreground` / `card`          | 4.5   | 7.58  | 8.45  |
+| `muted-foreground` / `muted`         | 4.5   | 6.92  | 7.63  |
+| `primary-foreground` / `primary`     | 4.5   | 5.25  | 4.85  |
+| `link` / `background`                | 4.5   | 5.25  | 9.07  |
+| `link` / `card`                      | 4.5   | 5.25  | 8.30  |
+| `person-foreground` / `person-a`     | 4.5   | 4.86  | 8.85  |
+| `person-foreground` / `person-b`     | 4.5   | 5.70  | 8.17  |
+| `recording-failure` / `background`   | 3     | 5.20  | 7.04  |
+| `recording-success` / `background`   | 3     | 5.48  | 9.86  |
+| `background` / `recording-failure`   | 4.5   | 5.20  | 7.04  |
+| `vivid` / `background`               | 3     | 5.25  | 5.33  |
+| `person-a` / `card`                  | 4.5   | 4.86  | 8.09  |
+| `person-b` / `card`                  | 4.5   | 5.70  | 7.47  |
+| `border-strong` / `card`             | 3     | 3.51  | 4.09  |
+| `recording-failure` / `card`         | 4.5   | 5.20  | 6.44  |
+| `recording-success` / `card`         | 4.5   | 5.48  | 9.02  |
+| `recording-success` / `success-soft` | 4.5   | 4.98  | 7.36  |
+| `background` / `recording-success`   | 4.5   | 5.48  | 9.86  |
+| `foreground` / `picked`              | 4.5   | 15.91 | 13.68 |
+| `muted-foreground` / `picked`        | 4.5   | 6.75  | 7.30  |
+| `link` / `picked`                    | 3     | 4.67  | 7.18  |
+| `link` / `success-soft`              | 4.5   | 4.77  | 6.78  |
+| `foreground` / `success-soft`        | 4.5   | 16.22 | 12.92 |
+| `muted-foreground` / `success-soft`  | 4.5   | 6.88  | 6.90  |
+| `foreground` / `person-a-soft`       | 4.5   | 14.92 | 11.71 |
+| `foreground` / `person-b-soft`       | 4.5   | 15.37 | 12.35 |
+| `code-foreground` / `code-row`       | 4.5   | 12.69 | 12.88 |
+| `code-accent` / `code-row`           | 4.5   | 9.38  | 9.52  |
+| `code-accent-2` / `code-row`         | 4.5   | 8.47  | 8.60  |
 
 ## Type
 

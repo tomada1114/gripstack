@@ -15,6 +15,10 @@ vi.mock("next-intl/server", () => ({
     ),
 }));
 
+// `next/font/google` is a function only inside `next build`, which replaces the call.
+// The smoke suite reads the fonts of the real export.
+vi.mock("../src/app/fonts", () => ({ FONT_VARIABLES: "fonts" }));
+
 describe("the locale page tree", () => {
   // `force-static` empties the request headers instead of failing, so a page that
   // needs the request, or a component that reads the locale too early, would be

@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 
 import { DEFAULT_LOCALE, LOCALES } from "../i18n/locales";
 import { MESSAGES } from "../i18n/messages";
+import { FONT_VARIABLES } from "./fonts";
 
 export const metadata: Metadata = {
   title: LOCALES.map((locale) => MESSAGES[locale].NotFound.title).join(" / "),
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
  */
 export default function RootNotFound(): ReactElement {
   return (
-    <html lang={DEFAULT_LOCALE}>
+    <html lang={DEFAULT_LOCALE} className={FONT_VARIABLES}>
       <body>
         <main className="mx-auto flex max-w-2xl flex-col items-start gap-6 p-8">
           <h1>
