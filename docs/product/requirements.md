@@ -61,7 +61,7 @@ Left out, so no screen, table or endpoint is built for it:
   really breaks, and looks like a design an AI agent could well propose.
 - **The first run that fails shows only which tests failed.** From the second failed run
   on, each failed test also says why. The reader gets one chance to think first.
-- A test is worded as a state (`注文の多い会員の履歴もすぐ表示される`), never as a
+- A test is worded as a state (`注文が多い会員の最新の注文もすぐ表示される`), never as a
   measured number. Times and row counts stay in the recording.
 - Results come from running every combination for real, not from a guess. What cannot be
   caused for real, such as the loss of a whole region or stolen credentials, is
@@ -185,6 +185,11 @@ clients at once.
 With no index at all, every query reads all rows and takes about 3 s. The test is the
 number of rows read, because time differs on every run. Nothing sits between 400 and
 100,000 rows, so a limit of 1,000 separates pass from fail with room on both sides.
+
+The item search has no `ORDER BY`. With `ORDER BY created_at DESC LIMIT 20`, picking
+`(created_at)` for the history lets the planner walk that index in place of a full scan,
+and the reason shown for the B-tree on `(item)` would be wrong. Without it, all six
+combinations give the scans above.
 
 ### 4.2 Measured for later themes
 
