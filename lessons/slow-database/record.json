@@ -1,0 +1,185 @@
+{
+  "source": {
+    "kind": "recorded",
+    "product": "PostgreSQL 16.16"
+  },
+  "recordedAt": "2027-01-02",
+  "before": {
+    "few-orders": {
+      "pass": false,
+      "measured": {
+        "rowsRead": 2000000
+      }
+    },
+    "many-orders": {
+      "pass": false,
+      "measured": {
+        "rowsRead": 2000000
+      }
+    },
+    "partial-item": {
+      "pass": false,
+      "measured": {
+        "rowsRead": 2000000
+      }
+    }
+  },
+  "runs": [
+    {
+      "picks": {
+        "history": "user",
+        "item-search": "btree"
+      },
+      "tests": {
+        "few-orders": {
+          "pass": true,
+          "measured": {
+            "rowsRead": 52
+          }
+        },
+        "many-orders": {
+          "pass": false,
+          "measured": {
+            "rowsRead": 100000
+          }
+        },
+        "partial-item": {
+          "pass": false,
+          "measured": {
+            "rowsRead": 2000000
+          }
+        }
+      }
+    },
+    {
+      "picks": {
+        "history": "user",
+        "item-search": "trigram"
+      },
+      "tests": {
+        "few-orders": {
+          "pass": true,
+          "measured": {
+            "rowsRead": 52
+          }
+        },
+        "many-orders": {
+          "pass": false,
+          "measured": {
+            "rowsRead": 100000
+          }
+        },
+        "partial-item": {
+          "pass": true,
+          "measured": {
+            "rowsRead": 17
+          }
+        }
+      }
+    },
+    {
+      "picks": {
+        "history": "created",
+        "item-search": "btree"
+      },
+      "tests": {
+        "few-orders": {
+          "pass": false,
+          "measured": {
+            "rowsRead": 934992
+          }
+        },
+        "many-orders": {
+          "pass": true,
+          "measured": {
+            "rowsRead": 381
+          }
+        },
+        "partial-item": {
+          "pass": false,
+          "measured": {
+            "rowsRead": 2000000
+          }
+        }
+      }
+    },
+    {
+      "picks": {
+        "history": "created",
+        "item-search": "trigram"
+      },
+      "tests": {
+        "few-orders": {
+          "pass": false,
+          "measured": {
+            "rowsRead": 934992
+          }
+        },
+        "many-orders": {
+          "pass": true,
+          "measured": {
+            "rowsRead": 381
+          }
+        },
+        "partial-item": {
+          "pass": true,
+          "measured": {
+            "rowsRead": 17
+          }
+        }
+      }
+    },
+    {
+      "picks": {
+        "history": "user-created",
+        "item-search": "btree"
+      },
+      "tests": {
+        "few-orders": {
+          "pass": true,
+          "measured": {
+            "rowsRead": 20
+          }
+        },
+        "many-orders": {
+          "pass": true,
+          "measured": {
+            "rowsRead": 20
+          }
+        },
+        "partial-item": {
+          "pass": false,
+          "measured": {
+            "rowsRead": 2000000
+          }
+        }
+      }
+    },
+    {
+      "picks": {
+        "history": "user-created",
+        "item-search": "trigram"
+      },
+      "tests": {
+        "few-orders": {
+          "pass": true,
+          "measured": {
+            "rowsRead": 20
+          }
+        },
+        "many-orders": {
+          "pass": true,
+          "measured": {
+            "rowsRead": 20
+          }
+        },
+        "partial-item": {
+          "pass": true,
+          "measured": {
+            "rowsRead": 17
+          }
+        }
+      }
+    }
+  ]
+}
