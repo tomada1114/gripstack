@@ -44,6 +44,14 @@ const CI_ONLY_EXCEPTIONS = new Map<string, string>([
     "record:check",
     "It needs the same PostgreSQL server as test:database, and runs beside it in ci.yml.",
   ],
+  [
+    "test:browser:setup",
+    "It downloads the browser that test:browser drives, and with sudo the system libraries under it. A developer does that once, not on every check.",
+  ],
+  [
+    "test:browser",
+    "It needs that browser, which an install of the packages does not bring. Locally it is run by whoever changes a screen.",
+  ],
 ]);
 
 /** Read a named package script, rejecting an absent or non-string command. */
