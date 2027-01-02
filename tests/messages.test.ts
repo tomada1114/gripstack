@@ -293,6 +293,7 @@ const referenceKeys = dottedKeys(catalogs.get("en")).sort();
 const MESSAGE_KEYS = [
   "Metadata.title",
   "Metadata.description",
+  "LanguageChoice.headline",
   "HomePage.title",
   "HomePage.intro",
   "HomePage.localeCount",

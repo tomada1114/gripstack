@@ -1,6 +1,7 @@
 # Build output and caches
 dist/
 .next/
+out/
 coverage/
 node_modules/
 

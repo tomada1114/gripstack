@@ -16,8 +16,8 @@ description: >
 what order, from which server — and what that evidence looks like in a pull request.
 **Does not own:** the rules for starting a server beside the developer's, which
 AGENTS.md's "Running a server without taking over the developer's" states and this skill
-follows; writing a page or a Route Handler (`building-app-routes`); a smoke assertion's
-body and file (`writing-tests`); the visual review of a screen (`designing-ui`).
+follows; writing a page (`building-app-routes`); a smoke assertion's body and file
+(`writing-tests`); the visual review of a screen (`designing-ui`).
 
 No browser and no E2E harness, deliberately — `tests/server-smoke.test.ts` records the
 decision. Nothing here adds one, and proposing one is a dependency and a gate change,
@@ -27,13 +27,12 @@ not a step of a check.
 
 Stop at the first tier that shows what the change does.
 
-1. **`pnpm build && pnpm test:smoke`.** It serves the production build with `next start`
-   on a port the OS picks, refuses a stale build, and stops the server itself. When it
-   covers the behavior, it is the whole answer; when a lasting assertion would, add one
-   there instead of observing by hand.
+1. **`pnpm build && pnpm test:smoke`.** It serves the exported site in `out/` on a port
+   the OS picks, refuses a stale export, and stops the server itself. When it covers the
+   behavior, it is the whole answer; when a lasting assertion would, add one there
+   instead of observing by hand.
 2. **A server of your own, then `curl`.** For what the suite does not ask: a page's
-   HTML, a status code, a header, a redirect from the locale proxy, a Route Handler's
-   JSON. See "Starting and stopping your own server" below.
+   HTML, a status code, a header. See "Starting and stopping your own server" below.
 3. **The next-devtools MCP server.** This repository registers it in `.mcp.json` for
    Claude Code and in `.codex/config.toml` for Codex, which loads that file only for a
    project you trust. It answers only for a `next dev` server: errors with source-mapped
@@ -49,17 +48,12 @@ Stop at the first tier that shows what the change does.
   `node -e "const s=require('node:net').createServer().listen(0,'127.0.0.1',()=>{console.log(s.address().port);s.close()})"`.
   Never :3000, and never a port another process holds — a sibling worktree's server may.
 - **Which server.** `pnpm dev --port <port>` recompiles on every edit and is the only
-  one the MCP server talks to. `pnpm start --port <port>` serves the last `pnpm build`,
-  so it shows production behavior and goes stale on the next edit.
+  one the MCP server talks to. `pnpm start --port <port>` serves `out/` from the last
+  `pnpm build`, so it shows the files a reader gets and goes stale on the next edit. It
+  stands in for a static host: the real host's headers and its `/api/*` are not there.
 - **Loopback only.** `next dev` also listens on the machine's network address (observed
   with `pnpm dev --port <port>`, 2026-10-01); add `--hostname 127.0.0.1` to keep a check
-  off the network.
-- **The environment.** Give it the environment `tests/server-smoke.test.ts` gives the
-  server it spawns — read the `env` of its `spawn` call rather than a list copied from
-  here, which goes stale when that changes. Never read a `.env` to find a value, per
-  AGENTS.md; Next.js loads one on its own at start-up, so a checkout that has one may
-  serve with a real credential behind it. Send no request to a route that calls a paid
-  service unless the change needs it.
+  off the network. `pnpm start` listens on `127.0.0.1` only.
 - **In the background.** Start it the way your host runs a command that does not end,
   with its output in a log file outside the checkout, and poll `curl` for a status code
   until it answers — the first request compiles the route.
@@ -86,9 +80,9 @@ Stop at the first tier that shows what the change does.
 A server that answers is not yet evidence: it has to be serving this checkout's code as
 it is now.
 
-- **`next start`** serves `.next/`, which is stale the moment a build input changes
-  after `.next/BUILD_ID` was written. The smoke suite's `BUILD_INPUTS` is the list;
-  `find <each path in BUILD_INPUTS> -newer .next/BUILD_ID` printing anything means
+- **`pnpm start`** serves `out/`, which is stale the moment a build input changes after
+  `out/index.html` was written. The smoke suite's `BUILD_INPUTS` is the list;
+  `find <each path in BUILD_INPUTS> -newer out/index.html` printing anything means
   rebuild before you look. Simplest is to run `pnpm build` after your last edit and
   before `pnpm start`.
 - **`next dev`** recompiles on edit, so the question is only whose checkout it runs
@@ -113,10 +107,10 @@ Ask in one message, not a conversation:
 
 Under the template's 動作確認, for each thing observed rather than asserted:
 
-- the exact command or request, as run (`curl -sS -i http://127.0.0.1:<port>/en`);
+- the exact command or request, as run (`curl -sS -i http://127.0.0.1:<port>/en/`);
 - the tail of the output that shows the behavior — the status line, the header, the few
   lines of body or error that matter — not the whole log;
-- which server and build it came from (`next dev`, or `next start` after a fresh build);
+- which server and build it came from (`pnpm dev`, or `pnpm start` after a fresh build);
 - what a human saw, item by item, and "not checked" for anything nobody looked at.
 
 A change that shows on a screen also carries screenshots of that screen from the running
@@ -139,8 +133,9 @@ repository-relative one, and no credential, cookie, or authorization header appe
 
 - The `lsof` on every port you used prints nothing; no server of yours outlives the
   turn.
-- `git status --porcelain` shows only the change. A dev server writes under `.next/`,
-  which Git ignores; a log or a response body you saved belongs outside the checkout.
+- `git status --porcelain` shows only the change. A build or a dev server writes under
+  `.next/` and `out/`, which Git ignores; a log or a response body you saved belongs
+  outside the checkout.
 
 ## Checklist
 

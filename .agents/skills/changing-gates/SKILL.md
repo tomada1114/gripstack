@@ -7,7 +7,7 @@ description: >
   workflow is proposed, a step is added to check:source or ci.yml, a lefthook stage or
   glob changes, an ESLint rule or a vitest project is added or loosened, or the question
   is which gate would have caught a change - including what none of them sees, such as
-  src/proxy.ts and anything needing a running server.
+  anything needing a browser.
 ---
 
 # Changing Gates
@@ -18,8 +18,7 @@ description: >
 given change at all. **Does not own:** adding a dependency the config then configures
 (`managing-dependencies`); a coverage floor's value or which vitest project a test joins
 (`writing-tests`); a `.mjs` under `scripts/` that a gate invokes
-(`writing-repo-scripts`); what `src/proxy.ts` does and where it belongs
-(`building-app-routes`).
+(`writing-repo-scripts`); what the static export allows (`building-app-routes`).
 
 ## The one rule every gate change shares
 
@@ -68,21 +67,20 @@ in a script the hook and CI both call, never in a mechanism only one agent has.
 ## What no gate here sees
 
 No check here boots a browser, and only one boots a server: `pnpm run test:smoke` serves
-the last `pnpm build` with `next start` under `NODE_ENV=production` and asserts over
-`fetch` that `/` redirects to a locale-prefixed path, that `/en` and `/ja` render with
-the right `<html lang>`, that an unknown unprefixed path is redirected rather than 404ed
-and that the prefixed one 404s, and that the page links a stylesheet carrying a Tailwind
-utility it uses. The stylesheet case is the only check that sees PostCSS run at all: a
-component test renders a `className` into the DOM whether or not any CSS was generated.
-Each hop is asserted with `redirect: "manual"`, because a followed redirect merges the
-proxy's answer with the route's and would pass with the proxy gone. That is the whole of
-what a running server is checked for — the seams between the layers, not their
-behaviour, which each layer's own suite owns.
+the `out/` of the last `pnpm build` with `scripts/serve-export.mjs` and asserts over
+`fetch` that `/` answers 200 with both languages whatever the `Accept-Language`, that
+`/ja/` and `/en/` carry the right `<html lang>`, metadata and visible text, that a
+missing path is a 404 with the exported page, and that the page links a stylesheet
+carrying a Tailwind utility it uses. The stylesheet case is the only check that sees
+PostCSS run at all: a component test renders a `className` into the DOM whether or not
+any CSS was generated. Requests are made with `redirect: "manual"`, because a followed
+redirect would hide one that should not be there. The server is this repository's own,
+so the suite says nothing about the host the site is deployed to.
 
 It runs from `check:source` and from ci.yml's `static` job, both times immediately after
 `Build`, and from neither `pnpm test` nor `pnpm check:quick`: the build is what it
 serves, so a run without one would either fail or pay for a second build. It never
-builds for itself — it compares `.next/BUILD_ID` against `src/`, `messages/`,
+builds for itself — it compares `out/index.html` against `src/`, `messages/`,
 `next.config.ts` and `postcss.config.mjs` and refuses a missing or stale build, which is
 how the caller stays the only one paying for a build. A green `check:quick` therefore
 still says nothing about anything only a running server shows.

@@ -7,6 +7,14 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  // The whole site is files in `out/`, so a lesson opens whether or not the API
+  // does. A page that needs the request fails the build.
+  output: "export",
+
+  // `/ja/` is then `ja/index.html`, and the address with the slash answers 200
+  // instead of redirecting to the one without it.
+  trailingSlash: true,
+
   // `next dev` otherwise appends a block of its own to AGENTS.md on every
   // start. AGENTS.md is this repository's hand-written source of truth for
   // every agent, and a file a tool rewrites behind the author is not one a

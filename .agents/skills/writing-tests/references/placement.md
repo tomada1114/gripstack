@@ -7,7 +7,7 @@ file lives, which vitest project it joins, and which floor governs what it cover
 
 Every test file lives at `tests/<subject>.test.ts` or `tests/<subject>.test.tsx`, named
 after the seam it covers rather than after a file path — `tests/home-page.test.tsx` for
-the page component, `tests/proxy.test.ts` for the locale proxy, `tests/result.test.ts`
+the page component, `tests/app-routes.test.ts` for the page tree, `tests/result.test.ts`
 for the `Result` vocabulary. Never co-locate a test next to the module it covers.
 
 This is settled, and it is deliberately against the App Router convention of keeping a
@@ -57,20 +57,20 @@ subject:
   writes a temp directory, spawns `git`/`node`, or walks whole trees on disk asserting
   against files rather than against imported code.
 - **`smoke`** — the `smokeTests` list beside it, one file today. A test joins it only
-  when it cannot run without `pnpm build`'s output on disk: it starts the built
-  application with `next start` and asserts over `fetch`. That is what makes it a
-  project of its own rather than another automation entry — the default run
-  (`pnpm test`, `pnpm test:coverage`, and ci.yml's `test` job) names only `unit`,
-  `component` and `automation`, because there is no build there to serve and a suite
-  that built one for itself would pay for a second build in every workflow.
-  `pnpm run test:smoke` is what runs it, from `check:source` and from ci.yml's `static`
-  job, both times straight after `Build`. A test here checks the build it was handed
-  rather than making one: `tests/server-smoke.test.ts` fails with an instruction when
-  `.next/BUILD_ID` is missing, and again when it is older than `src/`, `messages/`,
-  `next.config.ts` or `postcss.config.mjs`, because a run against last commit's build
-  passes every assertion while proving nothing about the change. Adding a file here is a
-  claim that no in-process test could have asserted the same thing; prefer `automation`
-  whenever one could.
+  when it cannot run without `pnpm build`'s output on disk: it serves the exported site
+  in `out/` and asserts over `fetch`. That is what makes it a project of its own rather
+  than another automation entry — the default run (`pnpm test`, `pnpm test:coverage`,
+  and ci.yml's `test` job) names only `unit`, `component` and `automation`, because
+  there is no build there to serve and a suite that built one for itself would pay for a
+  second build in every workflow. `pnpm run test:smoke` is what runs it, from
+  `check:source` and from ci.yml's `static` job, both times straight after `Build`. A
+  test here checks the build it was handed rather than making one:
+  `tests/server-smoke.test.ts` fails with an instruction when `out/index.html` is
+  missing, and again when it is older than `src/`, `messages/`, `next.config.ts` or
+  `postcss.config.mjs`, because a run against last commit's build passes every assertion
+  while proving nothing about the change. Adding a file here is a claim that no
+  in-process test could have asserted the same thing; prefer `automation` whenever one
+  could.
 
 The two directions fail differently, which is why `automation` is a list rather than a
 glob. Forgetting to register a test that does I/O leaves it in `unit`, where the short
@@ -116,7 +116,7 @@ question.
   logic — a hook, a formatter, a client for a JSON endpoint, `cn` — with no rendering
   step to hide behind, so they carry the same baseline floor as the `src/` zones above.
   A module earns the markup exemption only by being a `.tsx` component; moving logic out
-  of `src/server/` into a component module is not a way out of a floor.
+  of `src/core/` into a component module is not a way out of a floor.
 - **`scripts/**`** was never measured before it was added to `coverage.include`, so its
   floor is the last measured coverage rounded down to a clean value, not a guessed
   target — it has been raised as coverage grew (see the dated comments in

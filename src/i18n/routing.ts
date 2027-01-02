@@ -6,14 +6,15 @@ import { DEFAULT_LOCALE, LOCALES } from "./locales";
  * How a locale appears in a URL.
  *
  * @remarks
- * The default `localePrefix` — `"always"` — is what makes `/en` and `/ja` the
- * only shapes a page is served under, and `/` a redirect rather than a page.
- * `proxy.ts` performs that redirect and must keep matching the same paths:
- * a request the proxy does not see never acquires a locale prefix, so it falls
- * through to the `[locale]` segment as a literal locale and 404s.
- * `tests/proxy.test.ts` asserts the two agree.
+ * The default `localePrefix`, `"always"`, makes `/ja/` and `/en/` the only shapes a
+ * page is served under. `/` is the language choice, a page of its own.
+ *
+ * `localeCookie` is off because display settings are not stored on the device, and
+ * the URL already says the language. Left on, `Link` writes a cookie when a reader
+ * switches languages.
  */
 export const routing = defineRouting({
   locales: LOCALES,
   defaultLocale: DEFAULT_LOCALE,
+  localeCookie: false,
 });

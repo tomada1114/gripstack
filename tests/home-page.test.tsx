@@ -1,5 +1,5 @@
 import { NextIntlClientProvider } from "next-intl";
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import HomePage from "../src/app/[locale]/page";
@@ -54,10 +54,17 @@ describe("HomePage", () => {
       expect(japanese).toHaveAttribute("hreflang", "ja");
     },
   );
+  it("stores nothing on the device when the reader switches languages", async () => {
+    await renderHomePage("en");
+
+    fireEvent.click(screen.getByRole("link", { name: en.LocaleSwitcher.ja }));
+
+    expect(document.cookie).toBe("");
+  });
   it("renders under jsdom", () => {
     // Proves the `component` vitest project actually runs under jsdom, and
     // that `tests/**/*.test.ts` (the `unit`/`automation` projects) does not:
-    // `tests/server-env.test.ts` and the rest of the `node`-environment suite
+    // `tests/app-routes.test.ts` and the rest of the `node`-environment suite
     // have no `document` to assert against.
     expect(typeof document).not.toBe("undefined");
   });

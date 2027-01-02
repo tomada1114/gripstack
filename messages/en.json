@@ -3,6 +3,9 @@
     "title": "Gripstack: Designs that withstand change",
     "description": "More data, new requirements, attacks. Learn to choose designs that hold up."
   },
+  "LanguageChoice": {
+    "headline": "Designs that withstand change, decided by you."
+  },
   "HomePage": {
     "title": "Gripstack",
     "intro": "Gripstack is being built. This page is in {language}.",

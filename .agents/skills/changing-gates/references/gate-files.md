@@ -178,7 +178,7 @@ Two properties are worth knowing before relying on it or editing it:
   continuing a JavaScript object or type takes the site back out. It is the one place
   the key's shape decides anything, and the cost comes with it: a bare eight-character
   placeholder under such a key is blocked too, and the way past that is an empty value,
-  the convention `.env.example` already follows.
+  the convention a `.env.example` follows.
 - What the rule therefore does **not** cover: a secret under eight characters; one
   mixing only two character classes, which includes a lower-case word with digits stuck
   on the end unless it sits under an upper snake case key; one holding a space or a
@@ -207,15 +207,14 @@ Traps that have cost time here:
   `NO_ENUM` and `NO_EXPORT_STAR` are shared constants and why the `boundaries/*` blocks
   match disjoint file sets. Keep a new block disjoint from them, or restate what it
   still wants.
-- Anchor a zone pattern with a leading `../`. Unanchored, `**/server` also matches the
-  package subpath `next-intl/server`, which `src/i18n/request.ts` imports today;
-  `../**/server` cannot match any bare specifier. Same shape for `../**/app` against
-  `next/app`. `no-restricted-imports` matches this specifier text through the `ignore`
-  package rather than resolving it, and `ignore` treats a leading `./` as a different
-  string from a leading `../` — so `./../server` is invisible to `../**/server` even
-  though it resolves to the same module. Every `ZONE` entry therefore carries a
-  `./../**` twin of each `../**` pattern; a bare specifier still cannot start with
-  `./..`, so the twin is exactly as safe as the pattern it doubles.
+- Anchor a zone pattern with a leading `../`. Unanchored, `**/app` also matches a
+  package subpath such as `next/app`; `../**/app` cannot match any bare specifier.
+  `no-restricted-imports` matches this specifier text through the `ignore` package
+  rather than resolving it, and `ignore` treats a leading `./` as a different string
+  from a leading `../` — so `./../app` is invisible to `../**/app` even though it
+  resolves to the same module. Every `ZONE` entry therefore carries a `./../**` twin of
+  each `../**` pattern; a bare specifier still cannot start with `./..`, so the twin is
+  exactly as safe as the pattern it doubles.
 - The `@/*` alias `tsconfig.json` declares is a third spelling of the same module, and
   it needs no anchor: no bare package name can start with `@/`, since an empty scope is
   not legal. It still needs its own entry — a zone left without an `@/` twin is a
@@ -238,10 +237,9 @@ Traps that have cost time here:
 - The named blocks are the map: `src/shared-syntax`, `src/size-budget`,
   `public-api/explicit-surface`,
   `boundaries/core-is-framework-free-and-imports-no-zone`, `boundaries/i18n-is-a-leaf`,
-  `boundaries/server-never-names-app-or-components`,
   `boundaries/components-import-only-core-and-i18n`,
   `boundaries/private-trees-are-not-importable`, `automation/node-scripts`,
-  `tests/vitest-rules`, `tests/relaxations`. Four of the `boundaries/*` blocks are one
+  `tests/vitest-rules`, `tests/relaxations`. Three of the `boundaries/*` blocks are one
   import order written per zone, so they match disjoint file sets by construction; the
   fifth protects private trees from `tests/` and `scripts/`. Name a new block the same
   way — the name is what a reader, and ESLint's own config inspector, has to identify it
@@ -250,7 +248,7 @@ Traps that have cost time here:
   zones rather than files. An exhaustive list of the modules under `src/` failed on
   every legal new file, which teaches its reader to edit the meta-test until the day
   that edit hides something real; a table of zones fails only on a change that needs a
-  boundary decision — a new zone, or a second module at the root of `src/`.
+  boundary decision — a new zone, or a module at the root of `src/`.
 - `vitest.config.ts` runs four projects — `unit`, `component` (jsdom), `automation`,
   `smoke` — and coverage is collected once for the whole run, never per project. `smoke`
   is omitted from the positive `unit`, `component`, `automation` lists in `test`,
@@ -261,4 +259,5 @@ Traps that have cost time here:
   hand-written project object without it drops them silently.
 - `next.config.ts` is a gate as well as a build config: `agentRules: false` is what
   stops `next dev` appending to AGENTS.md behind the author. Removing it makes a
-  hand-written source of truth a tool rewrites.
+  hand-written source of truth a tool rewrites. `output: "export"` is what makes the
+  build refuse a page that needs the request.

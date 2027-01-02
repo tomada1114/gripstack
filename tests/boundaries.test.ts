@@ -91,7 +91,7 @@ function importsPackage(specifier: string, pkg: string): boolean {
 }
 
 interface Module {
-  /** Repo-relative POSIX path, e.g. `src/server/env.ts`. */
+  /** Repo-relative POSIX path, e.g. `src/i18n/locales.ts`. */
   readonly file: string;
   readonly specifiers: readonly string[];
 }
@@ -122,9 +122,9 @@ import "./globals.css";
 import type { OnlyAType } from "@radix-ui/react-slot";
 import { aliased } from "@/core/result";
 export { re } from "./errors";
-const lazy = await import("../server/env");
+const lazy = await import("../i18n/locales");
 const legacy = require("node:fs");
-const message = "imported from ../server/http by hand";
+const message = "imported from ../i18n/routing by hand";
 // import { commented } from "./line-comment-only";
 /* import { blocked } from "./block-comment-only"; */
 `;
@@ -137,17 +137,15 @@ const message = "imported from ../server/http by hand";
  * suite fail on each legal new file, which teaches its reader to edit the
  * expectation. Each entry earns its place — a `.tsx` inside a bracketed segment
  * (the extension filter and the directory name), a zone holding nested
- * directories (the recursion), a zone holding exactly one module, a file at the
- * root of `src/`, and a `.ts` module directly under its zone. What the
- * exhaustive list was really standing in for — a scan that quietly found
+ * directories (the recursion), a zone holding exactly one module, and a
+ * `.ts` module directly under its zone. What the exhaustive list was really standing in for — a scan that quietly found
  * nothing — is asserted directly by this and by the zone-coverage case below.
  */
 const SCAN_ANCHORS = [
   "src/app/[locale]/page.tsx",
   "src/components/ui/button.tsx",
   "src/core/result.ts",
-  "src/proxy.ts",
-  "src/server/env.ts",
+  "src/i18n/locales.ts",
 ];
 
 describe("the import scanner the zone assertions run on", () => {
@@ -159,14 +157,13 @@ describe("the import scanner the zone assertions run on", () => {
       "@radix-ui/react-slot",
       "@/core/result",
       "./errors",
-      "../server/env",
+      "../i18n/locales",
       "node:fs",
     ]);
   });
 
   it.each([
-    ["src/server/env.ts", ["server-only", "next/constants", "zod"]],
-    ["src/server/http.ts", ["../core/result"]],
+    ["src/i18n/routing.ts", ["next-intl/routing", "./locales"]],
     [
       "src/components/ui/button.tsx",
       [
@@ -198,8 +195,8 @@ describe("the import scanner the zone assertions run on", () => {
   });
 
   it("resolves a relative specifier to the module it names", () => {
-    expect(resolveWithin("src/app/[locale]/page.tsx", "../../server/env")).toBe(
-      "src/server/env",
+    expect(resolveWithin("src/app/[locale]/page.tsx", "../../i18n/locales")).toBe(
+      "src/i18n/locales",
     );
     expect(resolveWithin("src/i18n/routing.ts", "./locales")).toBe("src/i18n/locales");
     expect(resolveWithin("src/core/result.ts", "next")).toBeUndefined();
@@ -209,12 +206,14 @@ describe("the import scanner the zone assertions run on", () => {
     expect(
       resolveWithin("src/components/ui/button.tsx", "@/components/lib/utils"),
     ).toBe("src/components/lib/utils");
-    expect(resolveWithin("src/app/[locale]/page.tsx", "@/server/env")).toBe(
-      "src/server/env",
+    expect(resolveWithin("src/app/[locale]/page.tsx", "@/i18n/locales")).toBe(
+      "src/i18n/locales",
     );
     // The whole point of the `@/` branch: the same specifier resolves to the
     // same module whatever file names it, which a `../` one cannot do.
-    expect(resolveWithin("src/core/result.ts", "@/server/env")).toBe("src/server/env");
+    expect(resolveWithin("src/core/result.ts", "@/i18n/locales")).toBe(
+      "src/i18n/locales",
+    );
     // A scoped package is `@scope/name` and an empty scope is not legal, so
     // nothing a registry publishes can be mistaken for an aliased path.
     expect(resolveWithin("src/core/result.ts", "@radix-ui/react-slot")).toBeUndefined();
@@ -227,10 +226,9 @@ describe("the import scanner the zone assertions run on", () => {
  * Every zone under `src/`, and the zones a module in it may not import.
  *
  * @remarks
- * AGENTS.md's `app → server → core` written as a table, with
- * `app → components → core` beside it and `i18n` the leaf the page tree, the
- * components and the handlers read. A zone added to `src/` has to be
- * given a row here before this suite passes, which is the review the table
+ * AGENTS.md's `app → components → core` written as a table, with `i18n` the leaf
+ * the page tree and the components read. A zone added to `src/` has to be given a
+ * row here before this suite passes, which is the review the table
  * exists to force. `eslint.config.mjs` states the same edges as
  * `no-restricted-imports` groups; the two layers are checked independently, so
  * a rule deleted there still fails here.
@@ -241,10 +239,9 @@ describe("the import scanner the zone assertions run on", () => {
  */
 const FORBIDDEN_ZONE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
   "src/app": [],
-  "src/components": ["src/app", "src/server"],
-  "src/core": ["src/app", "src/components", "src/i18n", "src/server"],
-  "src/i18n": ["src/app", "src/components", "src/server"],
-  "src/server": ["src/app", "src/components"],
+  "src/components": ["src/app"],
+  "src/core": ["src/app", "src/components", "src/i18n"],
+  "src/i18n": ["src/app", "src/components"],
 };
 
 /** Whether `resolved` is `zone` itself or a module inside it. */
@@ -286,7 +283,7 @@ function packageOffenders(modules: readonly Module[], pkg: string): string[] {
   );
 }
 
-describe("src/ imports run one way, app → server → core and app → components → core", () => {
+describe("src/ imports run one way, app → components → core", () => {
   it("reaches every zone the table names", () => {
     const unscanned = Object.keys(FORBIDDEN_ZONE_IMPORTS).filter(
       (zone) => !sourceModules.some((module) => inZone(module.file, zone)),
@@ -302,11 +299,11 @@ describe("src/ imports run one way, app → server → core and app → componen
     expect(zones).toStrictEqual(Object.keys(FORBIDDEN_ZONE_IMPORTS).sort());
   });
 
-  it("keeps only the declared framework entry points at the root of src/", () => {
+  it("keeps every module inside a zone, none at the root of src/", () => {
     const atRoot = sourceModules
       .map((module) => module.file)
       .filter((file) => file.split("/").length === 2);
-    expect(atRoot).toStrictEqual(["src/proxy.ts"]);
+    expect(atRoot).toStrictEqual([]);
   });
 
   it.each(Object.entries(FORBIDDEN_ZONE_IMPORTS))(
@@ -320,10 +317,10 @@ describe("src/ imports run one way, app → server → core and app → componen
     const offenders = crossZoneOffenders([
       {
         file: "src/core/probe.ts",
-        specifiers: ["../server/env", "./result", "next"],
+        specifiers: ["../i18n/locales", "./result", "next"],
       },
     ]);
-    expect(offenders).toStrictEqual(["src/core/probe.ts: ../server/env"]);
+    expect(offenders).toStrictEqual(["src/core/probe.ts: ../i18n/locales"]);
   });
 
   // The same control for the spelling the alias made possible. Without the
@@ -334,14 +331,41 @@ describe("src/ imports run one way, app → server → core and app → componen
       {
         file: "src/components/probe.tsx",
         specifiers: [
-          "@/server/env",
+          "@/app/layout",
           "@/core/result",
           "@/components/lib/utils",
           "react",
         ],
       },
     ]);
-    expect(offenders).toStrictEqual(["src/components/probe.tsx: @/server/env"]);
+    expect(offenders).toStrictEqual(["src/components/probe.tsx: @/app/layout"]);
+  });
+});
+
+describe("src/ is a site of static files", () => {
+  // The export drops a proxy and a route handler with no more than a warning or
+  // not at all, and an environment variable read while rendering is frozen into a
+  // public file. Each is a mistake the build can pass with.
+  it("holds no proxy, middleware, instrumentation or route handler", () => {
+    const serverOnly = /^src\/(?:proxy|middleware|instrumentation)\.ts$|\/route\.tsx?$/;
+
+    expect(
+      sourceModules
+        .map((module) => module.file)
+        .filter((file) => serverOnly.test(file)),
+    ).toStrictEqual([]);
+  });
+
+  it("reads no environment variable", () => {
+    const readers = sourceModules
+      .map((module) => module.file)
+      .filter((file) =>
+        /\bprocess\.env\b/.test(
+          withoutComments(readFileSync(path.join(repoRoot, file), "utf8")),
+        ),
+      );
+
+    expect(readers).toStrictEqual([]);
   });
 });
 

@@ -7,6 +7,7 @@ extend-exclude = [
   # eslint.config.mjs's globalIgnores, and .prettierignore.
   "dist/",
   ".next/",
+  "out/",
   "coverage/",
   # Data under test. Unlike the generated trees above this one is committed on
   # purpose, and a string misspelled on purpose is the point of the fixture.

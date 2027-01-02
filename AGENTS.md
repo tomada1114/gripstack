@@ -39,8 +39,8 @@ pnpm check:source  # everything CI runs on the source: the above, the build, the
 pnpm fix           # ESLint autofix, then Prettier
 pnpm test          # tests only; one file: pnpm exec vitest run tests/<name>.test.ts
 pnpm test:coverage # tests with the coverage floors enforced
-pnpm build         # production build; also type-checks the App Router entry points
-pnpm test:smoke    # serves the last `pnpm build` and asserts over HTTP
+pnpm build         # exports the site to out/; also type-checks the App Router entry points
+pnpm test:smoke    # serves out/ from the last `pnpm build` and asserts over HTTP
 pnpm agents:check  # skill links, skill contents, AGENTS.md size, document links, MCP pins
 pnpm hooks:verify  # is the pre-commit hook really installed; `pnpm hooks:install` repairs it
 pnpm clean         # remove build and tool caches; `pnpm clean:deep` also removes node_modules
@@ -50,7 +50,7 @@ These do not end, or write outside the checkout:
 
 ```sh
 pnpm dev           # development server on http://localhost:3000; does not end
-pnpm start         # serve the last production build; does not end
+pnpm start         # serve out/ from the last `pnpm build`; does not end
 pnpm repo:labels   # writes to GitHub: create or update labels from .github/labels.yml
 pnpm repo:ruleset  # writes to GitHub: apply .github/rulesets/; needs an admin's token
 ```
@@ -79,9 +79,7 @@ Run the narrowest check that can fail while you work, then `pnpm check:quick`, a
 | What you changed                                           | The narrowest check that can fail                    |
 | ---------------------------------------------------------- | ---------------------------------------------------- |
 | A module under `src/`, or a component with a rendered test | `pnpm exec vitest run tests/<name>.test.ts` (`.tsx`) |
-| `src/server/env.ts` or `.env.example`                      | `pnpm exec vitest run tests/server-env.test.ts`      |
 | A catalog under `messages/`                                | `pnpm exec vitest run tests/messages.test.ts`        |
-| `src/proxy.ts` or the locale routing                       | `pnpm exec vitest run tests/proxy.test.ts`           |
 | An import that crosses a zone                              | `pnpm exec vitest run tests/boundaries.test.ts`      |
 | A page, layout or route under `src/app/`, or any style     | `pnpm build && pnpm test:smoke`                      |
 | A script under `scripts/`                                  | `pnpm exec vitest run tests/<script>.test.ts`        |
@@ -99,19 +97,20 @@ This is the template's scaffold. The structure it is being moved to, a monorepo,
 ```text
 src/
 ├── core/       # framework-free vocabulary and decisions: pure functions, a Result type
-├── server/     # the environment read, the helpers a request handler uses
 ├── i18n/       # the locale list, its routing, the typed message catalogs
 ├── components/ # UI: shadcn/ui copies under ui/, this app's own beside them
-├── app/        # the Next.js App Router tree
-└── proxy.ts    # locale detection ahead of every page request
+└── app/        # the Next.js App Router tree
 messages/       # one JSON catalog per locale, shaped by en.json
 scripts/        # repository automation in .mjs; runs on plain Node
 tests/          # every test; none sits beside the source
 ```
 
-Imports run one way: `app` → `server` → `core`, and `app` → `components` → `core`.
-`i18n` is a leaf that `app`, `components` and `server` read. `core` names no framework
-and no vendor. Only `src/server/env.ts` reads `process.env`. A zone is reached through
+The site is exported as static files: no proxy, no route handler, and nothing under
+`src/` reads `process.env`. `/` asks for the language, and every other page is under
+`/ja/` or `/en/`.
+
+Imports run one way: `app` → `components` → `core`. `i18n` is a leaf that `app` and
+`components` read. `core` names no framework and no vendor. A zone is reached through
 what it publishes, never through a private module behind it.
 
 `eslint.config.mjs` holds these edges and the per-file size limit, and
@@ -120,45 +119,43 @@ what it publishes, never through a private module behind it.
 ### What is contract and what is private
 
 Nothing here is published to a registry. The contract is what a caller outside the
-process observes (an HTTP route's request, answer and `error.code` values), what a
-zone's surface file exports, the locale list, and the message keys. Everything else is
-private and free to change. A pull request that changes a contract says so in one line a
-caller can act on.
+process observes (the URLs of the site), what a zone's surface file exports, the locale
+list, and the message keys. Everything else is private and free to change. A pull
+request that changes a contract says so in one line a caller can act on.
 
 ## Skills
 
 Before starting work of a kind below, read that skill's `SKILL.md`; the list an agent
 shows at start-up may hold names only.
 
-| Skill                   | Load it when you are working on                                                         |
-| ----------------------- | --------------------------------------------------------------------------------------- |
-| `structuring-packages`  | a package, a layer, a use case, an import between them                                  |
-| `authoring-lessons`     | a lesson under `lessons/`: its slides, questions, challenge, text or figure             |
-| `recording-runs`        | `record.json`, `apps/recorder`                                                          |
-| `storing-progress`      | a table, a migration, a write to D1, a backup                                           |
-| `designing-the-api`     | `/api/v1`, its client, the content JSON                                                 |
-| `authenticating-users`  | login, sessions, who may read what                                                      |
-| `deploying-the-site`    | Cloudflare, environments, previews, secrets, releases                                   |
-| `starting-an-app`       | turning this template into an app: rename, locales, design, GitHub settings             |
-| `developing-test-first` | the order of work on a behavior change or a bug fix under `src/`                        |
-| `writing-typescript`    | a `.ts` module or a `.tsx` component under `src/`                                       |
-| `writing-tests`         | a test: its body, its file and project, a coverage floor, an `expectTypeOf`             |
-| `building-app-routes`   | a page, layout or Route Handler, `src/proxy.ts`, `src/server/`, an environment variable |
-| `building-screens`      | the states a screen renders and its accessibility                                       |
-| `designing-ui`          | styling, theme tokens, a shadcn/ui component, the design direction                      |
-| `localizing-ui`         | a UI string, a catalog under `messages/`, a module under `src/i18n/`                    |
-| `designing-errors`      | an error type or an `ERR_*` code                                                        |
-| `running-the-app`       | evidence from a running server that no test asserts                                     |
-| `writing-repo-scripts`  | a `.mjs` under `scripts/`                                                               |
-| `changing-gates`        | a CI workflow, `lefthook.yml`, a ruleset, or a tool config                              |
-| `managing-dependencies` | adding, bumping or removing a package, or an MCP server's pin                           |
-| `authoring-skills`      | a skill under `.agents/skills/`                                                         |
+| Skill                   | Load it when you are working on                                             |
+| ----------------------- | --------------------------------------------------------------------------- |
+| `structuring-packages`  | a package, a layer, a use case, an import between them                      |
+| `authoring-lessons`     | a lesson under `lessons/`: its slides, questions, challenge, text or figure |
+| `recording-runs`        | `record.json`, `apps/recorder`                                              |
+| `storing-progress`      | a table, a migration, a write to D1, a backup                               |
+| `designing-the-api`     | `/api/v1`, its client, the content JSON                                     |
+| `authenticating-users`  | login, sessions, who may read what                                          |
+| `deploying-the-site`    | Cloudflare, environments, previews, secrets, releases                       |
+| `starting-an-app`       | turning this template into an app: rename, locales, design, GitHub settings |
+| `developing-test-first` | the order of work on a behavior change or a bug fix under `src/`            |
+| `writing-typescript`    | a `.ts` module or a `.tsx` component under `src/`                           |
+| `writing-tests`         | a test: its body, its file and project, a coverage floor, an `expectTypeOf` |
+| `building-app-routes`   | a page or a layout under `src/app/`, the static export, `next.config.ts`    |
+| `building-screens`      | the states a screen renders and its accessibility                           |
+| `designing-ui`          | styling, theme tokens, a shadcn/ui component, the design direction          |
+| `localizing-ui`         | a UI string, a catalog under `messages/`, a module under `src/i18n/`        |
+| `designing-errors`      | an error type or an `ERR_*` code                                            |
+| `running-the-app`       | evidence from a running server that no test asserts                         |
+| `writing-repo-scripts`  | a `.mjs` under `scripts/`                                                   |
+| `changing-gates`        | a CI workflow, `lefthook.yml`, a ruleset, or a tool config                  |
+| `managing-dependencies` | adding, bumping or removing a package, or an MCP server's pin               |
+| `authoring-skills`      | a skill under `.agents/skills/`                                             |
 
 ## Security
 
 - Never read or write `.env*` (the `.example`, `.sample` and `.template` variants are
-  fine) or anything under `secrets/`: no `cat`, no `grep`, no copy. `.env.example` and
-  `src/server/env.ts` list every name the process reads.
+  fine) or anything under `secrets/`: no `cat`, no `grep`, no copy.
 - Never write a credential into a tracked file.
 - Never pass `--no-verify`, never switch the hook off through the environment, never
   force-push.
