@@ -1,5 +1,5 @@
 import type { TextJson } from "@gripstack/contract";
-import type { ReactElement, ReactNode } from "react";
+import type { ReactElement, ReactNode, Ref } from "react";
 
 import { Burst } from "@/components/burst";
 import { DesignName, LessonText } from "@/components/lesson-text";
@@ -7,6 +7,7 @@ import { DesignName, LessonText } from "@/components/lesson-text";
 interface ClearedPanelProps {
   /** `クリア` */
   readonly title: string;
+  readonly headingRef?: Ref<HTMLHeadingElement> | undefined;
   /** On which run it passed. */
   readonly run: string;
   readonly explanation: readonly TextJson[];
@@ -24,6 +25,7 @@ interface ClearedPanelProps {
 /** What takes the place of the decisions once every test passed. */
 export function ClearedPanel({
   title,
+  headingRef,
   run,
   explanation,
   reasonsLabel,
@@ -33,7 +35,13 @@ export function ClearedPanel({
   return (
     <section className="cleared-rises relative grid gap-3.5 rounded-panel border-2 border-recording-success/40 bg-success-soft p-5 shadow-raised wide:p-7">
       <Burst />
-      <h1 className="text-cleared text-recording-success">{title}</h1>
+      <h1
+        ref={headingRef}
+        tabIndex={-1}
+        className="text-cleared text-recording-success"
+      >
+        {title}
+      </h1>
       <p className="text-control font-extrabold">{run}</p>
       {explanation.map((paragraph, index) => (
         <p key={index} className="text-pretty">

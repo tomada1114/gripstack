@@ -25,10 +25,24 @@
     "next": "次へ",
     "nextTheme": "次のテーマ",
     "otherReasons": "ほかの選択肢の理由",
-    "preparingStep": "ここから先は準備中です",
     "lectureText": "講義の全文",
     "otherThemes": "「{change}」のほかのテーマ",
     "preparingTheme": "準備中: {title}"
+  },
+  "Challenge": {
+    "tests": "テスト",
+    "passing": "{passed} / {total} 合格",
+    "run": "テストを実行",
+    "running": "実行中",
+    "reasonsNext": "落ちた理由は次の実行から出ます。まず自分で考えてみてください。",
+    "cleared": "クリア",
+    "passedOn": "{run} 回目の実行で合格",
+    "solveAgain": "もう一度解く",
+    "recorded": "結果は {product} で実際に動かして確かめました。",
+    "reenacted": "結果は手元で再現した環境で確かめました。",
+    "loading": "結果を読み込んでいます",
+    "loadFailed": "結果を読み込めませんでした。",
+    "retry": "再試行"
   },
   "NotFound": {
     "title": "ページが見つかりません",

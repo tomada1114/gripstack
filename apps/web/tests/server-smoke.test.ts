@@ -7,6 +7,7 @@ import {
   contentPaths,
   type LessonJson,
   parseLesson,
+  parseRecording,
   parseThemeList,
   type TextJson,
 } from "@gripstack/contract";
@@ -278,6 +279,16 @@ describe("the exported site, served as static files", () => {
     });
   });
 
+  it("serves the recording of a challenge as JSON, for the page to fetch", async () => {
+    const response = await get(contentPaths.recording("orders-slow"));
+
+    expect(response.headers.get("content-type")).toContain("application/json");
+    expect(parseRecording(await response.json())).toMatchObject({
+      ok: true,
+      value: { itemId: "orders-slow" },
+    });
+  });
+
   // A page leaves the other themes out when their change has no name, without an error.
   it("lists only changes that the site has a name for", async () => {
     const list = parseThemeList(await (await get(contentPaths.themeList("en"))).json());
@@ -343,6 +354,35 @@ describe("the exported site, served as static files", () => {
           expect(text).toContain(plain(option.text));
           expect(text).not.toContain(plain(option.reason));
         }
+      }
+    });
+
+    it("holds the challenge with its tests and options, and gives nothing away", () => {
+      if (lesson.finish.kind !== "challenge") {
+        throw new TypeError("this lesson ends in a challenge");
+      }
+      const { heading, task, tests, decisions, explanation } = lesson.finish.challenge;
+      const options = decisions.flatMap((decision) => decision.options);
+      const text = visibleText(document);
+
+      for (const shown of [
+        heading,
+        task,
+        ...[...tests, ...decisions].map((one) => one.text),
+      ]) {
+        expect(text).toContain(plain(shown));
+      }
+      for (const option of options) {
+        // The code and the kind of a design are two elements, with no space between.
+        expect(text.replaceAll(" ", "")).toContain(
+          plain(option.text).replaceAll(" ", ""),
+        );
+      }
+      for (const kept of [
+        ...explanation,
+        ...options.flatMap(({ reasons }) => Object.values(reasons)),
+      ]) {
+        expect(text).not.toContain(plain(kept));
       }
     });
 

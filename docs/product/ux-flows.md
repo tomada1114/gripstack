@@ -195,9 +195,12 @@ to the right of the rest.
 - **From the second failed run on**, each failed test shows its reason under its name.
   Changing a pick keeps the last result until the next run.
 - **Cleared** replaces the heading, the decisions and the main button with the
-  explanation of why the design works. Under it, `ほかの選択肢の理由` opens the reasons
-  of the options that fail, for a reader who never saw them; opening it does not put the
-  challenge in the review. The tests stay.
+  explanation of why the design works, and the focus goes to `クリア`. Under it,
+  `ほかの選択肢の理由` opens the reasons of the options that fail, for a reader who
+  never saw them; opening it does not put the challenge in the review. The tests stay.
+- While a run waits for the recording, the picks are held still: the run takes what is
+  picked when the recording arrives.
+- After the recording failed, `テストを実行` fetches it again as `再試行` does.
 - Opening the challenge again starts from run 1.
 
 ### 3.3 Lesson `slow-database` in full
