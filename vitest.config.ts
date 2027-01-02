@@ -114,7 +114,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: "unit",
-          include: ["tests/**/*.test.ts", "apps/*/tests/**/*.test.ts"],
+          include: ["tests/**/*.test.ts", "{apps,packages}/*/tests/**/*.test.ts"],
           exclude: [...automationTests, ...smokeTests, fixtures],
           testTimeout: 5_000,
           hookTimeout: 5_000,
@@ -170,7 +170,7 @@ export default defineConfig({
       reporter: ["text", "lcov"],
       // Report every source and automation file, so an untested module shows
       // up as 0% instead of vanishing from the denominator.
-      include: ["apps/*/src/**/*.ts", "apps/*/src/**/*.tsx", "scripts/**/*.mjs"],
+      include: ["{apps,packages}/*/src/**/*.{ts,tsx}", "scripts/**/*.mjs"],
       // No top-level lines/functions/statements/branches here: Vitest's v8
       // provider checks those against the coverage of *all* included files
       // combined (src and scripts together), which would let a well-tested
@@ -193,6 +193,13 @@ export default defineConfig({
         // floor to trip. This is a narrower threshold glob, not a
         // `coverage.exclude` entry, which AGENTS.md forbids by name.
         "apps/web/src/core/**": {
+          lines: 80,
+          functions: 80,
+          statements: 80,
+          branches: 80,
+        },
+        // A package renders nothing, so all of it is held to the same floor.
+        "packages/*/src/**": {
           lines: 80,
           functions: 80,
           statements: 80,

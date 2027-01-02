@@ -128,6 +128,8 @@ compile-time assertions with `expectTypeOf` (`writing-tests`); the `.mjs` files 
   states the direction and `eslint.config.mjs`'s `boundaries/*` blocks carry the
   patterns, with `tests/boundaries.test.ts` asserting the same shape from the module
   graph. Read those rather than a summary here.
+- Between packages and between the layers inside one, **REQUIRED:**
+  `structuring-packages`.
 - A zone that hides modules publishes through one file, and that file names every symbol
   it re-exports. `export *` is banned under `apps/web/src/` (`no-restricted-syntax`), so
   what a zone above may reach is exactly what a reviewer can read in that file's diff.

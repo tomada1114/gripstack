@@ -1,5 +1,5 @@
 // The options every project in the repository shares, and the project of the files at
-// the root. `apps/web/tsconfig.json` extends it.
+// the root and of the packages. `apps/web/tsconfig.json` extends it.
 {
   "compilerOptions": {
     "target": "ES2023",
@@ -37,7 +37,16 @@
     "allowJs": true,
     "checkJs": true
   },
-  "include": ["tests", "scripts", ".agents/skills", "*.ts", "*.mts", "*.mjs"],
+  "include": [
+    "tests",
+    "scripts",
+    ".agents/skills",
+    // Every package, so that one is type-checked from the day it exists.
+    "packages",
+    "*.ts",
+    "*.mts",
+    "*.mjs"
+  ],
   // A `tests/fixtures/` file is malformed on purpose, so type-checking it
   // reports the very defect a test asserts on.
   "exclude": ["tests/fixtures/**"]

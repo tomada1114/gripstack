@@ -78,23 +78,23 @@ pnpm repo:ruleset  # writes to GitHub: apply .github/rulesets/; needs an admin's
 Run the narrowest check that can fail while you work, then `pnpm check:quick`, and
 `pnpm check:source` before a pull request.
 
-| What you changed                                                    | The narrowest check that can fail                             |
-| ------------------------------------------------------------------- | ------------------------------------------------------------- |
-| A module under `apps/web/src/`, or a component with a rendered test | `pnpm exec vitest run apps/web/tests/<name>.test.ts` (`.tsx`) |
-| A catalog under `apps/web/messages/`                                | `pnpm exec vitest run apps/web/tests/messages.test.ts`        |
-| An import that crosses a zone                                       | `pnpm exec vitest run tests/boundaries.test.ts`               |
-| A page, layout or route under `apps/web/src/app/`, or any style     | `pnpm build && pnpm test:smoke`                               |
-| A script under `scripts/`                                           | `pnpm exec vitest run tests/<script>.test.ts`                 |
-| A workflow under `.github/workflows/`                               | `pnpm exec vitest run tests/workflows.test.ts`                |
-| A skill, this file, `docs/`, or an MCP server entry                 | `pnpm agents:check && pnpm test`                              |
-| A `package.json` or `pnpm-workspace.yaml`                           | `pnpm install && pnpm check:source`                           |
+| What you changed                                                           | The narrowest check that can fail                              |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| A module under `apps/` or `packages/`, or a component with a rendered test | `pnpm exec vitest run <project>/tests/<name>.test.ts` (`.tsx`) |
+| A catalog under `apps/web/messages/`                                       | `pnpm exec vitest run apps/web/tests/messages.test.ts`         |
+| An import that crosses a zone, a layer or a package                        | `pnpm exec vitest run tests/boundaries.test.ts`                |
+| A page, layout or route under `apps/web/src/app/`, or any style            | `pnpm build && pnpm test:smoke`                                |
+| A script under `scripts/`                                                  | `pnpm exec vitest run tests/<script>.test.ts`                  |
+| A workflow under `.github/workflows/`                                      | `pnpm exec vitest run tests/workflows.test.ts`                 |
+| A skill, this file, `docs/`, or an MCP server entry                        | `pnpm agents:check && pnpm test`                               |
+| A `package.json` or `pnpm-workspace.yaml`                                  | `pnpm install && pnpm check:source`                            |
 
 A behavior change starts from a failing test: `developing-test-first`.
 
 ## Architecture
 
-A pnpm workspace. The site is the only program so far; the others, the packages they
-share and the layers inside them are in `structuring-packages`.
+A pnpm workspace: programs under `apps/`, what they share under `packages/`. The site is
+the only one so far; `structuring-packages` names the others.
 
 ```text
 apps/web/         # the site: Next.js, exported as static files
@@ -113,12 +113,20 @@ The site is exported as static files: no proxy, no route handler, and nothing un
 `apps/web/src/` reads `process.env`. `/` asks for the language, and every other page is
 under `/ja/` or `/en/`.
 
-Imports run one way: `app` → `components` → `core`. `i18n` is a leaf that `app` and
-`components` read. `core` names no framework and no vendor. A zone is reached through
-what it publishes, never through a private module behind it.
+**Between projects.** A package knows no screen, no web framework and no host, and
+nothing imports an application. A package is imported by its name alone,
+`@gripstack/<package>`.
 
-`eslint.config.mjs` holds these edges and the per-file size limit, and
-`tests/boundaries.test.ts` asserts the same edges from the module graph.
+**Inside a package or the API**, imports point inwards through four layers: entities
+(`entities/`) ← use cases (`use-cases/`) ← interface adapters (`controllers/`,
+`presenters/`, `gateways/`) ← frameworks and drivers (the rest of `src/`).
+
+**Inside the site**, imports run one way: `app` → `components` → `core`. `i18n` is a
+leaf that `app` and `components` read. `core` names no framework and no vendor. A zone
+is reached through what it publishes, never through a private module behind it.
+
+`eslint.config.mjs` holds all of these edges and the per-file size limit, and
+`tests/boundaries.test.ts` fails when one of them stops being held.
 
 ### What is contract and what is private
 

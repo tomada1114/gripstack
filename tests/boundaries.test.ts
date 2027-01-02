@@ -2,6 +2,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { ESLint } from "eslint";
+import tseslint from "typescript-eslint";
 import { describe, expect, it } from "vitest";
 
 // `eslint.config.mjs` states the zone edges as `no-restricted-imports`
@@ -404,5 +406,179 @@ describe("apps/web/src/components/ is UI: no server-only", () => {
     expect(packageOffenders(modulesIn("apps/web/src/components"), pkg)).toStrictEqual(
       [],
     );
+  });
+});
+
+// --- the packages and their layers -------------------------------------------
+
+// No package exists until the issue that fills it, so there is no graph to scan: the
+// rule is driven through the repository's own ESLint configuration with files that are
+// not on disk. Deleting the rule from `eslint.config.mjs`, or the file set it applies
+// to, fails the refusals below.
+const RULE = "workspace/boundaries";
+
+const eslint = new ESLint({
+  cwd: repoRoot,
+  // A file that is not on disk belongs to no TypeScript project, and the rule needs no
+  // type.
+  overrideConfig: [tseslint.configs.disableTypeChecked],
+});
+
+/** What the boundary rule says about `code`, were it the content of `file`. */
+async function boundaryMessages(file: string, code: string): Promise<string[]> {
+  const results = await eslint.lintText(code, { filePath: path.join(repoRoot, file) });
+  const messages = results.flatMap((result) => result.messages);
+  // A parse error or an ignored file would otherwise read as "allowed".
+  expect(messages.filter((message) => message.ruleId === null)).toStrictEqual([]);
+  return messages
+    .filter((message) => message.ruleId === RULE)
+    .map((message) => message.messageId ?? "");
+}
+
+describe("packages/ knows no screen, no host and no application", () => {
+  it.each([
+    "next",
+    "next/link",
+    "next-intl",
+    "react",
+    "react/jsx-runtime",
+    "react-dom/client",
+    "react-native",
+    "server-only",
+    "cloudflare:workers",
+    "@cloudflare/workers-types",
+    "wrangler",
+  ])("refuses %s", async (specifier) => {
+    await expect(
+      boundaryMessages("packages/player/src/x.ts", `import "${specifier}";`),
+    ).resolves.toStrictEqual(["host"]);
+  });
+
+  it.each([
+    ["by name", "packages/player/src/x.ts", "@gripstack/web"],
+    ["by path", "packages/player/src/x.ts", "../../../apps/web/src/core/result"],
+    ["from a test", "packages/player/tests/x.test.ts", "@gripstack/web"],
+    ["from another application", "apps/api/src/x.ts", "@gripstack/web"],
+  ])("refuses an application %s", async (_label, file, specifier) => {
+    await expect(
+      boundaryMessages(file, `import "${specifier}";`),
+    ).resolves.toStrictEqual(["application"]);
+  });
+
+  it.each([
+    ["a library", "packages/content/src/x.ts", "yaml"],
+    [
+      "a library whose name only starts like one",
+      "packages/content/src/x.ts",
+      "nextly",
+    ],
+    ["react in the site", "apps/web/src/components/x.tsx", "react"],
+  ])("leaves %s alone", async (_label, file, specifier) => {
+    await expect(
+      boundaryMessages(file, `import "${specifier}";`),
+    ).resolves.toStrictEqual([]);
+  });
+});
+
+describe("a package is reached through its published entry", () => {
+  it.each([
+    ["an application", "apps/web/src/components/x.tsx"],
+    ["another package", "packages/learning/src/x.ts"],
+  ])("lets %s import it by name", async (_label, file) => {
+    await expect(
+      boundaryMessages(file, 'import { x } from "@gripstack/player"; x();'),
+    ).resolves.toStrictEqual([]);
+  });
+
+  it.each([
+    ["by name", "apps/web/src/components/x.tsx", "@gripstack/player/src/internal"],
+    ["by path", "packages/learning/src/x.ts", "../../player/src/internal"],
+    ["by path, entry included", "packages/learning/src/x.ts", "../../player"],
+    ["from a test", "packages/learning/tests/x.test.ts", "../../player/src/internal"],
+  ])(
+    "refuses a private module of another package %s",
+    async (_label, file, specifier) => {
+      await expect(
+        boundaryMessages(file, `import "${specifier}";`),
+      ).resolves.toStrictEqual(["private"]);
+    },
+  );
+
+  it("refuses source that reaches the repository's own scripts", async () => {
+    await expect(
+      boundaryMessages(
+        "packages/player/src/x.ts",
+        'import "../../../scripts/lib/json.mjs";',
+      ),
+    ).resolves.toStrictEqual(["private"]);
+  });
+
+  it.each([
+    ["a package's test its own source", "packages/player/tests/x.test.ts", "../src/x"],
+    [
+      "the smoke test the server it runs",
+      "apps/web/tests/x.test.ts",
+      "../../../scripts/serve-export.mjs",
+    ],
+  ])("lets %s", async (_label, file, specifier) => {
+    await expect(
+      boundaryMessages(file, `import "${specifier}";`),
+    ).resolves.toStrictEqual([]);
+  });
+});
+
+describe("imports point inwards through the four layers", () => {
+  it.each([
+    ["entities", "../use-cases/solve-item"],
+    ["entities", "../gateways/b"],
+    ["entities", "../controllers/b"],
+    ["entities", "../presenters/b"],
+    ["entities", "./../gateways/b"],
+    ["use-cases", "../gateways/b"],
+    // The entry re-exports the outer layers, and a folder that is no layer could.
+    ["entities", "../index"],
+    ["entities", ".."],
+    ["entities", "@gripstack/learning"],
+    ["use-cases", "../helpers/b"],
+    ["gateways", "../worker"],
+  ])("refuses %s importing %s", async (layer, specifier) => {
+    await expect(
+      boundaryMessages(`packages/learning/src/${layer}/a.ts`, `import "${specifier}";`),
+    ).resolves.toStrictEqual(["outwards"]);
+  });
+
+  it.each([
+    ["entities/a.ts", "./b"],
+    ["entities/deep/a.ts", "../index"],
+    ["use-cases/a.ts", "../entities/b"],
+    ["gateways/a.ts", "../use-cases/b"],
+    ["controllers/a.ts", "../presenters/b"],
+    ["index.ts", "./gateways/b"],
+  ])("lets %s import %s", async (file, specifier) => {
+    await expect(
+      boundaryMessages(`packages/learning/src/${file}`, `import "${specifier}";`),
+    ).resolves.toStrictEqual([]);
+  });
+
+  it("holds in an application too", async () => {
+    await expect(
+      boundaryMessages("apps/api/src/use-cases/a.ts", 'import "../gateways/b";'),
+    ).resolves.toStrictEqual(["outwards"]);
+  });
+});
+
+describe("every spelling of an import is seen", () => {
+  it.each([
+    'import { b } from "../gateways/b"; b();',
+    'import { type B } from "../gateways/b"; export type A = B;',
+    'export { b } from "../gateways/b";',
+    'export * from "../gateways/b";',
+    'export const b = import("../gateways/b");',
+    'export type B = import("../gateways/b").B;',
+    'export const b = require("../gateways/b");',
+  ])("refuses %s", async (code) => {
+    await expect(
+      boundaryMessages("packages/learning/src/entities/a.ts", code),
+    ).resolves.toStrictEqual(["outwards"]);
   });
 });
