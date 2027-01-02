@@ -110,6 +110,17 @@ function get(pathname: string, headers: HeadersInit = {}): Promise<Response> {
   return fetch(`${baseUrl}${pathname}`, { redirect: "manual", headers });
 }
 
+/** Every stylesheet a page links, with the address it was served from. */
+async function stylesheetsOf(pathname: string): Promise<{ url: URL; text: string }[]> {
+  const document = await (await get(pathname)).text();
+  const urls = [
+    ...document.matchAll(/<link(?=[^>]*rel="stylesheet")[^>]*href="([^"]+)"/g),
+  ].map((match) => new URL(match[1] ?? "", baseUrl));
+  return Promise.all(
+    urls.map(async (url) => ({ url, text: await (await fetch(url)).text() })),
+  );
+}
+
 beforeAll(async () => {
   assertFreshExport();
 
@@ -230,6 +241,49 @@ describe("the exported site, served as static files", () => {
     // mean the theme behind the utility is gone.
     await expect(stylesheet.text()).resolves.toMatch(/\.p-8\s*\{[^}]*padding:/u);
   });
+
+  it.each(["/", "/ja/", "/en/", "/nope/"])(
+    "draws %s with fonts and styles of its own origin only",
+    async (pathname) => {
+      const document = await (await get(pathname)).text();
+      const html = /<html\b[^>]*>/.exec(document)?.[0] ?? "";
+      const hrefs = [
+        ...document.matchAll(
+          /<link(?=[^>]*(?:stylesheet|preload))[^>]*href="([^"]+)"/g,
+        ),
+      ].map((match) => match[1] ?? "");
+
+      expect(html).toMatch(/class="[^"]*variable/);
+      expect(hrefs.length).toBeGreaterThan(0);
+      for (const href of hrefs) {
+        expect(new URL(href, baseUrl).origin).toBe(baseUrl);
+      }
+    },
+  );
+
+  it("serves every font file its stylesheets name, from its own origin", async () => {
+    const stylesheets = await stylesheetsOf("/ja/");
+    const files = stylesheets.flatMap(({ url, text }) =>
+      [...text.matchAll(/url\(["']?([^"')]+)["']?\)/g)]
+        .map((match) => new URL(match[1] ?? "", url))
+        .filter((file) => file.protocol !== "data:"),
+    );
+
+    expect(files.length).toBeGreaterThan(0);
+    expect(new Set(files.map((file) => file.origin))).toEqual(new Set([baseUrl]));
+    const sample = await fetch(files[0] ?? baseUrl);
+    expect(sample.status).toBe(200);
+    expect(sample.headers.get("content-type")).toContain("font/woff2");
+  });
+
+  it.each(["--strand:", "--glow-cleared:", "--radius-panel:", "--text-snippet:"])(
+    "keeps %s, which no utility uses yet",
+    async (token) => {
+      const stylesheets = await stylesheetsOf("/en/");
+
+      expect(stylesheets.map(({ text }) => text).join("\n")).toContain(token);
+    },
+  );
 
   it.each(["/nope", "/nope/", ...LOCALES.map((locale) => `/${locale}/nope/`)])(
     "answers %s with the 404 page in every language",

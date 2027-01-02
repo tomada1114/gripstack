@@ -1,5 +1,27 @@
 import { type ClassValue, clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+/** The role tokens of `src/app/globals.css`, which Tailwind's default theme lacks. */
+const twMerge = extendTailwindMerge({
+  extend: {
+    theme: {
+      text: [
+        "headline",
+        "section",
+        "heading",
+        "cleared",
+        "control",
+        "body",
+        "support",
+        "figure",
+        "note",
+        "snippet",
+      ],
+      radius: ["control", "tests", "card", "code", "panel"],
+      shadow: ["raised"],
+    },
+  },
+});
 
 /**
  * Join class names and let the last Tailwind utility of a group win.
@@ -12,11 +34,9 @@ import { twMerge } from "tailwind-merge";
  * property, so a `className` passed by a caller overrides the component's own
  * default instead of racing it in the stylesheet.
  *
- * `twMerge` only knows Tailwind's default theme. A custom `--text-*` size
- * token added to `src/app/globals.css` is filed with the colors — `text-figure`
- * beside `text-muted-foreground` then silently loses the size — so a theme
- * that adds one swaps this for `extendTailwindMerge` naming it, as
- * `designing-ui` describes.
+ * A size, radius or shadow token that `twMerge` has not been told about is filed
+ * with the colors: `text-figure` beside `text-muted-foreground` then silently loses
+ * the size. One added to `src/app/globals.css` is added to the list above too.
  */
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));

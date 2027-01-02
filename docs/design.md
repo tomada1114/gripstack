@@ -12,9 +12,6 @@ lesson and are not built. Where a mock and this document disagree, this document
 Behaviour is in [design/ux-guidelines.md](design/ux-guidelines.md), content in
 [product/ux-flows.md](product/ux-flows.md).
 
-`apps/web/src/app/globals.css` still carries the stock tokens; the values below replace
-them before the first real screen is built.
-
 ## The lock
 
 A later screen adapts to these; it does not renegotiate them.
@@ -110,10 +107,26 @@ faint behind the heading and the figure, so they never cross text.
 | `strand` (`--strand`)                 | `#cbd5e3` | `#2a3a5a` | Background lines (1.5px)                              |
 | `code` (`--code-bg`)                  | `#0f172a` | `#0d1526` | The code frame                                        |
 | `code-row` (`--code-row`)             | `#18233b` | `#172238` | A row of code                                         |
+| `code-foreground` (`--code-fg`)       | `#e2e8f0` | `#e2e8f0` | Code                                                  |
+| `code-accent` (`--code-sql`)          | `#7dd3fc` | `#7dd3fc` | The first highlighted part of code                    |
+| `code-accent-2` (`--code-key`)        | `#c4b5fd` | `#c4b5fd` | The second highlighted part of code                   |
 
-The lights (`--glow-*`) and the syntax colours (`--code-*`) are at the top of the mock's
-stylesheet. Text on a soft ground is the foreground or the supporting colour: person A's
-blue on its own soft ground is 4.07 in light.
+The ordinary controls of shadcn/ui read its own names (`popover`, `secondary`, `accent`,
+`destructive`, `input`, `ring`), which point at the tokens above.
+
+Text on a soft ground is the foreground or the supporting colour: person A's blue on its
+own soft ground is 4.07 in light.
+
+### The lights behind
+
+| Token (name in the mock)          | Light                   | Dark                    | Meaning                    |
+| --------------------------------- | ----------------------- | ----------------------- | -------------------------- |
+| `glow-rest` (`--glow-a`)          | `rgb(6 182 212 / 30%)`  | `rgb(6 182 212 / 24%)`  | Sky blue, at rest          |
+| `glow-rest-2` (`--glow-b`)        | `rgb(99 102 241 / 28%)` | `rgb(124 92 246 / 28%)` | Indigo, at rest            |
+| `glow-failed` (`--glow-bad`)      | `rgb(244 63 94 / 30%)`  | `rgb(244 63 94 / 26%)`  | Red, after a failed run    |
+| `glow-failed-2` (`--glow-bad2`)   | `rgb(124 58 237 / 22%)` | `rgb(124 92 246 / 24%)` | Purple, after a failed run |
+| `glow-cleared` (`--glow-good`)    | `rgb(16 185 129 / 32%)` | `rgb(16 185 129 / 26%)` | Green, when cleared        |
+| `glow-cleared-2` (`--glow-good2`) | `rgb(14 165 233 / 26%)` | `rgb(14 165 233 / 22%)` | Sky blue, when cleared     |
 
 ### Measured contrast
 

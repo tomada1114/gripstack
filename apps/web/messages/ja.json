@@ -19,7 +19,7 @@
   "ErrorBoundary": {
     "title": "問題が発生しました",
     "description": "このページを表示できませんでした。もう一度お試しいただくか、しばらくしてから再度アクセスしてください。",
-    "retry": "もう一度試す"
+    "retry": "再試行"
   },
   "LocaleSwitcher": {
     "label": "言語",
