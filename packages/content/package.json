@@ -1,0 +1,8 @@
+{
+  "name": "@gripstack/content",
+  "version": "0.0.0",
+  "description": "The rules of a lesson.",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts"
+}

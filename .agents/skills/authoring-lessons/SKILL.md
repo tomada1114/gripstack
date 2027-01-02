@@ -75,7 +75,9 @@ the evidence, the code, the text per display language.
 
 ## Rules the content build enforces
 
-A violation stops the build. They live in the entities of `content`.
+A violation stops the build, which names every broken rule at once: the place, the rule
+and what was found. They live in `packages/content/src/entities/`, where `createLesson`
+checks a whole lesson.
 
 - A lecture of 3 to 6 slides, a quiz of 3 to 5 questions, and exactly one kind of
   finish: one challenge, or 2 or 3 practice questions.
@@ -83,14 +85,21 @@ A violation stops the build. They live in the entities of `content`.
 - A challenge has 2 or 3 decisions of 2 or 3 options each, and 3 or 4 tests.
 - The recording holds every combination of the options, and **exactly one combination
   passes every test**: the one `lesson.yaml` calls the answer.
-- From the answer, changing any one decision to another option fails at least one test,
-  and every option that fails one has a reason for that test.
+- So from the answer, changing any one decision to another option fails at least one
+  test, and the option it was changed to has a reason for each test it fails. When a
+  test fails only because two options meet, one of the two has the reason.
 - Every test fails in at least one combination.
-- Both display languages have every text. IDs are present and unique.
-- Code: at most 12 lines of at most 40 half-width characters.
+- Both display languages have every text. IDs are lower-case words joined by hyphens,
+  and unique. An item ID is unique over all lessons, the retired ones included.
+- Code: `.sql` or `.ts`, not empty, at most 12 lines of at most 40 half-width
+  characters, printable ASCII without a tab or a comment. It holds for code that only
+  the recorder runs too.
 - Text, in Japanese characters or English words: a slide 80 or 40; a heading 24 or 12; a
   situation 80 or 40, and 160 or 80 in a practice question; a question 20 or 9; an
   option or a test 30 or 14; a reason 70 or 35; the explanation when cleared 260 or 110.
+  The name of a decision and the words for pass and fail count as a test, the line that
+  says what to do as a situation. Spaces and punctuation count as characters; the
+  backticks around code do not. All paragraphs of the explanation share its ceiling.
 - None of the banned words (verdicts, advertising, hurry). The UX guidelines list them.
 
 ## Writing each part
