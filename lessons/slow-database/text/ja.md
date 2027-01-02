@@ -16,7 +16,7 @@
 ## slide: trigram
 
 - heading: 部分一致の検索には GIN（`pg_trgm`）
-- text: B-tree は先頭からソートするため `LIKE '%abc%'` に使えません。拡張機能 `pg_trgm` なら連続する 3 文字をすべて GIN に登録します。
+- text: B-tree は文字列の先頭からソートするため `LIKE '%abc%'` に使えません。この GIN は、連続する 3 文字から行を探せるインデックスです。
 
 ## slide: write-cost
 
