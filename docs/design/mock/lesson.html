@@ -1878,7 +1878,7 @@
           {
             id: "trigram",
             heading: "部分一致の検索には GIN（pg_trgm）",
-            text: "B-tree は先頭からソートするため LIKE '%abc%' に使えません。拡張機能 pg_trgm なら連続する 3 文字をすべて GIN に登録します。",
+            text: "B-tree は文字列の先頭からソートするため LIKE '%abc%' に使えません。この GIN は、連続する 3 文字から行を探せるインデックスです。",
           },
           {
             id: "write-cost",
@@ -2093,12 +2093,12 @@
               id: "col2",
               btn: "4/9 だけ",
               useIndex: false,
-              mode: "インデックスを使えず、テーブルをフルスキャン",
+              mode: "一致する行が散らばり、1 か所に絞れない",
             },
           ],
         },
         trigram: {
-          gramsLabel: "GIN に登録される 3 文字",
+          gramsLabel: "拡張機能 pg_trgm で GIN に登録する 3 文字",
           omittedNote: "※ 前後の空白を含むものは省略",
           samples: [
             { code: "haruto", grams: ["har", "aru", "rut", "uto"] },
@@ -2119,14 +2119,7 @@
           ],
           tableLabel: "テーブル",
           indexLabel: "インデックス",
-          columns: [
-            "(user_id)",
-            "(created_at)",
-            "(item)",
-            "(status)",
-            "(coupon)",
-            "(memo)",
-          ],
+          columns: ["(room)", "(date)", "(title)", "(owner)", "(seats)", "(memo)"],
           meterLabel: "1 行の追加で書き換える場所",
           unit: "か所",
         },
