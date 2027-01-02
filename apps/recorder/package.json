@@ -5,6 +5,7 @@
   "license": "UNLICENSED",
   "type": "module",
   "devDependencies": {
+    "@gripstack/content": "workspace:*",
     "postgres": "^4.4.0"
   }
 }

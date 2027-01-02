@@ -238,6 +238,9 @@ importers:
 
   apps/recorder:
     devDependencies:
+      '@gripstack/content':
+        specifier: workspace:*
+        version: link:../../packages/content
       postgres:
         specifier: ^4.4.0
         version: 4.4.0
