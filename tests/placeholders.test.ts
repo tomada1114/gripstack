@@ -60,15 +60,8 @@ import { readText, repoRoot, walk } from "./repo-tree";
  * needle for it would put inventory rows on a skill whose subject is ICU
  * plurals rather than this template's identity.
  *
- * The last two entries are decisions the template leaves open on purpose:
- * the design direction and the product. `apps/web/src/app/globals.css` ships stock
- * shadcn/ui tokens and `docs/design.md` an empty lock, both carrying this
- * marker, so a project that renamed everything still reports that its screens
- * are being built against a direction nobody chose. It is listed here rather
- * than in a suite of its own because this inventory is already the checklist
- * a new app works through, and a second list is one a new app never runs.
- * The product marker stands in a template's product description until the new app
- * replaces it, immediately after renaming.
+ * The last two entries mark a decision the template leaves open: the design direction
+ * and the product.
  */
 const PLACEHOLDERS = [
   "my-package",
@@ -90,27 +83,10 @@ const PLACEHOLDERS = [
  * `<file>: <placeholder>` rows.
  *
  * @remarks
- * These seven files *are* the template's identity, so a placeholder in them is
- * intended, not a leak: they are what a new app rewrites first. Five carry the
- * repository's identity — the package name and description, the slug, the
- * copyright holder — and two the copy a visitor reads: the localized metadata
- * and `HomePage.title` keys in each catalog. Everything else in
- * the tree — the rest of `src/`, `tests/`, `scripts/`, the skills, the
- * workflows, `AGENTS.md` — must name no identity string,
- * so the rename is a bounded edit to seven files rather than a
- * repository-wide search that can miss one. Three of the rows are the
- * template's real repository slug rather than a blank, deliberately: the CI
- * badge and the two security-advisory links — the issue chooser's and
- * `SECURITY.md`'s — have to resolve *while this repository is the template*,
- * and a fork replaces them like any other row.
- *
- * The product and design-direction rows sit outside that count:
- * a template's product description carries the product marker; the stylesheet and
- * `docs/design.md` carry the other until a new app settles its direction.
+ * Empty: the product and the design direction are both decided, and no file names the
+ * template any more. A row that appears here is a string that came back.
  */
-const EXPECTED_INVENTORY = [
-  "apps/web/src/app/globals.css: DESIGN DIRECTION: UNSETTLED",
-];
+const EXPECTED_INVENTORY: readonly string[] = [];
 
 /**
  * This file, which necessarily spells out every placeholder it looks for.
@@ -156,7 +132,7 @@ describe("the template's own identity strings", () => {
     expect(scanned).not.toContain(THIS_FILE);
   });
 
-  it("survive only in the files that carry the template's identity", () => {
+  it("stand nowhere in the tree", () => {
     expect(inventory).toStrictEqual(EXPECTED_INVENTORY);
   });
 });

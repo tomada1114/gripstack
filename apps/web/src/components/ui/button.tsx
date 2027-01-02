@@ -4,23 +4,24 @@ import type { ComponentProps, ReactElement } from "react";
 
 import { cn } from "@/components/lib/utils";
 
-// Copied from the shadcn/ui registry (`new-york` style) with three edits,
+// Copied from the shadcn/ui registry (`new-york` style) with four edits,
 // which is the whole diff a reviewer should expect against the registry copy:
 // `Slot` comes from `@radix-ui/react-slot` rather than the `radix-ui`
 // umbrella, `cn` from this repository's `src/components/lib/utils.ts`, and the
 // props are an `interface` with an explicit return type, as this repository's
-// ESLint config and `writing-typescript` require. The classes are the
-// registry's own and read only the theme tokens `src/app/globals.css` defines.
+// ESLint config and `writing-typescript` require. Of the classes, the registry's
+// focus ring is gone, since its `outline-none` hides the one `src/app/globals.css`
+// draws on every control, and the outline takes the color of a control's edge.
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
         destructive:
-          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
+          "bg-destructive text-white hover:bg-destructive/90 dark:bg-destructive/60",
         outline:
-          "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+          "border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:hover:bg-input/50",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",

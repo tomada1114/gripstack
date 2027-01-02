@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { ReactElement, ReactNode } from "react";
 
 import { LOCALES, type Locale } from "../../i18n/locales";
+import { FONT_VARIABLES } from "../fonts";
 
 export function generateStaticParams(): { locale: Locale }[] {
   return LOCALES.map((locale) => ({ locale }));
@@ -56,7 +57,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={FONT_VARIABLES}>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

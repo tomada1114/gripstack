@@ -41,9 +41,6 @@ the one memorable move.
 | How a screen behaves and is operated       | The UX rules, cited by ID                               |
 | How it looks and moves when put together   | The working mocks, opened in a browser                  |
 
-A stock shadcn/ui value still in `globals.css`, whatever the comment beside it says,
-gives way to the document's value before a screen uses it.
-
 ## Building a screen from it
 
 1. **Name the one thing the screen asks** (NAV-5, NAV-6). A second main button or a
@@ -138,10 +135,10 @@ arbitrary-value color.
   `--text-body` both declared, a bare `text-body` always resolves to the color, and the
   size is reachable only through `text-[length:var(--text-body)]`.
 - `twMerge` knows only Tailwind's default theme. A custom `--text-*` size is filed with
-  the colors, so `cn("text-figure", "text-muted-foreground")` silently drops the size.
-  Adding one means switching `apps/web/src/components/lib/utils.ts` to
-  `extendTailwindMerge` with `extend.theme.text` naming it, plus a `cn` case in
-  `apps/web/tests/ui-primitives.test.tsx` that keeps the size beside a color.
+  the colors, so `cn("text-figure", "text-muted-foreground")` silently drops the size. A
+  new size, radius or shadow is therefore added to the list in
+  `apps/web/src/components/lib/utils.ts` too; `apps/web/tests/design-tokens.test.ts`
+  fails when it is not.
 
 ## Measuring contrast
 
@@ -152,8 +149,11 @@ its `prefers-color-scheme: dark` block. Body text needs 4.5:1; large text and UI
 (a control's boundary, a focus ring, an icon that carries meaning) need 3:1. Placeholder
 and disabled colors never carry a label.
 
-Record every pair, scheme and ratio in the pull request; no gate checks them. Compute
-them with [references/design-lock.md](references/design-lock.md)'s script.
+Write every pair into the design document's contrast table, and every color into its
+color table: `apps/web/tests/design-tokens.test.ts` compares both with `globals.css`,
+and fails on a value that differs or a pair below its need. A pair that is not in the
+table is checked by nothing. Compute a new pair with
+[references/design-lock.md](references/design-lock.md)'s script.
 
 ## Craft rules
 

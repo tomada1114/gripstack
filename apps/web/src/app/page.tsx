@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 
 import { DEFAULT_LOCALE, LOCALES } from "../i18n/locales";
 import { MESSAGES } from "../i18n/messages";
+import { FONT_VARIABLES } from "./fonts";
 
 const SITE_NAME = MESSAGES[DEFAULT_LOCALE].HomePage.title;
 
@@ -21,7 +22,7 @@ export const metadata: Metadata = { title: SITE_NAME };
  */
 export default function LanguageChoice(): ReactElement {
   return (
-    <html lang={DEFAULT_LOCALE}>
+    <html lang={DEFAULT_LOCALE} className={FONT_VARIABLES}>
       <body>
         <main className="mx-auto flex max-w-2xl flex-col items-center gap-6 p-8 text-center">
           <h1>{SITE_NAME}</h1>
