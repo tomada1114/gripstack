@@ -26,7 +26,7 @@ const japanese = LINE_Seed_JP({
 
 const code = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["500", "600", "800"],
   display: "swap",
   preload: false,
   variable: "--font-code",

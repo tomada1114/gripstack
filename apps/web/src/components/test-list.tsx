@@ -1,5 +1,7 @@
+import type { TextJson } from "@gripstack/contract";
 import type { ReactElement, ReactNode } from "react";
 
+import { LessonText } from "@/components/lesson-text";
 import { cn } from "@/components/lib/utils";
 import { CheckMark, CrossMark } from "@/components/marks";
 
@@ -8,12 +10,10 @@ export type TestOutcome = "waiting" | "passed" | "failed";
 
 export interface ListedTest {
   readonly id: string;
-  readonly name: string;
+  readonly name: TextJson;
   readonly outcome: TestOutcome;
-  /** The outcome in a word, such as `速い`. */
-  readonly word: string;
   /** Present from the second failed run on. */
-  readonly reason?: string | undefined;
+  readonly reason?: TextJson | undefined;
 }
 
 interface TestListProps {
@@ -26,6 +26,12 @@ interface TestListProps {
    */
   readonly announcement: string;
   readonly tests: readonly ListedTest[];
+  /** Each outcome in a word: waiting from the catalog, the others from the lesson. */
+  readonly words: {
+    readonly waiting: string;
+    readonly passed: TextJson;
+    readonly failed: TextJson;
+  };
   /** The results come from a run, so each mark moves once as it lands. */
   readonly landing: boolean;
   /** What stands under the list: a hint, and where the results come from. */
@@ -50,6 +56,7 @@ export function TestList({
   count,
   announcement,
   tests,
+  words,
   landing,
   children,
 }: TestListProps): ReactElement {
@@ -97,14 +104,18 @@ export function TestList({
                 test.outcome === "waiting" ? "text-muted-foreground" : "font-bold",
               )}
             >
-              {test.name}
+              <LessonText text={test.name} />
             </span>
             <strong className={cn("text-support font-extrabold", WORD[test.outcome])}>
-              {test.word}
+              {test.outcome === "waiting" ? (
+                words.waiting
+              ) : (
+                <LessonText text={words[test.outcome]} />
+              )}
             </strong>
             {test.reason === undefined ? null : (
               <p className="col-span-2 col-start-2 mt-1.5 text-support text-pretty text-recording-failure">
-                {test.reason}
+                <LessonText text={test.reason} />
               </p>
             )}
           </li>

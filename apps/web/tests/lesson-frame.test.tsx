@@ -6,6 +6,8 @@ import { Backdrop } from "@/components/backdrop";
 import { CaseSwitch } from "@/components/figure-panel";
 import { LessonHeader } from "@/components/lesson-header";
 
+import { words } from "./lesson-texts";
+
 function header(step: number, cleared = false): void {
   render(
     <NextIntlClientProvider locale="ja">
@@ -48,8 +50,8 @@ describe("LessonHeader", () => {
 
 describe("CaseSwitch", () => {
   const cases = [
-    { id: "room", label: "会議室 A" },
-    { id: "date", label: "4/9 だけ" },
+    { id: "room", label: words("会議室 A") },
+    { id: "date", label: words("4/9 だけ") },
   ] as const;
 
   it("tells which case is shown, and asks for another", () => {

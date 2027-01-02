@@ -2,26 +2,63 @@
 
 - heading: フルスキャンは行が増えるほど遅くなる
 - text: インデックスを使えないと、全行を読むフルスキャン（PostgreSQL の実行計画では `Seq Scan`）になります。行が 10 倍なら読む量も 10 倍です。
+- figure table: テーブルの行数
+- figure read: 読む行数
+- figure rows-10: 10 行
+- figure rows-50: 50 行
+- figure rows-100: 100 行
 
 ## slide: btree
 
 - heading: B-tree は値をソートして持つ
 - text: 標準の B-tree インデックスは、値をソートした状態で持ちます。目的の値の位置をすぐ絞り込めるため、行が増えても読む量はほとんど増えません。
+- figure switch: 検索する値
+- figure index: B-tree インデックス
+- figure table: テーブルの行
 
 ## slide: column-order
 
 - heading: 複合インデックスは列の順で並ぶ
 - text: 複数の列で作る複合インデックスは、1 列目で並べ、同じ値の中を 2 列目で並べます。電話帳が名字順、同じ名字なら名前順なのと同じです。
+- figure switch: 検索条件
+- figure first-column: 部屋（1 列目）
+- figure second-column: 日付（2 列目）
+- figure room-a: 会議室 A
+- figure room-b: 会議室 B
+- figure room-c: 会議室 C
+- figure date-1: 4/1
+- figure date-3: 4/3
+- figure date-9: 4/9
+- figure date-18: 4/18
+- figure search-room: 会議室 A
+- figure search-both: A・4/9
+- figure search-date: 4/9 だけ
+- figure result-room: インデックスのまとまった範囲を読む
+- figure result-both: インデックスで 1 か所に絞る
+- figure result-date: 一致する行が散らばり、1 か所に絞れない
 
 ## slide: trigram
 
 - heading: 部分一致の検索には GIN（`pg_trgm`）
 - text: B-tree は文字列の先頭からソートするため `LIKE '%abc%'` に使えません。この GIN は、連続する 3 文字から行を探せるインデックスです。
+- figure switch: 検索する文字
+- figure pieces: 拡張機能 `pg_trgm` で GIN に登録する 3 文字
+- figure omitted: ※ 前後の空白を含むものは省略
 
 ## slide: write-cost
 
 - heading: 付けた分だけ書き込みは遅くなる
 - text: 行を追加するたびに、すべてのインデックスにも書き込みます。すべての列には付けず、よく使う検索の条件や並び順に合わせて選びます。
+- figure switch: インデックスの数
+- figure table: テーブル
+- figure indexes: インデックス
+- figure writes: 1 行の追加で書き換える場所
+- figure indexes-none: 0 個
+- figure indexes-two: 2 個
+- figure indexes-every: すべての列
+- figure writes-none: 1 か所
+- figure writes-two: 3 か所
+- figure writes-every: 7 か所
 
 ## question: reads-all-rows
 

@@ -1,5 +1,7 @@
+import type { TextJson } from "@gripstack/contract";
 import type { ReactElement, ReactNode } from "react";
 
+import { LessonText } from "@/components/lesson-text";
 import { cn } from "@/components/lib/utils";
 
 /** The one frame around a lecture figure. A figure draws no second frame inside it. */
@@ -17,7 +19,7 @@ interface CaseSwitchProps<Id extends string> {
   /** What the cases are, for a reader who cannot see the figure. */
   readonly label: string;
   /** Two or three, so that they fit one row at 320px. */
-  readonly cases: readonly { readonly id: Id; readonly label: string }[];
+  readonly cases: readonly { readonly id: Id; readonly label: TextJson }[];
   readonly shown: Id;
   readonly onShow: (id: Id) => void;
 }
@@ -46,7 +48,7 @@ export function CaseSwitch<Id extends string>({
               : "border-input bg-muted hover:border-foreground",
           )}
         >
-          {name}
+          <LessonText text={name} />
         </button>
       ))}
     </div>

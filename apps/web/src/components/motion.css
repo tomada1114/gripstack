@@ -67,6 +67,11 @@
     animation: appear 0.18s ease-out;
   }
 
+  .row-read {
+    animation: row-read 0.2s ease-out both;
+    animation-delay: var(--sweep-at);
+  }
+
   .mark-lands {
     animation: mark-lands 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
@@ -124,6 +129,13 @@
 @keyframes appear {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes row-read {
+  from {
+    opacity: 0.18;
+    transform: scaleX(0.5);
   }
 }
 

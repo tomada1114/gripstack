@@ -7,10 +7,12 @@ import { Decision } from "@/components/decision";
 import { QuestionOptions } from "@/components/question-options";
 import { TestList, type ListedTest } from "@/components/test-list";
 
+import { words } from "./lesson-texts";
+
 const options = [
-  { id: "email", text: "WHERE email = 'a@example.com'", code: true },
-  { id: "name", text: "WHERE name = 'Smith'", code: true },
-  { id: "order", text: "ORDER BY email LIMIT 10", code: true },
+  { id: "email", text: words("`WHERE email = 'a@example.com'`") },
+  { id: "name", text: words("`WHERE name = 'Smith'`") },
+  { id: "order", text: words("`ORDER BY email LIMIT 10`") },
 ];
 
 function Question({
@@ -23,7 +25,9 @@ function Question({
       <QuestionOptions
         labelledBy="question"
         options={options.map((option) =>
-          option.id === picked ? { ...option, reason: `About ${option.id}` } : option,
+          option.id === picked
+            ? { ...option, reason: words(`About ${option.id}`) }
+            : option,
         )}
         picked={picked}
         answer={picked === "name" ? "name" : undefined}
@@ -126,16 +130,34 @@ describe("QuestionOptions", () => {
 
 describe("Decision", () => {
   const designs = [
-    { id: "btree", code: "(item)", kind: "B-tree" },
-    { id: "trigram", code: "(item)", kind: "GIN (pg_trgm)" },
+    { id: "btree", text: words("`(item)` B-tree") },
+    { id: "trigram", text: words("`(item)` GIN (`pg_trgm`)") },
   ];
+
+  it("sets a design apart from what kind of thing it is", () => {
+    render(
+      <Decision
+        id="item-search"
+        title={words("Index for the item search")}
+        options={designs}
+        picked={undefined}
+        locked={false}
+        onPick={vi.fn()}
+      />,
+    );
+
+    const trigram = screen.getByRole("radio", { name: /GIN/ });
+    const [design, kind] = trigram.lastElementChild?.children ?? [];
+    expect(design).toHaveTextContent(/^\(item\)$/);
+    expect(kind).toHaveTextContent("GIN (pg_trgm)");
+  });
 
   it("picks with a click and with the arrow keys", () => {
     const onPick = vi.fn();
     render(
       <Decision
         id="item-search"
-        title="Index for the item search"
+        title={words("Index for the item search")}
         options={designs}
         picked="btree"
         locked={false}
@@ -155,7 +177,7 @@ describe("Decision", () => {
     render(
       <Decision
         id="item-search"
-        title="Index for the item search"
+        title={words("Index for the item search")}
         options={designs}
         picked={undefined}
         locked
@@ -169,16 +191,20 @@ describe("Decision", () => {
 
 describe("TestList", () => {
   const tests: ListedTest[] = [
-    { id: "few", name: "A member with few orders", outcome: "passed", word: "Fast" },
+    { id: "few", name: words("A member with few orders"), outcome: "passed" },
     {
       id: "many",
-      name: "A member with many orders",
+      name: words("A member with many orders"),
       outcome: "failed",
-      word: "Slow",
-      reason: "It reads all of that member's orders.",
+      reason: words("It reads all of that member's orders."),
     },
-    { id: "part", name: "Part of an item code", outcome: "waiting", word: "Running" },
+    { id: "part", name: words("Part of an item code"), outcome: "waiting" },
   ];
+  const outcomeWords = {
+    waiting: "Running",
+    passed: words("Fast"),
+    failed: words("Slow"),
+  };
 
   it("says each outcome in words, and the reason only under the test it belongs to", () => {
     render(
@@ -187,6 +213,7 @@ describe("TestList", () => {
         count="1 / 3 passing"
         announcement=""
         tests={tests}
+        words={outcomeWords}
         landing
       />,
     );
@@ -206,6 +233,7 @@ describe("TestList", () => {
         count="1 / 3 passing"
         announcement={announcement}
         tests={tests}
+        words={outcomeWords}
         landing={false}
       />
     );
@@ -225,10 +253,14 @@ describe("ClearedPanel", () => {
       <ClearedPanel
         title="Cleared"
         run="Passed on run 3"
-        explanation={["Choose an index by the conditions."]}
+        explanation={[words("Sorted by `created_at` within each member.")]}
         reasonsLabel="Why not the other options"
         reasons={[
-          { id: "user", code: "(user_id)", kind: "B-tree", texts: ["It sorts them."] },
+          {
+            id: "user",
+            option: words("`(user_id)` B-tree"),
+            texts: [words("It sorts them.")],
+          },
         ]}
       >
         <a href="/en/">Next theme</a>
@@ -236,7 +268,8 @@ describe("ClearedPanel", () => {
     );
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Cleared");
-    expect(screen.getByText("Choose an index by the conditions.")).toBeVisible();
+    expect(screen.getByText("created_at")).toBeVisible();
+    expect(screen.getByText("created_at").tagName).toBe("CODE");
     expect(screen.getByText("It sorts them.")).not.toBeVisible();
     expect(screen.getByRole("link", { name: "Next theme" })).toBeVisible();
   });
