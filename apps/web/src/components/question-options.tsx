@@ -48,8 +48,8 @@ export function QuestionOptions({
           <div
             key={id}
             className={cn(
-              "relative rounded-control border-2 bg-card transition-colors has-[button:hover]:border-border-strong",
-              isPicked && "border-link bg-picked has-[button:hover]:border-link",
+              "relative rounded-control border-2 border-border-strong bg-card transition-colors has-[button:hover]:border-link",
+              isPicked && "border-link bg-picked",
               isAnswer &&
                 "border-recording-success bg-success-soft has-[button:hover]:border-recording-success",
             )}

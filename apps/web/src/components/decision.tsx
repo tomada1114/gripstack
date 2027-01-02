@@ -57,10 +57,10 @@ export function Decision({
                 onPick(option.id);
               }}
               className={cn(
-                "flex min-h-12 items-center gap-2.5 rounded-control border-2 bg-card px-3 py-1.5 text-left transition-colors",
-                "hover:border-border-strong disabled:opacity-60",
+                "flex min-h-12 items-center gap-2.5 rounded-control border-2 border-border-strong bg-card px-3 py-1.5 text-left transition-colors",
+                "hover:border-link disabled:opacity-60 disabled:hover:border-border-strong",
                 isPair && "flex-1 basis-38",
-                isPicked && "border-link bg-picked hover:border-link",
+                isPicked && "border-link bg-picked disabled:hover:border-link",
               )}
             >
               <span

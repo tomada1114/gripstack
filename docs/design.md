@@ -71,8 +71,9 @@ faint behind the heading and the figure, so they never cross text.
   cross, equally heavy. A failed one shows its reason beneath, in the failing colour.
   While it has not run yet the row is dimmed.
 - **Option:** a row at least 48px high with a radio mark on the left and a small label
-  on the right. The picked one has a blue edge and a pale blue fill, never a full blue
-  fill. Two short options of one decision may share a row.
+  on the right, outlined in `border-strong` and in blue under the pointer. The picked
+  one has a blue edge and a pale blue fill, never a full blue fill. Two short options of
+  one decision may share a row.
 - **Reason of a question's option:** opens inside the option's frame. The answer turns
   green, with a check.
 - **Cleared panel:** a pale green ground, `クリア` large, the run it passed on, the
@@ -166,6 +167,7 @@ WCAG 2.x formula, on the values above. A pair is named by its tokens.
 | `muted-foreground` / `picked`          | 4.5   | 6.75  | 7.30  |
 | `link` / `picked`                      | 3     | 4.67  | 7.18  |
 | `link` / `success-soft`                | 4.5   | 4.77  | 6.78  |
+| `border-strong` / `success-soft`       | 3     | 3.19  | 3.34  |
 | `foreground` / `success-soft`          | 4.5   | 16.22 | 12.92 |
 | `muted-foreground` / `success-soft`    | 4.5   | 6.88  | 6.90  |
 | `foreground` / `person-a-soft`         | 4.5   | 14.92 | 11.71 |
