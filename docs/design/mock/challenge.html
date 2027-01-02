@@ -263,9 +263,9 @@
   </head>
   <body>
     <main>
-      <h1>注文が増えて、検索が遅くなりました</h1>
+      <h1>注文が増えて検索が遅くなった</h1>
       <p class="lead">
-        3 つのテストに全部合格するように、インデックスを 1 つずつ選んでください。
+        すべてのテストに合格するように、インデックスを 1 つずつ選んでください。
       </p>
       <h2><span>テスト</span><span id="sum" aria-live="polite"></span></h2>
       <ul class="tests" id="tests"></ul>
@@ -278,7 +278,7 @@
         // Results as measured on PostgreSQL 16.16; the values are in the requirements.
         const Q = [
           [
-            "注文履歴のインデックス",
+            "注文履歴（新しい順）のインデックス",
             "h",
             [
               ["u", "(user_id)", "B-tree"],
@@ -296,30 +296,30 @@
           ],
         ];
         const judge = (r) => {
-          const all = "使えるインデックスがなく、注文を全部調べています。";
+          const all = "使えるインデックスがなく、テーブルをフルスキャンしています。";
           return [
             {
-              t: "注文の少ない会員の履歴がすぐ表示される",
+              t: "注文が少ない会員の最新の注文がすぐ表示される",
               ok: r.h === "u" || r.h === "uc",
               w:
                 r.h === "c"
-                  ? "新しい順に全会員の注文を見ていき、この会員の注文を探しています。少ない会員ほど、なかなか見つかりません。"
+                  ? "全会員の注文を新しい順にたどり、対象会員の最新分がそろうまで読みます。注文が少ない会員ほど読む行が増えます。"
                   : all,
             },
             {
-              t: "注文の多い会員の履歴もすぐ表示される",
+              t: "注文が多い会員の最新の注文もすぐ表示される",
               ok: r.h === "c" || r.h === "uc",
               w:
                 r.h === "u"
-                  ? "会員の注文を全部読んでから、新しい順に並べ替えています。多い会員ほど遅くなります。"
+                  ? "その会員の注文を全件読んでから新しい順にソートするため、注文が多い会員ほど遅くなります。"
                   : all,
             },
             {
-              t: "型番の一部で検索してもすぐ表示される",
+              t: "型番の部分一致検索がすぐ表示される",
               ok: r.i === "ig",
               w:
                 r.i === "ib"
-                  ? "B-tree は先頭の文字から探すので、途中の文字での検索には使えません。注文を全部調べています。"
+                  ? "B-tree は先頭の文字からソートされているため部分一致には使えず、テーブルをフルスキャンしています。"
                   : all,
             },
           ];
@@ -343,8 +343,8 @@
             )
             .join("");
           $("act").innerHTML = win
-            ? `<div class="clear"><b>クリア</b><p class="n">${S.n} 回目の実行で合格</p><p>インデックスは、検索のしかたに合わせて選びます。(user_id, created_at) なら、その会員の注文だけを新しい順に取り出せるので、注文が少なくても多くても速いままです。</p><p>途中の文字で探すなら、文字列を 3 文字ずつに分けて登録する pg_trgm の GIN が使えます。</p></div><button class="re" id="re">もう一度解く</button>`
-            : `${done && S.n === 1 ? '<p class="hint">落ちた理由は、次の実行から出ます。まず自分で考えてみてください。</p>' : ""}${Q.map(([t, g, o]) => `<h2 id="t-${g}">${t}</h2><div class="opts" role="radiogroup" aria-labelledby="t-${g}">${o.map(([k, c, y], n) => `<button role="radio" id="${k}" data-g="${g}" aria-checked="${S.sel[g] === k}" tabindex="${S.sel[g] === k || (!S.sel[g] && !n) ? 0 : -1}" ${busy ? "disabled" : ""}><code>${c}</code><span>${y}</span></button>`).join("")}</div>`).join("")}<button class="go" id="go" ${busy || !S.sel.h || !S.sel.i ? "disabled" : ""}>テストを実行</button>`;
+            ? `<div class="clear"><b>クリア</b><p class="n">${S.n} 回目の実行で合格</p><p>インデックスは検索条件と並び順に合わせて選びます。(user_id, created_at) は会員ごとに日時順でソートされているため、その会員の最新の注文だけをすぐ取り出せます。注文が少なくても多くても読む量は変わりません。</p><p>型番の部分一致検索には、文字列を 3 文字ずつ切り出して登録する GIN（pg_trgm）を使います。</p></div><button class="re" id="re">もう一度解く</button>`
+            : `${done && S.n === 1 ? '<p class="hint">落ちた理由は次の実行から出ます。まず自分で考えてみてください。</p>' : ""}${Q.map(([t, g, o]) => `<h2 id="t-${g}">${t}</h2><div class="opts" role="radiogroup" aria-labelledby="t-${g}">${o.map(([k, c, y], n) => `<button role="radio" id="${k}" data-g="${g}" aria-checked="${S.sel[g] === k}" tabindex="${S.sel[g] === k || (!S.sel[g] && !n) ? 0 : -1}" ${busy ? "disabled" : ""}><code>${c}</code><span>${y}</span></button>`).join("")}</div>`).join("")}<button class="go" id="go" ${busy || !S.sel.h || !S.sel.i ? "disabled" : ""}>テストを実行</button>`;
         };
         const pick = (b) => {
           S.sel[b.dataset.g] = b.id;

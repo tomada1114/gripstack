@@ -61,7 +61,7 @@ Left out, so no screen, table or endpoint is built for it:
   really breaks, and looks like a design an AI agent could well propose.
 - **The first run that fails shows only which tests failed.** From the second failed run
   on, each failed test also says why. The reader gets one chance to think first.
-- A test is worded as a state (`注文の多い会員の履歴もすぐ表示される`), never as a
+- A test is worded as a state (`注文が多い会員の最新の注文もすぐ表示される`), never as a
   measured number. Times and row counts stay in the recording.
 - Results come from running every combination for real, not from a guess. What cannot be
   caused for real, such as the loss of a whole region or stolen credentials, is
