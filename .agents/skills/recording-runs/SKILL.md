@@ -64,7 +64,7 @@ Time-based designs, such as a limit per day, take the clock as an input.
     {
       "picks": { "history": "user", "item-search": "btree" },
       "tests": {
-        "few-orders": { "pass": true, "measured": { "rowsRead": 53 } },
+        "few-orders": { "pass": true, "measured": { "rowsRead": 52 } },
         "many-orders": { "pass": false, "measured": { "rowsRead": 100000 } },
         "partial-item": { "pass": false, "measured": { "rowsRead": 2000000 } }
       }
@@ -81,6 +81,34 @@ Time-based designs, such as a limit per day, take the clock as an input.
   published JSON leaves it out.
 - Test data is generated from a fixed seed, and its size is written in the script.
 - A new product version means recording again and changing `product` and `recordedAt`.
+
+## The recorder on PostgreSQL
+
+What a challenge starts from (tables, seeded data, the query and the limit of each test)
+is one file under `apps/recorder/src/setups/`. The code of an option is not in it.
+
+`pnpm test:database` runs the recorder's tests. They need a disposable server of the
+pinned version, which `RECORDER_TEST_SERVER` names for the tests alone:
+
+```sh
+docker run --rm -e POSTGRES_HOST_AUTH_METHOD=trust -p 127.0.0.1:54316:5432 postgres:16.16
+RECORDER_TEST_SERVER=postgres://postgres@127.0.0.1:54316/postgres pnpm test:database
+```
+
+The same numbers on every machine rest on five things. Keep them when changing
+`postgres-system.ts`:
+
+- The recorder makes a database of its own, `gripstack_recorder`, in the `C` locale, and
+  drops it afterwards.
+- Parallel workers are off. With them, the rows read depend on how far each worker got.
+- `ANALYZE` reads every row (`default_statistics_target = 10000`). By default it takes a
+  random sample, and another sample can lead to another plan.
+- Each combination runs in a transaction that is rolled back, so that no index is left
+  for the next one. An option therefore cannot use `CREATE INDEX CONCURRENTLY`.
+- An option whose code fails stops the recording. It is never a failed test.
+
+The pinned version is in three places that move together: `version` in the setup, the
+image in the `database` job of `ci.yml`, and `product` in the recording.
 
 ## Interleavings on PostgreSQL
 

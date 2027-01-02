@@ -40,7 +40,7 @@ an `automation` test as a child process.
 
 ## Choosing a project
 
-`vitest.config.ts` splits `test.projects` four ways. Placement follows from what the
+`vitest.config.ts` splits `test.projects` five ways. Placement follows from what the
 file actually touches and which environment it needs — never from its name or its
 subject:
 
@@ -75,6 +75,11 @@ subject:
   last commit's build passes every assertion while proving nothing about the change.
   Adding a file here is a claim that no in-process test could have asserted the same
   thing; prefer `automation` whenever one could.
+- **`database`** — the `databaseTests` list, for a test of the recorder that needs a
+  real PostgreSQL. `pnpm run test:database` and ci.yml's `database` job run it, and
+  neither `pnpm test` nor `check:source` does. Coverage does not see it, so the floor of
+  `apps/recorder` leaves out the gateways. Logic that can be tested without a server
+  goes into a function of its own with a `unit` test.
 
 The two directions fail differently, which is why `automation` is a list rather than a
 glob. Forgetting to register a test that does I/O leaves it in `unit`, where the short

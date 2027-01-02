@@ -256,14 +256,15 @@ Traps that have cost time here:
   meta-test until the day that edit hides something real; a table of zones fails only on
   a change that needs a boundary decision — a new zone, or a module at the root of
   `apps/web/src/`.
-- `vitest.config.ts` runs four projects — `unit`, `component` (jsdom), `automation`,
-  `smoke` — and coverage is collected once for the whole run, never per project. `smoke`
-  is omitted from the positive `unit`, `component`, `automation` lists in `test`,
-  `test:coverage`, `test:watch` and `test:related`, because it serves `pnpm build`'s
-  output and there is none in ci.yml's `test` job. Which project a file joins, and the
-  value of any threshold, are `writing-tests`. What belongs here is that `extends: true`
-  is what carries the shared `allowOnly`/restore/unstub settings into a project: a
-  hand-written project object without it drops them silently.
+- `vitest.config.ts` runs five projects — `unit`, `component` (jsdom), `automation`,
+  `smoke`, `database` — and coverage is collected once for the whole run, never per
+  project. `smoke` is omitted from the positive `unit`, `component`, `automation` lists
+  in `test`, `test:coverage`, `test:watch` and `test:related`, because it serves
+  `pnpm build`'s output and there is none in ci.yml's `test` job; `database` is, because
+  it needs a PostgreSQL server. Which project a file joins, and the value of any
+  threshold, are `writing-tests`. What belongs here is that `extends: true` is what
+  carries the shared `allowOnly`/restore/unstub settings into a project: a hand-written
+  project object without it drops them silently.
 - `apps/web/next.config.ts` is a gate as well as a build config: `agentRules: false` and
   `experimental.agentUpgrade: false` are what stop `next dev` writing an
   `apps/web/AGENTS.md` behind the author, and each holds back a block of its own.
