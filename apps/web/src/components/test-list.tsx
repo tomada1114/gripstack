@@ -1,0 +1,116 @@
+import type { ReactElement, ReactNode } from "react";
+
+import { cn } from "@/components/lib/utils";
+import { CheckMark, CrossMark } from "@/components/marks";
+
+/** `waiting` is a test that the run in progress has not reached. */
+export type TestOutcome = "waiting" | "passed" | "failed";
+
+export interface ListedTest {
+  readonly id: string;
+  readonly name: string;
+  readonly outcome: TestOutcome;
+  /** The outcome in a word, such as `速い`. */
+  readonly word: string;
+  /** Present from the second failed run on. */
+  readonly reason?: string | undefined;
+}
+
+interface TestListProps {
+  readonly title: string;
+  /** How many passed, or that the run is in progress. */
+  readonly count: string;
+  /**
+   * What a screen reader hears of a run: the count, set once at its end. Empty it as a
+   * run starts, or the same count twice in a row is no change and stays unread.
+   */
+  readonly announcement: string;
+  readonly tests: readonly ListedTest[];
+  /** The results come from a run, so each mark moves once as it lands. */
+  readonly landing: boolean;
+  /** What stands under the list: a hint, and where the results come from. */
+  readonly children?: ReactNode;
+}
+
+const MARK = {
+  waiting: "rounded-full border-2 border-dashed border-border-strong",
+  passed: "rounded-full bg-recording-success text-background",
+  failed: "rounded-sm bg-recording-failure text-background",
+} as const satisfies Record<TestOutcome, string>;
+
+const WORD = {
+  waiting: "text-muted-foreground",
+  passed: "text-recording-success",
+  failed: "text-recording-failure",
+} as const satisfies Record<TestOutcome, string>;
+
+/** The tests of a challenge, as continuous integration lists them. */
+export function TestList({
+  title,
+  count,
+  announcement,
+  tests,
+  landing,
+  children,
+}: TestListProps): ReactElement {
+  const allPassed = tests.every(({ outcome }) => outcome === "passed");
+
+  return (
+    <section className="grid gap-2.5">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-control">{title}</h2>
+        <span
+          className={cn(
+            "text-support font-bold tabular-nums",
+            allPassed ? "text-recording-success" : "text-muted-foreground",
+          )}
+        >
+          {count}
+        </span>
+      </div>
+      <p role="status" className="sr-only">
+        {announcement}
+      </p>
+      <ul className="divide-y overflow-hidden rounded-tests border bg-card shadow-raised">
+        {tests.map((test) => (
+          <li
+            key={test.id}
+            className={cn(
+              "grid grid-cols-[auto_1fr_auto] items-center gap-x-2.5 px-3.5 py-3",
+              test.outcome === "waiting" && "bg-muted",
+            )}
+          >
+            <span
+              key={test.outcome}
+              className={cn(
+                "grid size-6 place-items-center",
+                MARK[test.outcome],
+                landing && test.outcome !== "waiting" && "mark-lands",
+              )}
+            >
+              {test.outcome === "passed" ? <CheckMark className="size-3.5" /> : null}
+              {test.outcome === "failed" ? <CrossMark className="size-3.5" /> : null}
+            </span>
+            <span
+              className={cn(
+                "text-control",
+                test.outcome === "waiting" ? "text-muted-foreground" : "font-bold",
+              )}
+            >
+              {test.name}
+            </span>
+            <strong className={cn("text-support font-extrabold", WORD[test.outcome])}>
+              {test.word}
+            </strong>
+            {test.reason === undefined ? null : (
+              <p className="col-span-2 col-start-2 mt-1.5 text-support text-pretty text-recording-failure">
+                {test.reason}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+      {children}
+    </section>
+  );
+}

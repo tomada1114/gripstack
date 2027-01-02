@@ -114,7 +114,10 @@ by its ID.
   - Check: `getBoundingClientRect()` of every control except footer and inline links at
     phone width.
 - **INP-3**: No single-character shortcuts. The options of one question or decision are
-  one radio group: `Tab` enters it, arrow keys move inside it.
+  one radio group: one `Tab` enters it and the next leaves it, arrow keys move inside
+  it. In a decision an arrow key picks as it moves. In a question it only moves, and
+  `Space` or `Enter` picks: a pick there is an answer, and passing an option is not
+  answering with it.
   - Check: no global listener reacts to an alphanumeric key; with the focus elsewhere,
     arrows, `Home`, `End` and letters change nothing.
 
