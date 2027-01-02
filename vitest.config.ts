@@ -226,7 +226,7 @@ export default defineConfig({
         },
         // The recorder's gateways run against a real PostgreSQL only, in the
         // `database` project, which no coverage run includes.
-        "apps/recorder/src/{entities,use-cases}/**": {
+        "apps/recorder/src/{entities,use-cases,controllers,presenters}/**": {
           lines: 80,
           functions: 80,
           statements: 80,
