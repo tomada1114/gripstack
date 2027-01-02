@@ -44,11 +44,11 @@ const INTERNAL_IS_PRIVATE =
  *
  * @remarks
  * A zone is reachable two ways. Relatively, leaving your own zone costs at
- * least one `../`, and the same module is `../server/env` from one file and
- * `../../server/env` from another. The globstar after the `../` absorbs the rest
+ * least one `../`, and the same module is `../i18n/locales` from one file and
+ * `../../i18n/locales` from another. The globstar after the `../` absorbs the rest
  * whatever the importer's depth, so one pattern covers every caller; the bare
  * form is listed alongside the recursive one because a directory import
- * (`../server`) has no trailing segment for a trailing globstar to match.
+ * (`../i18n`) has no trailing segment for a trailing globstar to match.
  *
  * The leading `../` is load-bearing, not decoration. An unanchored
  * `**\/server` also matches the package subpath `next-intl/server`, which
@@ -58,15 +58,15 @@ const INTERNAL_IS_PRIVATE =
  * Each entry also carries a `./../**` twin of every `../**` pattern, because
  * `no-restricted-imports` matches the specifier text through the `ignore`
  * package rather than resolving it, and `ignore` treats a leading `./` as a
- * different string from a leading `../` — so `./../server/env` does not match
- * the `../**\/server/**` pattern without its own `./../**` copy. A bare
+ * different string from a leading `../` — so `./../i18n/locales` does not match
+ * the `../**\/i18n/**` pattern without its own `./../**` copy. A bare
  * specifier still cannot start with `./..`, so the twin is exactly as safe as
  * the pattern it doubles.
  *
  * The other way is the `@/*` → `./src/*` alias `tsconfig.json` declares,
  * because shadcn/ui writes `@/components/...` imports into every component it
  * copies in. That spelling carries no `../` to anchor and needs none: it is
- * already absolute from `src/`, so `@/server/**` names the zone from any depth,
+ * already absolute from `src/`, so `@/i18n/**` names the zone from any depth,
  * and it is safe to match unanchored because no bare package name can start
  * with `@/` — a scoped package is `@scope/name`, and an empty scope is not
  * legal. A zone left without its `@/` twin would be a boundary the alias walks
@@ -87,15 +87,15 @@ function zonePatterns(name) {
   ];
 }
 
-const ZONE = /** @type {Record<"app" | "server" | "i18n" | "components", string[]>} */ (
+const ZONE = /** @type {Record<"app" | "i18n" | "components", string[]>} */ (
   Object.fromEntries(
-    ["app", "server", "i18n", "components"].map((name) => [name, zonePatterns(name)]),
+    ["app", "i18n", "components"].map((name) => [name, zonePatterns(name)]),
   )
 );
 
 /** Why `src/components/` looks only at `src/core/`, `src/i18n/` and the framework. */
 const COMPONENTS_LOOK_ONLY_DOWNWARD =
-  "src/components/ is UI: it renders what it is handed. The import order is app → components → core, so a component names no page, no handler and nothing else in src/server/. Take the value as a prop and let src/app/ do the fetching.";
+  "src/components/ is UI: it renders what it is handed. The import order is app → components → core, so a component names no page or layout. Take the value as a prop and let src/app/ supply it.";
 
 export default defineConfig([
   // Only generated trees are ignored; everything hand-written is linted,
@@ -105,10 +105,11 @@ export default defineConfig([
   // linted in their own checkout.
   // A `tests/fixtures/` file is malformed on purpose, so linting it reports
   // the very defect a test asserts on.
-  // `.next/` and `next-env.d.ts` are written by `next dev`/`next build`.
+  // `.next/`, `out/` and `next-env.d.ts` are written by `next dev`/`next build`.
   globalIgnores([
     "dist/",
     ".next/",
+    "out/",
     "next-env.d.ts",
     "coverage/",
     ".claude/skills/",
@@ -200,14 +201,12 @@ export default defineConfig([
     // Next.js finds a page, layout, loading/error boundary or route handler by
     // its file name and reads it through its default export, so `src/app/**`
     // is the one tree where a default export is the interface rather than an
-    // unnamed hole in one. The other two entries are the same case one
-    // directory over: Next.js loads `src/proxy.ts` by that exact path, and
+    // unnamed hole in one. The other entry is the same case one directory over:
     // `createNextIntlPlugin` in next.config.ts loads `src/i18n/request.ts` by
-    // that exact path, both reading a default export — so the name is the
-    // file's and the export cannot carry one. All three are framework-owned
+    // that exact path through its default export. Both are framework-owned
     // entry points, named one by one; everywhere else under `src/` the surface
     // stays named exports, which is what a reviewer can read a diff of.
-    ignores: ["src/app/**", "src/i18n/request.ts", "src/proxy.ts"],
+    ignores: ["src/app/**", "src/i18n/request.ts"],
     rules: {
       "no-restricted-exports": [
         "error",
@@ -243,10 +242,9 @@ export default defineConfig([
   },
   // --- zone boundaries -------------------------------------------------------
   //
-  // AGENTS.md states one import order — `app` → `server` → `core`, with
-  // `app` → `components` → `core` beside it and `i18n` a leaf the page tree,
-  // the components and the handlers read — and the four blocks below are that
-  // order, written per zone as the zones each one may not name. The leaf
+  // AGENTS.md states one import order — `app` → `components` → `core`, with
+  // `i18n` a leaf the page tree and the components read — and the three blocks
+  // below are that order, written per zone as the zones each one may not name. The leaf
   // property is an edge like any other: `src/i18n/` may read `src/core/` and
   // nothing above it. `src/app/` is the top of the order, so it has no block.
   // `tests/boundaries.test.ts` asserts the same shape from the module graph, so
@@ -274,12 +272,12 @@ export default defineConfig([
                 "react-dom/**",
               ],
               message:
-                "src/core/ holds the vocabulary the other zones are written in — a Result, a domain type, a pure function — and it stays free of the framework and of any vendor SDK so it survives a change of either. Put the framework-aware code in src/app/ or src/server/ and the vendor-aware code in src/server/.",
+                "src/core/ holds the vocabulary the other zones are written in — a Result, a domain type, a pure function — and it stays free of the framework and of any vendor SDK so it survives a change of either. Put the framework-aware code in src/app/ or src/components/.",
             },
             {
-              group: [...ZONE.server, ...ZONE.app, ...ZONE.i18n, ...ZONE.components],
+              group: [...ZONE.app, ...ZONE.i18n, ...ZONE.components],
               message:
-                "src/core/ is the bottom of the import order app → server → core (and app → components → core), so it names no zone above it. A type only one zone needs belongs in that zone; one they share belongs here, with nothing imported to define it.",
+                "src/core/ is the bottom of the import order app → components → core, so it names no zone above it. A type only one zone needs belongs in that zone; one they share belongs here, with nothing imported to define it.",
             },
           ],
         },
@@ -295,27 +293,9 @@ export default defineConfig([
         {
           patterns: [
             {
-              group: [...ZONE.app, ...ZONE.server, ...ZONE.components],
-              message:
-                "src/i18n/ is a leaf: the page tree, the components and the handlers read it, and it reads nothing but src/core/ and its own catalogs. An import here inverts that and makes the locale list depend on the code that renders it.",
-            },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    name: "boundaries/server-never-names-app-or-components",
-    files: ["src/server/**/*.ts", "src/server/**/*.tsx"],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            {
               group: [...ZONE.app, ...ZONE.components],
               message:
-                "src/server/ sits below src/app/ in the import order app → server → core. A handler naming a page, a layout, a route module or a component inverts that: the App Router tree imports the server layer and renders the components, never the other way round.",
+                "src/i18n/ is a leaf: the page tree and the components read it, and it reads nothing but src/core/ and its own catalogs. An import here inverts that and makes the locale list depend on the code that renders it.",
             },
           ],
         },
@@ -339,13 +319,13 @@ export default defineConfig([
         {
           patterns: [
             {
-              group: [...ZONE.app, ...ZONE.server],
+              group: ZONE.app,
               message: COMPONENTS_LOOK_ONLY_DOWNWARD,
             },
             {
               group: ["server-only"],
               message:
-                "server-only pins a module to the server graph, and a component under src/components/ has to stay renderable from either graph. Put the server-side work in src/server/ and hand the component its result.",
+                "server-only pins a module to the server graph, and a component under src/components/ has to stay renderable from either graph. Do the build-time work in src/app/ and hand the component its result.",
             },
           ],
         },

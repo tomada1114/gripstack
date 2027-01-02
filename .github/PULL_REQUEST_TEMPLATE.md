@@ -17,7 +17,6 @@
 
 - [ ] `pnpm check:source` が通る
 - [ ] 画面に出る変更なら、スクリーンショットを貼った
-- [ ] 新しい環境変数を `.env.example` に書き、`src/server/env.ts` で検証している
 - [ ] 新しい UI の文言を `messages/*.json` のすべての言語に足した
 - [ ] 新しい依存が無い。あれば、理由をここに書いた
 - [ ] ゲートを緩めていない（eslint-disable、@ts-ignore、カバレッジの下限の引き下げ、

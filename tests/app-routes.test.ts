@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 
 import * as layout from "../src/app/[locale]/layout";
 import * as home from "../src/app/[locale]/page";
+import * as notFound from "../src/app/not-found";
+import * as choice from "../src/app/page";
 import en from "../messages/en.json";
 import ja from "../messages/ja.json";
 
@@ -14,9 +16,16 @@ vi.mock("next-intl/server", () => ({
 }));
 
 describe("the locale page tree", () => {
-  it("lets future child pages use request data", () => {
-    expect(layout).not.toHaveProperty("dynamic");
-    expect(home).toHaveProperty("dynamic", "force-static");
+  // `force-static` empties the request headers instead of failing, so a page that
+  // needs the request, or a component that reads the locale too early, would be
+  // exported with the wrong content and a green build.
+  it.each([
+    ["the locale layout", layout],
+    ["the home page", home],
+    ["the language choice", choice],
+    ["the 404 page", notFound],
+  ])("lets the export refuse %s when it needs a request", (_label, module) => {
+    expect(module).not.toHaveProperty("dynamic");
   });
 
   it.each(["en", "ja"] as const)(
@@ -38,8 +47,8 @@ describe("the locale page tree", () => {
         params: Promise.resolve({ locale }),
       });
       expect(metadata.alternates).toEqual({
-        canonical: `/${locale}`,
-        languages: { en: "/en", ja: "/ja" },
+        canonical: `/${locale}/`,
+        languages: { en: "/en/", ja: "/ja/" },
       });
     },
   );

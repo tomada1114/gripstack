@@ -64,7 +64,7 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      # The only check that starts the application and asks it for a page over
+      # The only check that serves the exported site and asks it for a page over
       # HTTP. It sits here, immediately after `Build`, because it serves that
       # build: in the `test` job below there is none, and giving it one would
       # mean building this application twice in a single workflow. The default

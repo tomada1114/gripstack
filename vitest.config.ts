@@ -1,4 +1,3 @@
-import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -36,7 +35,7 @@ const automationTests = [
   "tests/placeholders.test.ts",
   "tests/repo-tree.test.ts",
   "tests/ruleset-contexts.test.ts",
-  "tests/server-env.test.ts",
+  "tests/serve-export.test.ts",
   "tests/skills-frontmatter.test.ts",
   "tests/sync-labels.test.ts",
   "tests/tooling-ignores.test.ts",
@@ -45,8 +44,7 @@ const automationTests = [
 ];
 
 // The one suite that needs `pnpm build`'s output on disk before it can run at
-// all: it starts the built application with `next start` and asserts over
-// HTTP. That is why it is its own project rather than another entry in
+// all: it serves the exported site in `out/` and asserts over HTTP. That is why it is its own project rather than another entry in
 // `automationTests` — the default run (`pnpm test`, `pnpm test:coverage`, and
 // ci.yml's `test` job) has no build to serve, and a suite that quietly built
 // one for itself would pay for a second build in every workflow. It refuses to
@@ -57,22 +55,6 @@ const automationTests = [
 // here is still what keeps it out of `unit` below, whose glob would otherwise
 // collect it on a 5-second budget.
 const smokeTests = ["tests/server-smoke.test.ts"];
-
-// `server-only` is a build-time marker rather than a runtime module: its only
-// entry throws on import, and a React Server Components bundler never loads it
-// because the package's `react-server` export condition points at an empty
-// file instead. Nothing outside such a bundler resolves that condition, so a
-// test importing anything under `src/server/` would fail on the marker rather
-// than on the behavior it asserts. Point the runner at the very file the RSC
-// graph gets. Vite's own condition options do not reach it — the package is
-// externalised and loaded by Node — and `server-only/empty.js` is not a
-// subpath its `exports` map publishes, so the path is derived from the
-// resolved entry instead. This narrows what the runner resolves; it turns no
-// check off.
-const serverOnlyEmptyModule = path.join(
-  path.dirname(createRequire(import.meta.url).resolve("server-only")),
-  "empty.js",
-);
 
 // `tsconfig.json` declares `paths: { "@/*": ["./src/*"] }`, and Vite reads
 // none of it — `paths` is a type-checker instruction, not a resolver one. A
@@ -86,12 +68,11 @@ export default defineConfig({
   resolve: { alias: { "@": srcDirectory } },
   test: {
     environment: "node",
-    alias: { "server-only": serverOnlyEmptyModule },
     server: {
       deps: {
-        // `next` ships no `exports` map, so `next/server` — which
-        // `next-intl/middleware` imports, and `proxy.ts` therefore reaches —
-        // is only resolvable by a bundler's extension search, never by Node's
+        // `next` ships no `exports` map, so `next/navigation` — which
+        // `next-intl/navigation` imports, and `src/i18n/navigation.ts`
+        // therefore reaches — is only resolvable by a bundler's extension search, never by Node's
         // ESM resolver. Letting Vite transform `next-intl` rather than handing
         // it to Node is what makes that import resolve the way it does in a
         // real build. This changes who resolves the module, not what is
@@ -171,10 +152,9 @@ export default defineConfig({
         test: {
           name: "smoke",
           include: smokeTests,
-          // Spawning a production server, waiting for it to listen, and
-          // asking it for a rendered page is the same order of cost as the
-          // automation project's subprocesses, so it gets the same budget
-          // rather than one nobody measured.
+          // File reads and loopback requests: I/O like the automation
+          // project's, so it gets the same budget rather than one nobody
+          // measured.
           testTimeout: 120_000,
           hookTimeout: 120_000,
         },
@@ -200,15 +180,15 @@ export default defineConfig({
         // deliberately absent: they are Next.js entry points and rendered
         // markup, and a floor they cannot meet would only teach the next
         // author to move the number. What exercises them instead is
-        // `tests/server-smoke.test.ts`, which serves the built application
-        // and asks it for a page over HTTP. Nothing of that shows up here:
-        // coverage stops at the process boundary, so the v8 provider reports
+        // `tests/server-smoke.test.ts`, which serves the exported site and
+        // asks it for a page over HTTP. Nothing of that shows up here: the
+        // build rendered those pages in a process of its own, so the v8 provider reports
         // these files at whatever the in-process tests reach and no number
         // below moves when the smoke suite passes. They stay inside `include`
         // above, so they still report as a percentage — they simply have no
         // floor to trip. This is a narrower threshold glob, not a
         // `coverage.exclude` entry, which AGENTS.md forbids by name.
-        "src/{core,server}/**": {
+        "src/core/**": {
           lines: 80,
           functions: 80,
           statements: 80,
@@ -218,7 +198,7 @@ export default defineConfig({
         // hook, a formatter, a client for a JSON endpoint — and only the
         // `.tsx` files have a rendering step to excuse them. The `.ts` files
         // are held to the same floor as the zones above, so moving logic out
-        // of `src/server/` into a component module is not a way out of one.
+        // of `src/core/` into a component module is not a way out of one.
         "src/components/**/*.ts": {
           lines: 80,
           functions: 80,

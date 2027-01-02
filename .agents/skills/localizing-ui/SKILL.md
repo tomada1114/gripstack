@@ -14,9 +14,9 @@ description: >
 
 **Owns:** what goes into a message catalog and how a locale reaches the code that
 renders it — `messages/*.json`, the typed key union in `src/i18n/messages.ts`, and the
-locale-aware modules under `src/i18n/`. **Does not own:** the shape of a page, layout,
-Route Handler or `src/proxy.ts` (`building-app-routes`); how a rendered test is written
-and which vitest project it joins (`writing-tests`); TypeScript idiom inside a module
+locale-aware modules under `src/i18n/`. **Does not own:** the shape of a page or layout,
+or the static export (`building-app-routes`); how a rendered test is written and which
+vitest project it joins (`writing-tests`); TypeScript idiom inside a module
 (`writing-typescript`).
 
 ## A tree full of Japanese is not a violation
@@ -115,13 +115,14 @@ than a paraphrase. What is worth knowing before you open one:
   hand-written `MESSAGE_KEYS` manifest that `MessageKey` is checked against lives in
   `tests/messages.test.ts`.
 - `routing.ts` — `defineRouting`. `localePrefix` defaults to `"always"`, which is why
-  `/en` and `/ja` are the only shapes a page is served under and `/` is a redirect.
+  `/ja/` and `/en/` are the only shapes a page is served under. `localeCookie` is off:
+  nothing about the display language is stored on the device.
 - `request.ts` — the per-request config, loaded by exact path from `next.config.ts`, so
   it is a default export and `eslint.config.mjs` exempts it by name. It validates the
   requested locale rather than trusting it: the `[locale]` segment is catch-all, so
-  `/favicon.ico` arrives here as the locale `favicon.ico`, and falling back to
-  `DEFAULT_LOCALE` keeps that a rendered page the layout can 404 instead of a lookup
-  into a catalog that does not exist. Its scoped
+  under `next dev` `/favicon.ico` arrives here as the locale `favicon.ico`, and falling
+  back to `DEFAULT_LOCALE` keeps that a rendered page the layout can 404 instead of a
+  lookup into a catalog that does not exist. Its scoped
   `eslint-disable-next-line @typescript-eslint/no-deprecated` for `requestLocale`
   deletes itself: `reportUnusedDisableDirectives` fails the lint the moment the
   deprecation lifts. Do not widen it to the file.
@@ -134,42 +135,52 @@ out of step, or the string was read under a namespace that does not hold it. Run
 ## Never `next/link`
 
 Take `Link`, `redirect`, `usePathname` and `useRouter` from `src/i18n/navigation.ts`,
-and give them a pathname with no locale in it — `/`, not `/en`. Reaching for `next/link`
-or `next/navigation` directly is the mistake that module exists to prevent: it emits a
-URL with no locale, `src/proxy.ts` then redirects it, and the reader pays a round trip
-and loses the locale they were on.
+and give them a pathname with no locale in it — `/`, not `/en/`. Reaching for
+`next/link` or `next/navigation` directly is the mistake that module exists to prevent:
+it emits a URL with no locale, and the exported site answers it with the 404 page.
+
+The exceptions are the two pages above the `[locale]` segment, `src/app/page.tsx` and
+`src/app/not-found.tsx`. They have no locale to add, so they read `MESSAGES` directly
+and link to `/ja/` and `/en/` with a plain `<a>`.
+
+## A page in the wrong language
+
+`useTranslations` and `getTranslations({ namespace })` take the locale the layout set
+with `setRequestLocale`. The configuration they resolve is cached for the whole render,
+so a component that reads it before the layout has run fixes the default language for
+the page below, with the right title and the right `<html lang>` above it. Next.js
+renders `src/app/not-found.tsx` along with every page, which is why that file must not
+call `next-intl`.
+
+Such a read asks for the request headers and fails `pnpm build`, unless a page exports
+`dynamic = "force-static"`, which empties the headers and hides it. Do not add that
+export. `tests/server-smoke.test.ts` reads the visible text of both home pages.
 
 Passing `locale` to `Link` explicitly is how a language switch targets the other
 language, as `src/app/[locale]/page.tsx` does; leaving it off keeps the active one. A
 switcher across a tree of pages reads the current path from `usePathname()` in the same
 module rather than hard-coding `/`.
 
-**BACKGROUND:** `building-app-routes` for `src/proxy.ts`'s matcher and the `[locale]`
-segment, which have to agree with each other.
-
 ## Adding a locale
 
-The template ships `en` and `ja`. A third is one list read four times: `LOCALES` in
+The site ships `ja` and `en`. A third is one list read four times: `LOCALES` in
 `src/i18n/locales.ts`; a new `messages/<locale>.json` translating every key `en.json`
 holds; a static import and a `MESSAGES` entry in `src/i18n/messages.ts`; and a
 `LocaleSwitcher.<locale>` entry in **every** catalog — that one is a new key, so
-`MESSAGE_KEYS` in `tests/messages.test.ts` gains a line too. Nothing under `src/app/` or
-in `src/proxy.ts` changes; neither names a locale.
+`MESSAGE_KEYS` in `tests/messages.test.ts` gains a line too. Nothing under `src/app/`
+changes; it names no locale. The order of `LOCALES` is the order a reader sees.
 
-Locale negotiation is `next-intl`'s middleware reading the request's `Accept-Language`
-header and its locale cookie, and nothing more — no domain routing, no geolocation, no
-stored per-user preference. Do not describe one that is not there.
+There is no locale negotiation: no `Accept-Language`, no geolocation, no cookie. The
+reader picks a language at `/`, and the URL carries it from there.
 
 ## What to run
 
 ```bash
 pnpm exec vitest run tests/messages.test.ts  # catalogs against each other and against MESSAGE_KEYS
 pnpm typecheck                               # both type directions, and every t() call site
-pnpm exec vitest run tests/proxy.test.ts     # only if routing or the matcher changed
-pnpm build                                   # only if a page or layout changed
+pnpm build && pnpm test:smoke                # only if routing, a page or a layout changed
 ```
 
-Then open `/en` and `/ja` under `pnpm dev`. `pnpm run test:smoke` (after `pnpm build`)
-serves the built application and checks that both answer 200 with the matching
-`<html lang>`, which catches a locale that never renders at all; nothing checks that a
-string reads correctly in it, and that is what opening the pages is for.
+Then open `/ja/` and `/en/` under `pnpm dev`. The smoke suite checks that both answer
+200 with the matching `<html lang>`, title and home page text. Nothing checks that a
+string reads correctly, and that is what opening the pages is for.

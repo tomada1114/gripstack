@@ -62,7 +62,7 @@ crash report, and — through a response body — back to whoever made the reque
 what it holds on that basis, not on what would be convenient to debug with.
 
 - **Never a credential.** No API key, no `Authorization` header, no URL with a token in
-  its query string, no environment value read through `src/server/env.ts`.
+  its query string, no environment value.
 - **Never request content.** The parsed request body, and whatever a provider answered
   to it, are data someone else supplied; a message that quotes them turns every log line
   into a copy of them. Name the shape instead — a field path, a length that was

@@ -146,9 +146,8 @@ typecheck and every test.
   randomness, configuration, and the result of any I/O arrive as arguments. So no
   `Date.now()`, argument-less `new Date()`, `Math.random()`, `crypto.randomUUID()`,
   `process.env`, `fetch` or file read under `src/core/`.
-- The caller supplies them: a handler under `src/server/handlers/`, or the composition
-  root beside it, is where the clock is read, and `src/server/env.ts` stays the one
-  reader of `process.env`.
+- The caller supplies them: the component or page that calls core is where the clock is
+  read. Nothing under `src/` reads `process.env`.
 - A tuning value — a threshold, a limit, a weight — lives in one exported value per
   concern, beside the module that consumes it, and is passed in rather than scattered as
   literals through a body, so a test hands in another value instead of patching the

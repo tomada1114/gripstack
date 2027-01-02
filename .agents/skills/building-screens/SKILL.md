@@ -26,14 +26,14 @@ states before the first line of markup, and give each one a test.
 
 ## The states, and where each lives
 
-| State          | The App Router mechanism                                  | Which side of the boundary                      |
-| -------------- | --------------------------------------------------------- | ----------------------------------------------- |
-| Loading        | `loading.tsx` beside the page, or a `<Suspense>` fallback | Server; a pending control is client             |
-| Failed         | `error.tsx` beside the page, with a retry                 | Client — an error boundary always is            |
-| Not found      | `notFound()` from the page, rendered by `not-found.tsx`   | Server; `src/app/[locale]/not-found.tsx` exists |
-| Empty          | The page itself: a ready state with nothing in it         | Whichever side renders the data                 |
-| Failed action  | The form or button that made the request                  | Client: it owns the input and the pending state |
-| Ready (normal) | The page                                                  | Server unless it needs the client               |
+| State          | The App Router mechanism                                  | Which side of the boundary                          |
+| -------------- | --------------------------------------------------------- | --------------------------------------------------- |
+| Loading        | `loading.tsx` beside the page, or a `<Suspense>` fallback | Server; a pending control is client                 |
+| Failed         | `error.tsx` beside the page, with a retry                 | Client — an error boundary always is                |
+| Not found      | `notFound()` from the page, rendered by `not-found.tsx`   | Server; `src/app/not-found.tsx` is the one 404 page |
+| Empty          | The page itself: a ready state with nothing in it         | Whichever side renders the data                     |
+| Failed action  | The form or button that made the request                  | Client: it owns the input and the pending state     |
+| Ready (normal) | The page                                                  | Server unless it needs the client                   |
 
 **REQUIRED:** `building-app-routes` › The Server / Client boundary before adding the
 directive any row above calls for — it goes on the smallest file that needs it, never on
@@ -77,23 +77,24 @@ a layout.
 
 ## Not found and empty
 
-- A missing record calls `notFound()` from the page, which renders the nearest
-  `not-found.tsx`. Never render an empty page with a 200 for a URL that names nothing.
+- The site is static files, so a path nobody exported gets `src/app/not-found.tsx` from
+  the host. It is one page for every path and language. Never render an empty page with
+  a 200 for a URL that names nothing.
 - Empty is a ready state, not a loading or a failed one: it says there is nothing yet
   and offers the next action — the control that creates the first item, or a link to
   where items come from. A blank region with no sentence is the failure.
 
 ## Failed action
 
-A form that calls a Route Handler owns this state, and it has three duties:
+A form that calls the API owns this state, and it has three duties:
 
 - **Keep the input.** A failure never clears the field or navigates away; the reader
   fixes or retries what they wrote.
 - **Say why, from the catalog.** Branch on the response's `error.code`, never on its
   message: map each code to a message key with an `as const satisfies` table, so a new
-  code fails to compile until it has copy. The code union lives in `src/core/`, where
-  both the handler and a component can import it. **BACKGROUND:** `designing-errors` for
-  why a message is not a contract.
+  code fails to compile until it has copy. The code union is part of the API's contract
+  (`designing-the-api`). **BACKGROUND:** `designing-errors` for why a message is not a
+  contract.
 - **Announce it.** Render the message in a `role="alert"` region next to the control,
   and re-enable the control. Do not move focus to the message; the alert is read where
   focus already is.

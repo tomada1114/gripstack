@@ -193,7 +193,7 @@ describe("the generated/ignored tree stays consistent across tooling", () => {
   // Build/test output nobody commits: .gitignore keeps it out of git
   // entirely, so there is nothing in it for ESLint, Prettier, or typos to
   // usefully check either.
-  const BUILD_OUTPUT = ["dist/", ".next/", "coverage/"];
+  const BUILD_OUTPUT = ["dist/", ".next/", "out/", "coverage/"];
 
   // The opposite case: the links under `.claude/skills/` are committed, so the
   // directory must not be in .gitignore, while every tool still skips it.

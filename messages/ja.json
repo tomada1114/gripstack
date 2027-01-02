@@ -3,6 +3,9 @@
     "title": "Gripstack: 変化に強い設計を、自分で決める。",
     "description": "データの増加、仕様変更、攻撃。そのとき困らない設計の選び方を学びます。"
   },
+  "LanguageChoice": {
+    "headline": "変化に強い設計を、自分で決める。"
+  },
   "HomePage": {
     "title": "Gripstack",
     "intro": "Gripstack は準備中です。このページは{language}で表示しています。",

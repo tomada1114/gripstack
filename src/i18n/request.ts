@@ -12,10 +12,15 @@ import { MESSAGES } from "./messages";
  * file by; `eslint.config.mjs` exempts this one path for that reason.
  *
  * The requested locale is validated rather than trusted: the `[locale]` segment
- * is a catch-all, so a request for `/favicon.ico` arrives here as the locale
- * `favicon.ico`. Falling back to {@link DEFAULT_LOCALE} keeps that a rendered
- * page — which the layout then turns into a 404 — instead of a lookup into a
- * catalog that does not exist.
+ * is a catch-all, so under `next dev` a request for `/favicon.ico` arrives here as
+ * the locale `favicon.ico`. Falling back to {@link DEFAULT_LOCALE} keeps that a
+ * rendered page — which the layout then turns into a 404 — instead of a lookup into
+ * a catalog that does not exist.
+ *
+ * A component that reads this before the layout has set the locale makes
+ * `next-intl` look for it in the request headers, which fails the export. A page
+ * that exports `dynamic = "force-static"` hides that: the headers are then empty,
+ * and the page is written in the default language.
  */
 export default getRequestConfig(async (params) => {
   // `requestLocale` is deprecated in favour of `next/root-params`, whose types

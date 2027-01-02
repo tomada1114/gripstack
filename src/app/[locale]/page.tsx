@@ -9,10 +9,12 @@ import { Button } from "@/components/ui/button";
 import { LOCALES } from "../../i18n/locales";
 import { Link } from "../../i18n/navigation";
 
-// Keep this page static without stripping request data from future siblings.
-export const dynamic = "force-static";
-
-/** Canonical URLs describe this page, rather than every child of the layout. */
+/**
+ * Canonical URLs describe this page, rather than every child of the layout.
+ *
+ * @remarks
+ * Next.js adds the trailing slash to a link and not to these, so they carry it.
+ */
 export async function generateMetadata({
   params,
 }: Readonly<{ params: Promise<{ locale: string }> }>): Promise<Metadata> {
@@ -22,9 +24,9 @@ export async function generateMetadata({
   }
   return {
     alternates: {
-      canonical: `/${locale}`,
+      canonical: `/${locale}/`,
       languages: Object.fromEntries(
-        LOCALES.map((candidate) => [candidate, `/${candidate}`]),
+        LOCALES.map((candidate) => [candidate, `/${candidate}/`]),
       ),
     },
   };

@@ -232,4 +232,3 @@ PostgreSQL 14.24, 2026-12-30. Two runs of the same script gave identical recordi
   for real is replaced before the theme is written.
 - Better Auth with a placeholder email for every user and with the IP, user-agent and
   token columns empty.
-- An exported Next.js site and the API served by one Worker.

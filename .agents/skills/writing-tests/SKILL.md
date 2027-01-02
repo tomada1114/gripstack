@@ -42,11 +42,6 @@ surface, and that surface is the seam:
   `Response` it gets back — status, `content-type`, and the parsed JSON body. Nothing is
   mocked: the dependency is injected because the factory asks for it, and a recording
   wrapper around it asserts what the handler passed on without counting calls.
-  `tests/server-http.test.ts` drives the body reader under `src/server/` the same way.
-- **A Route Handler module.** `src/app/api/<name>/route.ts` re-exports a handler
-  composed elsewhere, so the only thing left to assert about the file itself is that
-  identity — `expect(POST).toBe(<name>Handler)`. Everything else is a test of the
-  handler.
 - **A synchronous Server Component**, rendered under jsdom through Testing Library, with
   the context a Server Component tree would have supplied passed explicitly:
   `NextIntlClientProvider` with a `locale` and the real `messages/en.json`.

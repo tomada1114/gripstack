@@ -1,13 +1,12 @@
 ---
 name: developing-test-first
 description: >
-  Use when changing behavior under src/ - adding a function, a handler branch or a
-  component state, or fixing a bug - to settle the order of work: which zone the code
-  goes in, the failing test before the implementation, proving with pnpm exec vitest run
-  that it fails for the right reason, the smallest change that turns it green,
-  refactoring with the gates on, the regression test a bug fix starts from, and landing
-  test and code in one commit. Also when a test written after the code only restates
-  what the code does.
+  Use when changing behavior under src/ - adding a function or a component state, or
+  fixing a bug - to settle the order of work: which zone the code goes in, the failing
+  test before the implementation, proving with pnpm exec vitest run that it fails for
+  the right reason, the smallest change that turns it green, refactoring with the gates
+  on, the regression test a bug fix starts from, and landing test and code in one
+  commit. Also when a test written after the code only restates what the code does.
 ---
 
 # Developing Test First
@@ -16,7 +15,7 @@ description: >
 failing test before it, the proof that the test fails, the smallest change that passes,
 the refactor, and the commit. **Does not own:** how a test is written, which file and
 vitest project it joins, and compile-time assertions (`writing-tests`); which file a
-page, layout or handler is (`building-app-routes`); what `src/core/` may not read
+page or layout is (`building-app-routes`); what `src/core/` may not read
 (`writing-typescript`); the map from a changed path to its check (AGENTS.md's
 "Validating a change").
 
@@ -38,16 +37,12 @@ means for the order of work.
   is framework-free, tested by calling it, and counted against the `src/` coverage
   floor. **REQUIRED:** `writing-typescript`'s "Core logic" for what core is handed
   rather than reads.
-- **A handler** under `src/server/handlers/` stays a thin Web-standard function: parse
-  the request, call core, map the result to a `Response`. A branch that decides
-  something moves down into core, where its test needs no `Request` at all.
 - **A component** renders what it is handed. Logic that chooses what to show is a value
   core computes and the component receives as a prop.
-- **A page, layout or Route Handler** under `src/app/` — **REQUIRED:**
-  `building-app-routes` for which file it is and what moves out of it.
+- **A page or layout** under `src/app/` — **REQUIRED:** `building-app-routes` for which
+  file it is and what moves out of it.
 
-The test follows the zone: call the core function, send a `new Request(…)` into the
-handler factory, render the component under jsdom.
+The test follows the zone: call the core function, render the component under jsdom.
 
 ## Red: the test first
 
@@ -113,10 +108,9 @@ summary disagrees with it:
 The regression test comes before the fix, and it reproduces the bug through the
 interface the caller hit — not through a helper the bug happened to pass through.
 
-1. Write the test the way the caller met the bug: `new Request(…)` into the handler
-   factory for a wrong response, the component rendered under jsdom for wrong output,
-   the core function called directly for a wrong value. Name it after the behavior, not
-   the report.
+1. Write the test the way the caller met the bug: the component rendered under jsdom for
+   wrong output, the core function called directly for a wrong value. Name it after the
+   behavior, not the report.
 2. Prove it fails with the bug's own symptom — the wrong status, the wrong text, the
    wrong value — not with any error at all.
 3. What only a running server shows reproduces through `pnpm build && pnpm test:smoke`.
